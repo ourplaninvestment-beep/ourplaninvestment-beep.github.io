@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -296,7 +309,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Age Calculator works</h2>
-    <p>Find an exact age in years, months and days at any date, plus total days and weeks lived, the weekday you were born, and a countdown to your next birthday. Useful for forms, eligibility checks and anniversaries.</p>
+    <p>Forms, eligibility rules, and family curiosity all come down to one question: exactly how old is someone on a given date? This calculator finds an exact age in years, months, and days, plus total days and weeks lived, the weekday of birth, and a countdown to the next birthday.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for parents filling out school and sports forms with age cutoffs, anyone checking eligibility for programs with age limits, people planning milestone birthdays, and the simply curious who want to know how many days they have been alive. If a date of birth is involved, this tool settles it precisely.</p>
+<h3>How the math works</h3>
+<p>Age calculation looks simple but has a wrinkle: months have different lengths, and leap years add a day every four years. The calculator counts full years from the birth date to the target date, then full months from the last birthday, then the remaining days — the same way people naturally state an age. Separately, it counts the total number of days between the two dates (which automatically includes every leap day), converts that into weeks, and works out the day of the week for both the birth date and the next birthday. The countdown to the next birthday is simply the days remaining until the same month and day comes around again.</p>
+<h3>A worked example</h3>
+<p>Someone born on <b>February 27, 1997</b> turns <b>29 years old</b> on February 27, 2026. On December 2, 2026, their exact age is <b>29 years, 9 months, and 5 days</b>. They have lived about 10,872 days — roughly 1,553 weeks — including the leap days of 2000, 2004, 2008, 2012, 2016, 2020, and 2024. Their 30th birthday falls on Saturday, February 27, 2027, which is 87 days after December 2, 2026. These are the kinds of figures that show up on insurance applications, sports league registrations with age-group cutoffs, and retirement planning, where being off by a few days can change the answer.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The most common mistake is subtracting years only: someone born in December 2000 is not yet 26 in November 2026, even though 2026 minus 2000 equals 26 — they turn 26 the following month. A second mistake is forgetting leap years when counting total days; over a lifetime, leap days add up to more than a week. Third, watch out for the February 29 birthday: people born on leap day legally age on March 1 (or February 28, depending on the state and context) in non-leap years, which matters for licenses and eligibility. When a form asks for age on a specific date, always calculate to that date, not to today.</p>
+<h3>What to do with the result</h3>
+<p>Use the exact age for any form with a cutoff date, the total-days figure for fun milestones (your 10,000th day is a real occasion), and the countdown for planning celebrations. Parents can check whether a child meets a school or league age cutoff before registering, and anyone approaching 65 can pinpoint eligibility dates for Medicare enrollment windows, which are tied to your 65th birthday month.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -347,7 +370,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -413,5 +436,20 @@ calcAge();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

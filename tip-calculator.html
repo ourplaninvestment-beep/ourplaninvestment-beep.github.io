@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -301,7 +314,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Tip Calculator works</h2>
-    <p>Work out the right tip at U.S. restaurants and split the check fairly between any number of people. Choose 15%, 18%, 20% or more and see the tip, the total, and exactly what each person owes.</p>
+    <p>Tipping in the United States is not optional decoration — for servers, drivers, and many service workers, tips are a core part of their pay. This calculator works out the right tip at U.S. restaurants and splits the check fairly between any number of people, in seconds.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for diners who want to tip correctly without doing math at the table, groups splitting a bill after a group dinner, travelers visiting the U.S. for the first time, and anyone who has ever frozen when the check arrives. Enter the bill, pick a percentage, say how many people are splitting, and you are done.</p>
+<h3>How the math works</h3>
+<p>The tip is simply the bill amount multiplied by the tip percentage. The calculator then adds the tip to the bill for the grand total, and divides that total evenly by the number of people. The main judgment call is the percentage. Current U.S. norms: <b>18 to 20 percent</b> for sit-down restaurant service, 15 percent for minimal service, 20 percent or more for great service, $1 to $2 per drink at a bar, 10 to 15 percent for delivery, and a few dollars per night for hotel housekeeping. Many people tip on the pre-tax subtotal; others tip on the total — the difference on a typical check is small, and either is acceptable.</p>
+<h3>A worked example</h3>
+<p>Four friends share a dinner bill of <b>$186</b>. At <b>20 percent</b>, the tip is $37.20, making the total $223.20. Split four ways, each person owes <b>$55.80</b>. If the group chooses 18 percent instead, the tip is $33.48, the total is $219.48, and each share is $54.87. A handy mental shortcut for 20 percent: move the decimal point one place left (10 percent) and double it — $186 becomes $18.60, doubled is $37.20. The calculator saves you from doing that while your friends are watching.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The first mistake is under-tipping because the bill already includes tax — servers are taxed on their tips and often paid a lower base wage, so the tip is not a bonus, it is their income. A second mistake is double-tipping when a service charge is already added: many restaurants add an automatic gratuity of 18 to 20 percent for parties of six or more, so check the bill before adding more. Third, when splitting, do not forget that someone may have ordered much more than others; an even split is fine for friends, but the calculator's per-person figure gives you a fair starting point for the conversation.</p>
+<h3>What to do with the result</h3>
+<p>Use the per-person amount to settle up cleanly — one person pays the card, everyone else sends their share. For delivery and rides, the same percentages apply, and adding a dollar or two in bad weather or for large orders is always appreciated. If service was genuinely poor, tip 10 to 15 percent and speak to a manager rather than leaving nothing, since kitchen or staffing problems are rarely your server's fault.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -352,7 +375,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -407,5 +430,20 @@ calcTip();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

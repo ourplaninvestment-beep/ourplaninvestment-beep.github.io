@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -299,7 +312,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Sales Tax Calculator works</h2>
-    <p>Pick your state to load its 2025 statewide base rate, enter the price, and get the tax amount and true total before you reach the register. Works for any rate too — add your city or county tax on top of the state rate for a combined figure.</p>
+    <p>U.S. price tags never show the final price — sales tax is added at the register, and the rate depends on where you are standing. This calculator gives you the tax amount and the true total for any purchase, with 2025 statewide base rates for all 50 states and Washington, DC built in.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for shoppers planning a big purchase, travelers comparing prices between states, online buyers estimating checkout totals, and small sellers who need a quick sanity check on what a customer will pay. If you want to know the real price before you reach the register, this is the tool.</p>
+<h3>How the math works</h3>
+<p>Sales tax is a percentage of the purchase price: tax equals price times rate, and the total is price plus tax. The tricky part is the rate. Every state sets a statewide base rate, and cities, counties, and special districts add their own on top, so the combined rate where you shop can run 1 to 3 percentage points higher than the state base. The calculator loads the 2025 statewide base rate for the state you pick, lets you add a local rate if you know it, and does the multiplication instantly. Five states — <b>Alaska, Delaware, Montana, New Hampshire, and Oregon</b> — have no statewide sales tax at all, though some Alaska towns charge a local tax.</p>
+<h3>A worked example</h3>
+<p>You are buying a <b>$1,200 laptop</b> in California, where the statewide base rate is <b>7.25 percent</b> — the highest state base rate in the country. At the base rate alone, tax is $87 and the total is $1,287. But most California cities add district taxes; in a city with a combined rate of 9.5 percent, the tax becomes $114 and the total $1,314. Compare that with buying the same laptop in Oregon: no statewide sales tax, so the total stays $1,200. On big purchases — cars, appliances, electronics — the difference between states can be hundreds of dollars, which is why this calculation matters before you buy, not after.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The first mistake is using the state base rate as if it were the full rate; in much of Louisiana, Tennessee, Arkansas, and Washington, combined rates top 10 percent. Always add your city or county tax if you know it. A second mistake is assuming everything is taxed the same way: many states exempt groceries, clothing, or medicines, or tax them at lower rates, so a grocery run and an electronics run in the same store can carry different effective rates. Third, online purchases are generally taxed based on where the item is delivered, not where the seller is — so the rate that counts is your home address's rate.</p>
+<h3>What to do with the result</h3>
+<p>Use the total, not the shelf price, when comparing offers between stores or states, and when setting a budget for a big purchase. If you are near a state border, the calculator quickly shows whether a drive is worth it: on a $2,000 appliance, a 7 percent rate difference is $140. For everyday shopping, checking the combined rate for your ZIP code once and reusing it makes every future estimate accurate.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -350,7 +373,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -435,5 +458,20 @@ calcSalesTax();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

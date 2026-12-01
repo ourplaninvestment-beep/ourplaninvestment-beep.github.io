@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -300,7 +313,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Credit Card Payoff Calculator works</h2>
-    <p>Enter your card balance, APR and the fixed monthly payment you can afford to see exactly how many months until you are debt-free, the payoff date, and the total interest you will pay. Raise the payment by $50 and watch months and interest fall — the fastest honest way to see what extra payments are worth.</p>
+    <p>Credit cards are designed so that paying the minimum keeps you in debt for a very long time. This calculator shows exactly how long a fixed monthly payment takes to clear your balance, the date you will be debt-free, and the total interest you will pay along the way.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for anyone carrying a card balance who wants a real payoff plan: people deciding how much extra they can pay each month, borrowers comparing a balance-transfer offer against paying in place, and anyone who has wondered why their balance barely moves despite regular payments.</p>
+<h3>How the math works</h3>
+<p>Each month, the card charges interest on your balance at one-twelfth of the APR, then your payment is applied. The calculator repeats this month by month until the balance reaches zero, counting the months and adding up every dollar of interest charged. The key insight is that the minimum payment is usually just 1 to 3 percent of the balance, so it shrinks as the balance shrinks — which stretches the payoff over many years. A fixed payment, even a modest one, keeps the pressure on the balance instead of easing off every month.</p>
+<h3>A worked example</h3>
+<p>Take a <b>$5,000 balance</b> at <b>22.9 percent APR</b>. Pay a fixed <b>$200 a month</b> and you are debt-free in about <b>32 months</b>, paying roughly $1,370 in interest. Now pay only the minimum instead: the same balance can drag past ten years and cost well over $5,000 in interest — more than the original debt. Even bumping the fixed payment from $200 to $250 shortens the payoff to about 24 months and saves roughly $400 more in interest. Small increases early have outsized effects because every dollar of principal you remove stops generating interest immediately.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The first mistake is paying the minimum while continuing to use the card — new charges plus interest can outpace the payment entirely. Freeze the card (literally or in the app) while you pay it down. A second mistake is spreading extra money evenly across several cards; mathematically, attacking the highest-APR card first (the avalanche method) saves the most interest, though paying the smallest balance first (the snowball method) helps some people stay motivated. Third, be careful with balance transfers: a 0 percent promotional rate helps only if you clear the balance before the promotion ends and you account for the transfer fee, typically 3 to 5 percent.</p>
+<h3>What to do with the result</h3>
+<p>Pick the largest fixed payment you can sustain, automate it for the day after payday, and watch the payoff date move closer. When one card is cleared, roll its entire payment into the next card — your total monthly outlay stays the same, but the debt falls faster and faster. Once you are clear, redirect that same payment into savings; you have already proven you can live without it. Before you start, it is also worth calling your card issuer and asking for a lower APR — a simple phone call sometimes wins a rate reduction, and every point off the rate makes your fixed payment clear the balance noticeably faster.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -351,7 +374,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -422,5 +445,20 @@ calcCreditCard();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

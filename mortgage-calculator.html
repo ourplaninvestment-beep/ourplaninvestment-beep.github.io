@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -308,7 +321,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Mortgage Calculator works</h2>
-    <p>Buying a home in the United States? Enter the home price, down payment, interest rate and loan term to get the full monthly PITI payment — principal and interest plus property tax, homeowners insurance and HOA dues. Compare a 30-year against a 15-year term to see the total interest difference before you talk to a lender.</p>
+    <p>Buying a home is the biggest purchase most Americans ever make, and the monthly payment matters far more than the sticker price. The mortgage calculator shows your full monthly house payment — not just principal and interest, but also property taxes, homeowners insurance, and HOA dues — so you can see the real number your budget has to carry before you ever talk to a lender.</p>
+<h3>Who this calculator is for</h3>
+<p>It is built for first-time buyers trying to figure out what they can afford, homeowners thinking about refinancing, and anyone comparing a 30-year loan against a 15-year loan. If you have a home price in mind and want to know what it actually costs per month in dollars, this is the tool to start with.</p>
+<h3>How the math works</h3>
+<p>The calculator first subtracts your down payment from the home price to get the loan amount. It then uses the standard amortization formula: your monthly interest rate (the annual rate divided by 12) and the number of monthly payments (years times 12) determine a fixed principal-and-interest payment that pays the loan off exactly at the end of the term. Early in the loan, most of each payment is interest; over time, more goes to principal. On top of that, the calculator adds one-twelfth of your yearly property tax and homeowners insurance, plus any monthly HOA dues, because lenders collect those costs monthly through an escrow account. That combined figure is often called PITI: principal, interest, taxes, and insurance.</p>
+<h3>A worked example</h3>
+<p>Say you are looking at a <b>$425,000 home</b> with <b>$85,000 down</b> (20 percent), a <b>6.6 percent</b> interest rate, and a <b>30-year</b> term. Your loan amount is $340,000. Principal and interest come to about $2,171 a month. Add property tax of $5,100 a year ($425 a month) and insurance of $1,800 a year ($150 a month), and the full payment is roughly <b>$2,746 a month</b>. Over 30 years you would pay about $441,000 in interest — more than the loan itself. That is why the term matters: the same loan on a 15-year term would cost more per month but save well over $200,000 in interest.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The biggest mistake is budgeting only for principal and interest and forgetting taxes and insurance, which can add $400 to $700 a month in many states. A second mistake is putting less than 20 percent down without budgeting for private mortgage insurance (PMI), which typically adds 0.5 to 1 percent of the loan amount per year. Third, do not stretch to the maximum a lender approves — lenders use the 28/36 rule (housing under 28 percent of gross monthly income, all debts under 36 percent), and staying below that keeps room for repairs, utilities, and life.</p>
+<h3>What to do with the result</h3>
+<p>Use the payment figure to test different scenarios: a bigger down payment, a shorter term, or a lower price. When the monthly number fits comfortably under 28 percent of your gross pay, you have a realistic target price range to take to a lender for pre-approval. Run the numbers again whenever rates move — even half a percent changes the payment on a $340,000 loan by more than $100 a month.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -359,7 +382,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -426,5 +449,20 @@ calcMortgage();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -298,8 +311,18 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script data-cfasync="false" src="https://bicea.org/22/71ef70217ceab81b359c77148c62e3fe"></script></div>
 
   <section class="howto">
-    <h2>How the Salary & Paycheck Converter works</h2>
-    <p>Convert an annual salary into hourly, weekly, biweekly, semi-monthly and monthly pay — or turn an hourly wage into yearly earnings. Handy for comparing job offers, negotiating a raise, or checking what a salary really means per paycheck.</p>
+    <h2>How the Salary &amp; Paycheck Converter works</h2>
+    <p>Job offers are usually quoted as a yearly salary, but rent, groceries, and bills are paid by the week and month. This paycheck converter translates between annual salary and hourly wage, and breaks your pay into weekly, biweekly, semi-monthly, and monthly amounts so you can budget against real paydays.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for job seekers comparing a salaried offer against hourly work, employees checking whether a raise is meaningful, freelancers setting an hourly rate, and anyone building a budget around their actual pay schedule. If you have ever asked what $75,000 a year is per hour, this is your tool.</p>
+<h3>How the math works</h3>
+<p>The standard full-time year is 2,080 hours — 40 hours a week times 52 weeks. Divide an annual salary by 2,080 to get the hourly rate; multiply an hourly rate by 2,080 to get the yearly figure. From there, the calculator splits the annual amount by pay frequency: weekly pay is the salary divided by 52, biweekly by 26, semi-monthly (twice a month) by 24, and monthly by 12. Biweekly and semi-monthly sound similar but are not identical: biweekly means 26 paychecks a year, so two months each year have three paydays, while semi-monthly always means exactly two checks a month.</p>
+<h3>A worked example</h3>
+<p>Take a <b>$75,000 salary</b>. Per hour, that is about <b>$36.06</b>. Paid biweekly, each check is roughly $2,885 before taxes; paid semi-monthly, each check is $3,125; monthly, $6,250. Now compare an hourly offer of $38 an hour. Times 2,080 hours, that equals $79,040 a year — more than the salary — but only if you actually work all 2,080 hours. Two unpaid weeks of vacation would cut it to about $76,000. The converter makes that trade-off visible in seconds, which is exactly what you need when two offers are structured differently.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The biggest mistake is comparing gross pay as if it were take-home pay. Federal and state taxes, Social Security, Medicare, and benefits come out first, so a $75,000 salary might mean roughly $57,000 to $60,000 actually deposited, depending on your state and deductions. Use this converter for the gross comparison, then run the result through the income tax estimator for the net picture. A second mistake is forgetting overtime: hourly workers often earn time-and-a-half beyond 40 hours, which can make an hourly job pay more than its base rate suggests. Third, salaried workers should remember that unpaid time off, bonuses, and benefits like health insurance and 401(k) matching are part of total compensation, not just the salary number.</p>
+<h3>What to do with the result</h3>
+<p>Use the per-paycheck figures to build your budget around your real paydays: assign rent to the first check of the month, utilities to the second, and so on. When negotiating, convert every offer to the same unit — annual gross — before deciding. And if you are setting freelance rates, remember your hourly rate must also cover taxes, insurance, and unpaid time off, so it should be well above the employee-equivalent rate.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -350,7 +373,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -406,5 +429,20 @@ calcPaycheck();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

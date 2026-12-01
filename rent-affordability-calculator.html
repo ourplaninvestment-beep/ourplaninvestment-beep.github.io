@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -297,7 +310,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Rent Affordability Calculator works</h2>
-    <p>How much rent can you afford? Enter your annual income to get a comfortable rent, the standard 30%-of-gross-income ceiling most landlords use, and a stretch maximum — plus what is left each month after rent and your existing debts.</p>
+    <p>How much rent can you actually afford? Landlords and lenders mostly use the same yardstick — the 30 percent rule — and this calculator applies it to your income, then shows a comfortable rent, the standard ceiling, and a stretch maximum, along with what is left each month after rent and your existing debts.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for apartment hunters setting a search budget, roommates splitting a place, and anyone deciding between a cheaper unit farther away and a pricier one near work. If you know your annual or monthly income, you can get a defensible rent range in seconds.</p>
+<h3>How the math works</h3>
+<p>The rule of thumb used across the U.S. housing industry is that rent should not exceed 30 percent of your gross (before-tax) monthly income. The calculator takes your income, divides it into a monthly figure, and applies three levels: a comfortable rent below the ceiling that leaves room to save, the standard 30 percent maximum most landlords use when approving applications, and a stretch figure for expensive cities. It then subtracts the rent and your existing monthly debts from your income so you can see what remains for everything else — the number that decides whether the apartment actually works.</p>
+<h3>A worked example</h3>
+<p>On a <b>$60,000 salary</b>, gross monthly income is $5,000. The 30 percent ceiling is <b>$1,500 a month</b> — the figure most landlords will approve. A comfortable target might be around $1,250, which leaves an extra $250 a month for savings. If you also carry $400 a month in car and card payments, the picture tightens: at $1,500 rent, $3,100 remains for taxes, food, transport, and everything else; at $1,250, you keep $3,350. In expensive metros many renters stretch to 35 or 40 percent, but the calculator shows exactly what that stretch costs your remaining budget, so the trade-off is a conscious choice rather than a surprise.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The first mistake is budgeting from gross income and spending from net income: after taxes, a $60,000 salary might deposit about $3,900 a month, so a $1,500 rent is really closer to 38 percent of take-home pay. A second mistake is forgetting the costs around rent — utilities, parking, renter's insurance, and moving expenses can add $200 to $400 a month. Third, do not sign a lease at the maximum a landlord approves if it leaves nothing for an emergency fund; one car repair on a credit card costs far more than a slightly smaller apartment.</p>
+<h3>What to do with the result</h3>
+<p>Use the comfortable figure as your search filter and the 30 percent ceiling as your hard limit. If nothing in your area fits, the calculator tells you how much income you would need for the places you like — useful information for negotiating a raise or deciding whether a roommate makes sense. Re-run it whenever your income or debts change; paying off a $300 monthly debt can move your affordable rent up by the same amount.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -348,7 +371,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -405,5 +428,20 @@ calcRent();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -302,7 +315,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Compound Interest Calculator works</h2>
-    <p>See how a savings account, CD or investment portfolio grows year by year when interest earns interest. Enter a starting amount, monthly contributions, annual return and time horizon to get the final balance, total contributions and interest earned.</p>
+    <p>Compound interest is the reason starting early beats saving more later. This calculator projects how a savings account, CD, or investment portfolio grows year by year when interest earns interest of its own — including the effect of regular monthly contributions.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for anyone setting a savings goal: a first emergency fund, a house down payment, a child's college fund, or a retirement nest egg outside a workplace plan. If you have ever wondered what $200 a month actually turns into over 20 years, this tool gives you the honest answer.</p>
+<h3>How the math works</h3>
+<p>Each month, your balance grows by the monthly return (the annual rate divided by 12), and then your monthly contribution is added. Next month, you earn returns on the whole amount — your original money, your contributions, and all the interest already earned. That snowball effect is compounding. The calculator repeats this month by month for the number of years you choose, and reports three numbers: the final balance, the total you put in from your own pocket, and the interest earned on top. The gap between the first two numbers is the part your money earned by itself.</p>
+<h3>A worked example</h3>
+<p>Start with <b>$5,000</b>, add <b>$300 a month</b>, earn <b>7 percent a year</b>, and wait <b>25 years</b>. Your own contributions total $95,000 ($5,000 plus 300 times 300 months). But the final balance comes to roughly <b>$245,000</b> — meaning about $150,000 of it is growth, not money you deposited. Now start ten years later with the same $300 a month for 15 years: you contribute $59,000 and end with about $103,000. Same habit, same monthly amount — starting a decade earlier more than doubles the result. That is the whole lesson of compounding in one comparison.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The most common mistake is using an unrealistic return. A savings account might pay 4 to 5 percent in a high-yield account; a diversified stock portfolio has historically averaged around 7 percent after inflation over long periods, but with ups and downs along the way. Run the calculator at a cautious rate and a hopeful rate so you see a range, not a promise. A second mistake is forgetting inflation: money growing at 4 percent while prices rise 3 percent is only gaining about 1 percent of real buying power. Third, do not stop contributions during market dips — buying steadily is what makes the math work.</p>
+<h3>What to do with the result</h3>
+<p>Work backwards from your goal. If the projection falls short, you have three levers: start sooner, contribute more, or give it more years. Try adding just $50 a month and watch the final balance — small increases early are worth far more than large increases late. Then set up an automatic monthly transfer so the plan runs itself. If you are just starting out, a high-yield savings account is a safe first home for the money while you build the habit, and you can move to investments later once your emergency fund is in place. The exact account matters less than starting now and contributing every single month without skipping.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -353,7 +376,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -412,5 +435,20 @@ calcCompound();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

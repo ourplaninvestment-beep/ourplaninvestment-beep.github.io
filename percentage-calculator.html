@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -305,7 +318,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the Percentage Calculator works</h2>
-    <p>Three percentage jobs in one tool: what X% of a number is (discounts, tips, commissions), what percent one number is of another (scores, shares, margins), and the percentage increase or decrease between two values (raises, price changes, growth).</p>
+    <p>Percentages show up everywhere — discounts, tips, test scores, pay raises, and price changes — yet they are one of the most commonly fumbled calculations in daily life. This calculator handles the three percentage jobs everyone actually needs: finding a percent of a number, finding what percent one number is of another, and finding the percentage increase or decrease between two values.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for shoppers checking whether a sale price is really a deal, students working out grades, employees evaluating a raise, and anyone comparing two numbers that grew or shrank. If a percentage is involved, one of the three modes here answers it.</p>
+<h3>How the math works</h3>
+<p>Percent means per hundred, so every calculation is a small rearrangement of the same relationship. To find a percent of a number, multiply the number by the percentage divided by 100: 15 percent of 240 is 240 times 0.15, which is 36. To find what percent one number is of another, divide the part by the whole and multiply by 100. To find the percentage change between an old value and a new one, subtract the old from the new, divide by the old value, and multiply by 100 — a positive result is an increase, a negative one is a decrease.</p>
+<h3>A worked example</h3>
+<p>A store advertises a jacket marked down from <b>$80 to $52</b>. Is that really the 40 percent off on the sign? The change is $52 minus $80, which is negative $28; divide by the original $80 and multiply by 100, and you get <b>35 percent off</b> — a good deal, but not quite what the sign claims. Now try a pay raise: going from $50,000 to $53,500 is an increase of $3,500 divided by $50,000, or <b>7 percent</b>. And if you scored 42 out of 50 on a test, 42 divided by 50 times 100 gives <b>84 percent</b>. Three different questions, one tool, no mental arithmetic errors.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The classic mistake is using the wrong base for percentage change: always divide by the original (starting) value, not the new one. Going from $50 to $65 is a 30 percent increase, but going back from $65 to $50 is only about a 23 percent decrease — percentages are not symmetric. A second mistake is adding percentages that should be multiplied: a 50 percent discount followed by an extra 20 percent off is not 70 percent off; on a $200 item you pay $100, then $80, which is 60 percent off in total. A third mistake is confusing percentage points with percent: a rate rising from 4 percent to 5 percent rose by 1 percentage point, which is a 25 percent increase.</p>
+<h3>What to do with the result</h3>
+<p>Use the percent-of mode at the register to verify discounts and tips, the share mode for grades and budgets (what percent of your income goes to rent?), and the change mode for raises, prices, and growth rates. When a number in an advertisement or a headline sounds dramatic, running it through the change calculator takes ten seconds and often tells a calmer story.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -356,7 +379,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -438,5 +461,20 @@ calcPercentage();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

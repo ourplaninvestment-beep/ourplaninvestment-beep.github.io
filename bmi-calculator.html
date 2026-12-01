@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -299,7 +312,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the BMI Calculator works</h2>
-    <p>Calculate your body mass index from height in feet and inches and weight in pounds, matched against the CDC adult ranges — underweight, healthy, overweight and obese — plus the healthy weight range for your height.</p>
+    <p>Body mass index is the quick screening number doctors, insurers, and health apps use to sort weight into categories. This calculator computes your BMI from height in feet and inches and weight in pounds, matches it against the CDC adult ranges, and shows the healthy weight range for your height.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for adults who want a fast health check-in, people starting a fitness or weight-loss plan who need a baseline, and anyone whose doctor, employer wellness program, or insurance form has asked for a BMI figure. It uses U.S. units, so no metric conversion is needed.</p>
+<h3>How the math works</h3>
+<p>BMI is your weight relative to your height. In U.S. units the formula is: BMI equals 703 times your weight in pounds, divided by your height in inches squared. The result is matched against the CDC adult categories: below <b>18.5</b> is underweight, <b>18.5 to 24.9</b> is the healthy range, <b>25 to 29.9</b> is overweight, and <b>30 and above</b> is obese. The calculator also works the formula backwards to show the weight range that would put you inside the healthy band for your height — often the most useful number on the page.</p>
+<h3>A worked example</h3>
+<p>Take someone who is <b>5 feet 9 inches</b> tall (69 inches) and weighs <b>180 pounds</b>. BMI equals 703 times 180, divided by 69 squared (4,761), which gives about <b>26.6</b> — inside the overweight range. For that height, the healthy range runs from roughly 125 to 168 pounds. So losing about 12 pounds would bring this person to the top of the healthy band. Notice how the healthy range is wide — more than 40 pounds — which is why BMI is a screening tool rather than a precise measure of anyone's health.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The biggest mistake is treating BMI as a diagnosis. It does not distinguish muscle from fat, so athletes and weightlifters often score as overweight while being very lean, and it says nothing about where fat is stored, which matters for health risk. Age, sex, and ethnicity also affect what a given BMI means. A second mistake is using BMI for children and teens — for under-18s, doctors use age-and-sex percentile charts instead. Third, do not chase the very bottom of the healthy range; anywhere inside 18.5 to 24.9 is considered healthy, and sustainable habits beat aggressive dieting.</p>
+<h3>What to do with the result</h3>
+<p>Use your BMI as a starting point for a conversation with your doctor, not a verdict. If you are above the healthy range, even a 5 to 10 percent weight loss improves blood pressure, blood sugar, and joint stress measurably. Combine the number with other signals — waist size, energy, sleep, and how your clothes fit — and recheck every few months rather than daily, since normal water-weight swings can move the figure by a point or more. Waist circumference is a particularly useful companion measure: for most adults, a waist over 40 inches for men or 35 inches for women signals higher health risk regardless of what the BMI alone says.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -350,7 +373,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -406,5 +429,20 @@ calcBMI();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

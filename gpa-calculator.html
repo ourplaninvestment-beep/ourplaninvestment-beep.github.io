@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -297,7 +310,17 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
   <section class="howto">
     <h2>How the GPA Calculator works</h2>
-    <p>Add your classes, letter grades and credit hours to get your weighted GPA on the standard U.S. 4.0 scale — the same calculation high schools and colleges use for transcripts, scholarships and academic standing.</p>
+    <p>Your grade point average follows you onto transcripts, scholarship applications, and job resumes, yet many students are unsure how it is actually computed. This calculator takes your classes, letter grades, and credit hours and produces your weighted GPA on the standard U.S. 4.0 scale.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for high school students tracking honor roll or college admissions requirements, college students checking academic standing or scholarship minimums, and anyone planning what grades they need this term to reach a target GPA. If you have a list of courses and grades, you can get your GPA in under a minute.</p>
+<h3>How the math works</h3>
+<p>Each letter grade converts to grade points on the 4.0 scale: <b>A equals 4.0</b>, B equals 3.0, C equals 2.0, D equals 1.0, and F equals 0. Many schools use plus and minus grades too, where an A-minus is 3.7, a B-plus is 3.3, and so on. Each course's points are multiplied by its credit hours — a 4-credit A contributes more than a 1-credit A — and the products are added together and divided by the total credit hours. That weighted average is your GPA. The credit weighting is why a single grade in a heavy course moves your GPA more than the same grade in a light one.</p>
+<h3>A worked example</h3>
+<p>Say your semester looks like this: English, 3 credits, grade A (4.0); Algebra, 4 credits, grade B (3.0); Biology, 4 credits, grade A-minus (3.7); History, 3 credits, grade B-plus (3.3); and PE, 1 credit, grade A (4.0). Multiply points by credits: 12.0 plus 12.0 plus 14.8 plus 9.9 plus 4.0 equals 52.7 quality points. Total credits are 15. Divide 52.7 by 15 and your GPA is about <b>3.51</b> — comfortably above the 3.5 line many honor rolls and scholarships use. Notice that the 4-credit B in Algebra pulled the average down more than the 1-credit A in PE could pull it up; that is weighting at work.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The first mistake is averaging letter grades without credit weights, which gives a wrong answer whenever courses carry different credits. A second mistake is mixing scales: some high schools report weighted GPAs above 4.0 for honors and AP classes, while colleges usually recalculate on the plain 4.0 scale — know which one your audience wants. Third, remember that an F still counts in the denominator at most schools: it adds credits with zero points, which is why one failed course can drop a GPA sharply, and why retaking it (where the school replaces the grade) is often worth it. Finally, cumulative GPA moves slowly once you have many credits, so one great semester lifts a freshman far more than a senior.</p>
+<h3>What to do with the result</h3>
+<p>Use your GPA to plan: enter your current courses with the grades you are aiming for and see whether you clear the threshold you need for a scholarship, a program, or good standing (usually 2.0 in college). If you are below target, the calculator shows which course gives the most leverage — improving a grade in a 4-credit class beats the same improvement in a 1-credit class every time. Recheck after each grading period so there are no surprises at transcript time.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -348,7 +371,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -418,5 +441,20 @@ calcGPA();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>

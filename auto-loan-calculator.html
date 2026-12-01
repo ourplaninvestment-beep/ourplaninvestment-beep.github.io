@@ -246,6 +246,19 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a b{display:block;margin-bottom:4px}
   .more-tools a span{font-size:13.5px;color:#9db8d2}
 </style>
+<style>
+  /* 3D modern upgrade */
+  .tool-hero{background:radial-gradient(900px 420px at 20% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(47,174,135,.14),transparent 60%)}
+  .workspace{perspective:1200px}
+  .ws-body{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);transform-style:preserve-3d;will-change:transform}
+  .big-result{background:linear-gradient(92deg,#f2c14e,#ffe9a8 55%,#2fae87);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .howto{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+  .howto h3{margin:18px 0 6px;font-size:17.5px;color:#ffe9a8}
+  .howto p{line-height:1.7}
+  .more-tools a{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+  .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+</style>
 </head>
 <body>
 
@@ -299,8 +312,18 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script data-cfasync="false" src="https://bicea.org/22/71ef70217ceab81b359c77148c62e3fe"></script></div>
 
   <section class="howto">
-    <h2>How the Auto & Loan Calculator works</h2>
-    <p>Financing a car, consolidating debt or taking a student loan? This loan payment calculator shows the monthly payment, total interest and full payoff cost for any loan amount, APR and term in months — so a low monthly payment never hides an expensive loan.</p>
+    <h2>How the Auto &amp; Loan Calculator works</h2>
+    <p>Whether you are financing a car, consolidating credit card debt, or borrowing for school, the monthly payment is only half the story. This loan calculator shows the monthly payment, the total interest, and the full payoff cost of any loan, so a low monthly payment never hides an expensive loan.</p>
+<h3>Who this calculator is for</h3>
+<p>It is for car buyers comparing dealer financing against a bank loan, anyone considering a personal loan, and borrowers deciding between a shorter term with higher payments or a longer term with lower payments. If a lender quotes you an amount, a rate, and a term, this tool turns that quote into the true cost.</p>
+<h3>How the math works</h3>
+<p>Like a mortgage, most consumer loans are amortized: you pay the same amount every month, and each payment covers that month's interest first, with the rest reducing the balance. The payment depends on three things — how much you borrow, the annual percentage rate (APR), and the number of months. The calculator applies the standard loan formula using the monthly rate (APR divided by 12), then multiplies the payment by the number of months to get the total you will repay. The difference between that total and the amount borrowed is your total interest.</p>
+<h3>A worked example</h3>
+<p>Imagine a <b>$25,000 auto loan</b> at <b>7.5 percent APR</b> for <b>60 months</b>. The monthly payment works out to about $501. Over five years you pay roughly $30,060 in total, meaning about <b>$5,060 in interest</b>. Now stretch the same loan to 72 months: the payment drops to about $433, which feels easier, but total interest climbs to roughly $6,160 — about $1,100 more for the privilege of paying longer. On the other hand, a 48-month term raises the payment to about $604 but cuts interest to around $4,000. Seeing all three numbers side by side is exactly what this calculator is for.</p>
+<h3>Common mistakes to avoid</h3>
+<p>The classic mistake is shopping by monthly payment alone. Dealers know a longer term makes almost any car look affordable, but you end up paying thousands more and can owe more than the car is worth for years. A second mistake is ignoring fees: an origination fee on a personal loan effectively raises your APR, so compare loans by APR, not just the interest rate. Third, check whether the loan has a prepayment penalty before planning to pay it off early — most auto and personal loans do not, but some do.</p>
+<h3>What to do with the result</h3>
+<p>Use the total interest figure as your real comparison number when you have two or three loan offers. If the payment fits your budget at a shorter term, take the shorter term and bank the interest savings. And if you already have a loan, run the numbers with extra principal payments in mind — even $50 extra a month on a $25,000 loan can shave months off the payoff and save hundreds in interest. It is also worth re-running the calculator whenever your credit score improves, because refinancing an existing loan at a lower rate can cut both the payment and the total interest without extending the term.</p>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
@@ -351,7 +374,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
       <div><h3>Disclaimer</h3><p>Results are estimates for education and planning only, not financial, tax, legal or medical advice. Rates and brackets change — confirm important decisions with a qualified professional.</p></div>
     </div>
-    <p class="fine">USA Tools — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
+    <p class="fine">USA Tools by RTM Headlines — free calculators for the United States. Tax figures use IRS 2025 brackets; last reviewed December 2026.</p>
   </div>
 </footer>
 
@@ -405,5 +428,20 @@ calcLoan();
 
 </script>
 
+<script>
+(function(){
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+  document.querySelectorAll(".ws-body").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateY(" + ((x-.5)*5).toFixed(2) + "deg) rotateX(" + ((.5-y)*4).toFixed(2) + "deg)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+})();
+</script>
 </body>
 </html>
