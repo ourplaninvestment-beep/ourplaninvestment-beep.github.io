@@ -331,6 +331,10 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8fb280e3ef16bbaf9a205cf7a4bdc65e"></script></div>
 
+  <h2 style="margin:26px 0 4px">Sales tax rates by state 2026</h2>
+  <p class="note" style="margin:0 0 14px">Statewide base rates for all 50 states and Washington, DC. Your real rate adds city, county and district taxes on top — combined U.S. rates commonly run 7–10%.</p>
+  <div class="tax-cols" id="taxTables"></div>
+
   <h2 style="margin:26px 0 4px">More free calculators</h2>
   <div class="more-tools">
       <a href="mortgage-calculator.html"><b>Mortgage Calculator</b><span>Monthly house payment with taxes, insurance & HOA.</span></a>
@@ -419,7 +423,7 @@ var STATE_TAX = [
   });
   /* Render the by-state tables in three balanced columns */
   var wrap = $("taxTables"), per = Math.ceil(STATE_TAX.length/3);
-  for(var c=0;c<3;c++){
+  if(wrap) for(var c=0;c<3;c++){
     var rows = STATE_TAX.slice(c*per,(c+1)*per).map(function(s){
       return '<tr><td>'+s[0]+'</td><td>'+(s[1]===0 ? "No tax" : s[1].toFixed(3).replace(/0+$/,"").replace(/\.$/,".00")+"%")+'</td></tr>';
     }).join("");
