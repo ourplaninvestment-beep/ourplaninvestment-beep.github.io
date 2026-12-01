@@ -308,7 +308,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       USA Tools
     </a>
     <nav class="topnav" aria-label="Tool categories">
-      <a href="#tools">All Tools</a><a href="#workspace">Calculator</a><a href="#guides">Guides</a><a href="#faq">FAQ</a>
+      <a href="#tools">All Tools</a><a href="#workspace">Calculator</a><a href="headlines.html">Headlines</a><a href="#guides">Guides</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </div>
@@ -406,259 +406,20 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   </div>
 
   <!-- ================= WORKSPACE ================= -->
-  <section class="workspace reveal" id="workspace" aria-live="polite">
-    <div class="ws-head">
-      <h2 id="wsTitle">Mortgage Calculator</h2>
-      <p id="wsDesc">Estimate your monthly house payment with taxes, insurance and HOA included.</p>
-    </div>
-    <div class="ws-body">
-
-      <!-- MORTGAGE -->
-      <div class="tool-panel on" id="panel-mortgage">
-        <div style="display:contents">
-        <form class="ws-form" id="form-mortgage">
-          <div class="row2">
-            <div class="field"><label for="m-price">Home price</label><input id="m-price" type="number" value="425000" min="0" step="1000"></div>
-            <div class="field"><label for="m-down">Down payment</label><input id="m-down" type="number" value="85000" min="0" step="1000"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="m-rate">Interest rate (%)</label><input id="m-rate" type="number" value="6.6" min="0" step="0.05"></div>
-            <div class="field"><label for="m-term">Loan term</label>
-              <select id="m-term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="m-tax">Property tax / year</label><input id="m-tax" type="number" value="5100" min="0" step="100"></div>
-            <div class="field"><label for="m-ins">Home insurance / year</label><input id="m-ins" type="number" value="1800" min="0" step="50"></div>
-          </div>
-          <div class="field"><label for="m-hoa">HOA dues / month</label><input id="m-hoa" type="number" value="0" min="0" step="10"></div>
-          <button class="btn" type="submit">Calculate payment</button>
-        </form>
-        <div class="ws-result" id="res-mortgage"></div>
-        </div>
-      </div>
-
-      <!-- LOAN -->
-      <div class="tool-panel" id="panel-loan">
-        <div style="display:contents">
-        <form class="ws-form" id="form-loan">
-          <div class="field"><label for="l-amt">Loan amount <span class="hint">(auto, personal, student…)</span></label><input id="l-amt" type="number" value="25000" min="0" step="500"></div>
-          <div class="row2">
-            <div class="field"><label for="l-rate">Interest rate (% APR)</label><input id="l-rate" type="number" value="7.9" min="0" step="0.1"></div>
-            <div class="field"><label for="l-months">Term (months)</label><input id="l-months" type="number" value="60" min="1" step="1"></div>
-          </div>
-          <button class="btn" type="submit">Calculate loan</button>
-          <p class="note">Works for car loans, personal loans and student loans — same math, any purpose.</p>
-        </form>
-        <div class="ws-result" id="res-loan"></div>
-        </div>
-      </div>
-
-      <!-- COMPOUND -->
-      <div class="tool-panel" id="panel-compound">
-        <div style="display:contents">
-        <form class="ws-form" id="form-compound">
-          <div class="row2">
-            <div class="field"><label for="c-principal">Starting amount</label><input id="c-principal" type="number" value="10000" min="0" step="500"></div>
-            <div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" value="300" min="0" step="25"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" value="8" min="0" step="0.25"></div>
-            <div class="field"><label for="c-years">Years to grow</label><input id="c-years" type="number" value="20" min="1" max="60" step="1"></div>
-          </div>
-          <button class="btn" type="submit">Project growth</button>
-        </form>
-        <div class="ws-result" id="res-compound"></div>
-        </div>
-      </div>
-
-      <!-- PAYCHECK -->
-      <div class="tool-panel" id="panel-paycheck">
-        <div style="display:contents">
-        <form class="ws-form" id="form-paycheck">
-          <div class="field"><label for="p-amt">Amount</label><input id="p-amt" type="number" value="75000" min="0" step="500"></div>
-          <div class="field"><label for="p-type">This amount is my…</label>
-            <select id="p-type"><option value="salary" selected>Annual salary</option><option value="hourly">Hourly wage</option></select></div>
-          <div class="field"><label for="p-hours">Hours per week</label><input id="p-hours" type="number" value="40" min="1" max="100" step="1"></div>
-          <button class="btn" type="submit">Convert pay</button>
-          <p class="note">Gross pay before taxes and deductions, based on 52 weeks a year.</p>
-        </form>
-        <div class="ws-result" id="res-paycheck"></div>
-        </div>
-      </div>
-
-      <!-- TAX -->
-      <div class="tool-panel" id="panel-tax">
-        <div style="display:contents">
-        <form class="ws-form" id="form-tax">
-          <div class="field"><label for="t-income">Annual gross income</label><input id="t-income" type="number" value="85000" min="0" step="1000"></div>
-          <div class="field"><label for="t-status">Filing status</label>
-            <select id="t-status"><option value="single" selected>Single</option><option value="married">Married filing jointly</option><option value="head">Head of household</option></select></div>
-          <button class="btn" type="submit">Estimate federal tax</button>
-          <p class="note">Uses 2025 federal brackets and the standard deduction. Estimate only — state tax, credits and deductions will change your real bill.</p>
-        </form>
-        <div class="ws-result" id="res-tax"></div>
-        </div>
-      </div>
-
-      <!-- BMI -->
-      <div class="tool-panel" id="panel-bmi">
-        <div style="display:contents">
-        <form class="ws-form" id="form-bmi">
-          <div class="row2">
-            <div class="field"><label for="b-ft">Height — feet</label><input id="b-ft" type="number" value="5" min="1" max="8" step="1"></div>
-            <div class="field"><label for="b-in">Height — inches</label><input id="b-in" type="number" value="9" min="0" max="11" step="1"></div>
-          </div>
-          <div class="field"><label for="b-lb">Weight (lbs)</label><input id="b-lb" type="number" value="175" min="1" step="1"></div>
-          <button class="btn" type="submit">Calculate BMI</button>
-        </form>
-        <div class="ws-result" id="res-bmi"></div>
-        </div>
-      </div>
-
-      <!-- TIP -->
-      <div class="tool-panel" id="panel-tip">
-        <div style="display:contents">
-        <form class="ws-form" id="form-tip">
-          <div class="field"><label for="tip-bill">Bill total</label><input id="tip-bill" type="number" value="86.40" min="0" step="0.01"></div>
-          <div class="row2">
-            <div class="field"><label for="tip-pct">Tip (%)</label>
-              <select id="tip-pct"><option value="10">10%</option><option value="15">15%</option><option value="18">18%</option><option value="20" selected>20%</option><option value="22">22%</option><option value="25">25%</option></select></div>
-            <div class="field"><label for="tip-people">Split between</label><input id="tip-people" type="number" value="2" min="1" step="1"></div>
-          </div>
-          <button class="btn" type="submit">Split the bill</button>
-          <p class="note">In the U.S., 18–20% is standard for good table service; 20%+ for great service.</p>
-        </form>
-        <div class="ws-result" id="res-tip"></div>
-        </div>
-      </div>
-
-      <!-- AGE -->
-      <div class="tool-panel" id="panel-age">
-        <div style="display:contents">
-        <form class="ws-form" id="form-age">
-          <div class="field"><label for="a-dob">Date of birth</label><input id="a-dob" type="date" value="1995-06-15"></div>
-          <div class="field"><label for="a-at">Age at date <span class="hint">(leave as today if unsure)</span></label><input id="a-at" type="date"></div>
-          <button class="btn" type="submit">Calculate age</button>
-        </form>
-        <div class="ws-result" id="res-age"></div>
-        </div>
-      </div>
-
-      <!-- GPA -->
-      <div class="tool-panel" id="panel-gpa">
-        <div style="display:contents">
-        <form class="ws-form" id="form-gpa">
-          <div id="gpaRows"></div>
-          <button class="btn secondary" type="button" id="gpaAdd" style="margin-bottom:12px">+ Add a class</button>
-          <button class="btn" type="submit">Calculate GPA</button>
-          <p class="note">Standard 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.</p>
-        </form>
-        <div class="ws-result" id="res-gpa"></div>
-        </div>
-      </div>
-
-      <!-- CREDIT CARD PAYOFF -->
-      <div class="tool-panel" id="panel-creditcard">
-        <div style="display:contents">
-        <form class="ws-form" id="form-creditcard">
-          <div class="field"><label for="cc-balance">Card balance</label><input id="cc-balance" type="number" value="5000" min="0" step="100"></div>
-          <div class="row2">
-            <div class="field"><label for="cc-apr">APR (%)</label><input id="cc-apr" type="number" value="22.9" min="0" step="0.1"></div>
-            <div class="field"><label for="cc-pay">Monthly payment</label><input id="cc-pay" type="number" value="200" min="0" step="10"></div>
-          </div>
-          <button class="btn" type="submit">Calculate payoff date</button>
-          <p class="note">A fixed payment beats the minimum every time — minimums shrink as your balance falls, which stretches the debt for years.</p>
-        </form>
-        <div class="ws-result" id="res-creditcard"></div>
-        </div>
-      </div>
-
-      <!-- RENT -->
-      <div class="tool-panel" id="panel-rent">
-        <div style="display:contents">
-        <form class="ws-form" id="form-rent">
-          <div class="field"><label for="rent-income">Annual gross income</label><input id="rent-income" type="number" value="60000" min="0" step="1000"></div>
-          <div class="field"><label for="rent-debts">Monthly debts <span class="hint">(car, cards, student loans — optional)</span></label><input id="rent-debts" type="number" value="350" min="0" step="25"></div>
-          <button class="btn" type="submit">How much rent can I afford?</button>
-          <p class="note">Landlords commonly require gross income of about 3× the rent, and use the 30% rule as a guide.</p>
-        </form>
-        <div class="ws-result" id="res-rent"></div>
-        </div>
-      </div>
-
-      <!-- SALES TAX -->
-      <div class="tool-panel" id="panel-salestax">
-        <div style="display:contents">
-        <form class="ws-form" id="form-salestax">
-          <div class="field"><label for="st-price">Price before tax</label><input id="st-price" type="number" value="100" min="0" step="1"></div>
-          <div class="field"><label for="st-state">State <span class="hint">(fills the 2025 statewide base rate)</span></label>
-            <select id="st-state"></select></div>
-          <div class="field"><label for="st-rate">Sales tax rate (%) <span class="hint">— add local tax if you know it</span></label><input id="st-rate" type="number" value="7.25" min="0" step="0.01"></div>
-          <button class="btn" type="submit">Calculate total</button>
-          <p class="note">Statewide base rates only. Cities, counties and transit districts add local tax, so most shoppers pay more than the base rate.</p>
-        </form>
-        <div class="ws-result" id="res-salestax"></div>
-        </div>
-      </div>
-
-      <!-- PERCENTAGE -->
-      <div class="tool-panel" id="panel-percentage">
-        <div style="display:contents">
-        <form class="ws-form" id="form-percentage">
-          <div class="field"><label for="pct-mode">I want to…</label>
-            <select id="pct-mode">
-              <option value="of" selected>Find what X% of a number is</option>
-              <option value="iswhat">Find what percent X is of Y</option>
-              <option value="change">Find the % increase / decrease</option>
-            </select></div>
-          <div class="row2">
-            <div class="field"><label for="pct-a" id="pct-a-label">Percent (%)</label><input id="pct-a" type="number" value="15" step="any"></div>
-            <div class="field"><label for="pct-b" id="pct-b-label">Of this number</label><input id="pct-b" type="number" value="240" step="any"></div>
-          </div>
-          <button class="btn" type="submit">Calculate percentage</button>
-          <p class="note">Handy for discounts, tips, test scores, raises and price changes.</p>
-        </form>
-        <div class="ws-result" id="res-percentage"></div>
-        </div>
-      </div>
-
-      <!-- RETIREMENT -->
-      <div class="tool-panel" id="panel-retirement">
-        <div style="display:contents">
-        <form class="ws-form" id="form-retirement">
-          <div class="row2">
-            <div class="field"><label for="r-age">Current age</label><input id="r-age" type="number" value="30" min="1" max="99" step="1"></div>
-            <div class="field"><label for="r-retire">Retirement age</label><input id="r-retire" type="number" value="65" min="2" max="100" step="1"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="r-saved">Saved so far (401k / IRA)</label><input id="r-saved" type="number" value="25000" min="0" step="1000"></div>
-            <div class="field"><label for="r-monthly">Monthly contribution</label><input id="r-monthly" type="number" value="500" min="0" step="25"></div>
-          </div>
-          <div class="field"><label for="r-rate">Expected annual return (%)</label><input id="r-rate" type="number" value="7" min="0" step="0.25"></div>
-          <button class="btn" type="submit">Project retirement savings</button>
-        </form>
-        <div class="ws-result" id="res-retirement"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= POPULAR SEARCHES ================= -->
   <section class="section reveal" id="popular">
     <div class="section-head"><h2>Popular searches <span class="accent-word">in the USA</span></h2></div>
     <p class="lede">The money questions Americans type into Google every day — each one opens the matching calculator, already explained below it.</p>
     <div class="pop-links">
-      <a href="#workspace" data-tool-link="creditcard">How long to pay off a credit card?</a>
-      <a href="#workspace" data-tool-link="rent">How much rent can I afford?</a>
-      <a href="#workspace" data-tool-link="mortgage">Mortgage payment on a $400k house</a>
-      <a href="#workspace" data-tool-link="salestax">Sales tax in my state</a>
-      <a href="#workspace" data-tool-link="tax">Tax on an $85,000 salary</a>
-      <a href="#workspace" data-tool-link="percentage">What is 15% of 240?</a>
-      <a href="#workspace" data-tool-link="paycheck">$75,000 a year is how much an hour?</a>
-      <a href="#workspace" data-tool-link="retirement">401(k) at age 65</a>
-      <a href="#workspace" data-tool-link="compound">Compound interest over 20 years</a>
-      <a href="#workspace" data-tool-link="tip">Tip on a $86 check, split 2 ways</a>
+      <a href="credit-card-payoff-calculator.html">How long to pay off a credit card?</a>
+      <a href="rent-affordability-calculator.html">How much rent can I afford?</a>
+      <a href="mortgage-calculator.html">Mortgage payment on a $400k house</a>
+      <a href="sales-tax-calculator.html">Sales tax in my state</a>
+      <a href="income-tax-calculator.html">Tax on an $85,000 salary</a>
+      <a href="percentage-calculator.html">What is 15% of 240?</a>
+      <a href="paycheck-calculator.html">$75,000 a year is how much an hour?</a>
+      <a href="retirement-calculator.html">401(k) at age 65</a>
+      <a href="compound-interest-calculator.html">Compound interest over 20 years</a>
+      <a href="tip-calculator.html">Tip on a $86 check, split 2 ways</a>
     </div>
   </section>
 
@@ -685,20 +446,20 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <div class="section-head"><h2>Every calculator, <span class="accent-word">explained</span></h2></div>
     <p class="lede">What each tool works out, when to use it, and the numbers behind it — so you can search less and decide faster.</p>
     <div class="guides">
-      <article class="guide"><h3><a href="#workspace" data-tool-link="mortgage">Mortgage Calculator</a></h3><p>Buying a home in the United States? Enter the home price, down payment, interest rate and loan term to get the full monthly PITI payment — principal and interest plus property tax, homeowners insurance and HOA dues. Compare a 30-year against a 15-year term to see the total interest difference before you talk to a lender.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="tax">Income Tax Calculator 2025</a></h3><p>Estimate your 2025 federal income tax in seconds using the official IRS brackets and standard deductions for single, married-filing-jointly and head-of-household filers. See your effective tax rate, your top marginal bracket and your take-home pay side by side — useful before a raise, a new job or tax season.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="loan">Auto &amp; Loan Calculator</a></h3><p>Financing a car, consolidating debt or taking a student loan? This loan payment calculator shows the monthly payment, total interest and full payoff cost for any loan amount, APR and term in months — so a low monthly payment never hides an expensive loan.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="paycheck">Paycheck &amp; Salary Calculator</a></h3><p>Convert an annual salary into hourly, weekly, biweekly, semi-monthly and monthly pay — or turn an hourly wage into yearly earnings. Handy for comparing job offers, negotiating a raise, or checking what a salary really means per paycheck.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="retirement">Retirement &amp; 401(k) Calculator</a></h3><p>Project what your 401(k) or IRA could be worth at retirement based on what you have saved today, your monthly contribution and an expected annual return. Small monthly increases compound into large differences over 30–35 years — try adding $100 a month and see.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="compound">Compound Interest Calculator</a></h3><p>See how a savings account, CD or investment portfolio grows year by year when interest earns interest. Enter a starting amount, monthly contributions, annual return and time horizon to get the final balance, total contributions and interest earned.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="bmi">BMI Calculator</a></h3><p>Calculate your body mass index from height in feet and inches and weight in pounds, matched against the CDC adult ranges — underweight, healthy, overweight and obese — plus the healthy weight range for your height.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="tip">Tip Calculator</a></h3><p>Work out the right tip at U.S. restaurants and split the check fairly between any number of people. Choose 15%, 18%, 20% or more and see the tip, the total, and exactly what each person owes.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="gpa">GPA Calculator</a></h3><p>Add your classes, letter grades and credit hours to get your weighted GPA on the standard U.S. 4.0 scale — the same calculation high schools and colleges use for transcripts, scholarships and academic standing.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="age">Age Calculator</a></h3><p>Find an exact age in years, months and days at any date, plus total days and weeks lived, the weekday you were born, and a countdown to your next birthday. Useful for forms, eligibility checks and anniversaries.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="creditcard">Credit Card Payoff Calculator</a></h3><p>Enter your card balance, APR and the fixed monthly payment you can afford to see exactly how many months until you are debt-free, the payoff date, and the total interest you will pay. Raise the payment by $50 and watch months and interest fall — the fastest honest way to see what extra payments are worth.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="rent">Rent Affordability Calculator</a></h3><p>How much rent can you afford? Enter your annual income to get a comfortable rent, the standard 30%-of-gross-income ceiling most landlords use, and a stretch maximum — plus what is left each month after rent and your existing debts.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="salestax">Sales Tax Calculator</a></h3><p>Pick your state to load its 2025 statewide base rate, enter the price, and get the tax amount and true total before you reach the register. Works for any rate too — add your city or county tax on top of the state rate for a combined figure.</p></article>
-      <article class="guide"><h3><a href="#workspace" data-tool-link="percentage">Percentage Calculator</a></h3><p>Three percentage jobs in one tool: what X% of a number is (discounts, tips, commissions), what percent one number is of another (scores, shares, margins), and the percentage increase or decrease between two values (raises, price changes, growth).</p></article>
+      <article class="guide"><h3><a href="mortgage-calculator.html">Mortgage Calculator</a></h3><p>Buying a home in the United States? Enter the home price, down payment, interest rate and loan term to get the full monthly PITI payment — principal and interest plus property tax, homeowners insurance and HOA dues. Compare a 30-year against a 15-year term to see the total interest difference before you talk to a lender.</p></article>
+      <article class="guide"><h3><a href="income-tax-calculator.html">Income Tax Calculator 2025</a></h3><p>Estimate your 2025 federal income tax in seconds using the official IRS brackets and standard deductions for single, married-filing-jointly and head-of-household filers. See your effective tax rate, your top marginal bracket and your take-home pay side by side — useful before a raise, a new job or tax season.</p></article>
+      <article class="guide"><h3><a href="auto-loan-calculator.html">Auto &amp; Loan Calculator</a></h3><p>Financing a car, consolidating debt or taking a student loan? This loan payment calculator shows the monthly payment, total interest and full payoff cost for any loan amount, APR and term in months — so a low monthly payment never hides an expensive loan.</p></article>
+      <article class="guide"><h3><a href="paycheck-calculator.html">Paycheck &amp; Salary Calculator</a></h3><p>Convert an annual salary into hourly, weekly, biweekly, semi-monthly and monthly pay — or turn an hourly wage into yearly earnings. Handy for comparing job offers, negotiating a raise, or checking what a salary really means per paycheck.</p></article>
+      <article class="guide"><h3><a href="retirement-calculator.html">Retirement &amp; 401(k) Calculator</a></h3><p>Project what your 401(k) or IRA could be worth at retirement based on what you have saved today, your monthly contribution and an expected annual return. Small monthly increases compound into large differences over 30–35 years — try adding $100 a month and see.</p></article>
+      <article class="guide"><h3><a href="compound-interest-calculator.html">Compound Interest Calculator</a></h3><p>See how a savings account, CD or investment portfolio grows year by year when interest earns interest. Enter a starting amount, monthly contributions, annual return and time horizon to get the final balance, total contributions and interest earned.</p></article>
+      <article class="guide"><h3><a href="bmi-calculator.html">BMI Calculator</a></h3><p>Calculate your body mass index from height in feet and inches and weight in pounds, matched against the CDC adult ranges — underweight, healthy, overweight and obese — plus the healthy weight range for your height.</p></article>
+      <article class="guide"><h3><a href="tip-calculator.html">Tip Calculator</a></h3><p>Work out the right tip at U.S. restaurants and split the check fairly between any number of people. Choose 15%, 18%, 20% or more and see the tip, the total, and exactly what each person owes.</p></article>
+      <article class="guide"><h3><a href="gpa-calculator.html">GPA Calculator</a></h3><p>Add your classes, letter grades and credit hours to get your weighted GPA on the standard U.S. 4.0 scale — the same calculation high schools and colleges use for transcripts, scholarships and academic standing.</p></article>
+      <article class="guide"><h3><a href="age-calculator.html">Age Calculator</a></h3><p>Find an exact age in years, months and days at any date, plus total days and weeks lived, the weekday you were born, and a countdown to your next birthday. Useful for forms, eligibility checks and anniversaries.</p></article>
+      <article class="guide"><h3><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></h3><p>Enter your card balance, APR and the fixed monthly payment you can afford to see exactly how many months until you are debt-free, the payoff date, and the total interest you will pay. Raise the payment by $50 and watch months and interest fall — the fastest honest way to see what extra payments are worth.</p></article>
+      <article class="guide"><h3><a href="rent-affordability-calculator.html">Rent Affordability Calculator</a></h3><p>How much rent can you afford? Enter your annual income to get a comfortable rent, the standard 30%-of-gross-income ceiling most landlords use, and a stretch maximum — plus what is left each month after rent and your existing debts.</p></article>
+      <article class="guide"><h3><a href="sales-tax-calculator.html">Sales Tax Calculator</a></h3><p>Pick your state to load its 2025 statewide base rate, enter the price, and get the tax amount and true total before you reach the register. Works for any rate too — add your city or county tax on top of the state rate for a combined figure.</p></article>
+      <article class="guide"><h3><a href="percentage-calculator.html">Percentage Calculator</a></h3><p>Three percentage jobs in one tool: what X% of a number is (discounts, tips, commissions), what percent one number is of another (scores, shares, margins), and the percentage increase or decrease between two values (raises, price changes, growth).</p></article>
     </div>
   </section>
 
@@ -724,7 +485,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <div class="section-head"><h2>Sales tax by state <span class="accent-word">2025</span></h2></div>
     <p class="lede">Statewide base sales tax rates for all 50 states and Washington, DC. Your real rate is this base plus city, county and district taxes — in many places the combined rate runs 1–3 points higher. Five states (AK, DE, MT, NH, OR) have no statewide tax; Alaska still allows local taxes.</p>
     <div class="tax-cols" id="taxTables"></div>
-    <p class="note" style="margin-top:14px">Rates shown are statewide base rates in effect for 2025, for general merchandise. Groceries, clothing and medicines are taxed differently in many states — some exempt them entirely. Use the <a href="#workspace" data-tool-link="salestax">sales tax calculator</a> above to total any purchase.</p>
+    <p class="note" style="margin-top:14px">Rates shown are statewide base rates in effect for 2025, for general merchandise. Groceries, clothing and medicines are taxed differently in many states — some exempt them entirely. Use the <a href="sales-tax-calculator.html">sales tax calculator</a> above to total any purchase.</p>
   </section>
 
   <!-- ================= FAQ ================= -->
@@ -747,18 +508,18 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   <div class="wrap">
     <div class="cols">
       <div><h3>Popular Calculators</h3><p>
-        <a href="#workspace" data-tool-link="mortgage">Mortgage Calculator</a><br>
-        <a href="#workspace" data-tool-link="tax">Income Tax Calculator 2025</a><br>
-        <a href="#workspace" data-tool-link="loan">Auto &amp; Loan Calculator</a><br>
-        <a href="#workspace" data-tool-link="paycheck">Paycheck Calculator</a><br>
-        <a href="#workspace" data-tool-link="retirement">Retirement Calculator</a><br>
-        <a href="#workspace" data-tool-link="compound">Compound Interest Calculator</a><br>
-        <a href="#workspace" data-tool-link="creditcard">Credit Card Payoff Calculator</a><br>
-        <a href="#workspace" data-tool-link="rent">Rent Affordability Calculator</a><br>
-        <a href="#workspace" data-tool-link="salestax">Sales Tax Calculator</a> · <a href="#sales-tax-by-state">Sales Tax by State 2025</a><br>
-        <a href="#workspace" data-tool-link="percentage">Percentage Calculator</a><br>
-        <a href="#workspace" data-tool-link="bmi">BMI Calculator</a> · <a href="#workspace" data-tool-link="tip">Tip Calculator</a><br>
-        <a href="#workspace" data-tool-link="gpa">GPA Calculator</a> · <a href="#workspace" data-tool-link="age">Age Calculator</a>
+        <a href="mortgage-calculator.html">Mortgage Calculator</a><br>
+        <a href="income-tax-calculator.html">Income Tax Calculator 2025</a><br>
+        <a href="auto-loan-calculator.html">Auto &amp; Loan Calculator</a><br>
+        <a href="paycheck-calculator.html">Paycheck Calculator</a><br>
+        <a href="retirement-calculator.html">Retirement Calculator</a><br>
+        <a href="compound-interest-calculator.html">Compound Interest Calculator</a><br>
+        <a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a><br>
+        <a href="rent-affordability-calculator.html">Rent Affordability Calculator</a><br>
+        <a href="sales-tax-calculator.html">Sales Tax Calculator</a> · <a href="#sales-tax-by-state">Sales Tax by State 2025</a><br>
+        <a href="percentage-calculator.html">Percentage Calculator</a><br>
+        <a href="bmi-calculator.html">BMI Calculator</a> · <a href="tip-calculator.html">Tip Calculator</a><br>
+        <a href="gpa-calculator.html">GPA Calculator</a> · <a href="age-calculator.html">Age Calculator</a>
       </p></div>
       <div><h3>About USA Tools</h3><p>Free, fast calculators built for everyday American money and life questions — mortgages, paychecks, taxes, loans, health and school. No sign-ups, no paywalls.</p></div>
       <div><h3>Privacy Policy</h3><p>This site does not collect, store or sell personal information. Calculator inputs stay in your browser. Advertising partners may use cookies to show relevant ads; you can opt out of personalized ads in your Google ad settings.</p></div>
@@ -771,23 +532,6 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script>
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
-var fmt = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
-var fmt2 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
-var num = new Intl.NumberFormat("en-US");
-function v(id){ var n = parseFloat($(id).value); return isNaN(n)?0:n; }
-function pmt(principal, annualRatePct, months){
-  var r = annualRatePct/100/12;
-  if(r===0) return principal/months;
-  return principal * r / (1 - Math.pow(1+r, -months));
-}
-function bigResult(label, value, rows, extra){
-  var h = '<div class="big-label">'+label+'</div><div class="big-result">'+value+'</div>';
-  if(extra) h += extra;
-  rows.forEach(function(r){ h += '<div class="kv"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'; });
-  return h;
-}
-
-/* ---------- Tool registry / cards ---------- */
 var ICONS = {
   home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
   car:'<svg viewBox="0 0 24 24"><path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7.5" cy="20" r="0.5"/><circle cx="16.5" cy="20" r="0.5"/></svg>',
@@ -820,32 +564,16 @@ var TOOLS = [
   {id:"bmi", cat:"health", icon:"heart", title:"BMI Calculator", desc:"Body mass index from height (ft/in) and weight (lbs).", tag:"CDC ranges", ws:"Calculate your body mass index using U.S. units and CDC adult categories."},
   {id:"gpa", cat:"health", icon:"cap", title:"GPA Calculator", desc:"Weighted GPA from your class grades and credits.", tag:"4.0 scale", ws:"Add your classes, letter grades and credit hours to get your weighted GPA."}
 ];
+var PAGES = {"mortgage": "mortgage-calculator.html", "loan": "auto-loan-calculator.html", "compound": "compound-interest-calculator.html", "retirement": "retirement-calculator.html", "paycheck": "paycheck-calculator.html", "tax": "income-tax-calculator.html", "creditcard": "credit-card-payoff-calculator.html", "rent": "rent-affordability-calculator.html", "salestax": "sales-tax-calculator.html", "percentage": "percentage-calculator.html", "tip": "tip-calculator.html", "age": "age-calculator.html", "bmi": "bmi-calculator.html", "gpa": "gpa-calculator.html"};
 var grid = $("toolGrid");
 TOOLS.forEach(function(t){
-  var b = document.createElement("button");
-  b.className = "tool-card" + (t.id==="mortgage" ? " active" : "");
-  b.dataset.cat = t.cat; b.dataset.id = t.id; b.dataset.search = (t.title+" "+t.desc).toLowerCase();
-  b.innerHTML = '<span class="go" aria-hidden="true">→</span><span class="ic">'+ICONS[t.icon]+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><span class="cpc">'+t.tag+'</span>';
-  b.addEventListener("click", function(){ activate(t.id, true); });
-  grid.appendChild(b);
+  var a = document.createElement("a");
+  a.className = "tool-card";
+  a.href = PAGES[t.id];
+  a.dataset.cat = t.cat; a.dataset.id = t.id; a.dataset.search = (t.title+" "+t.desc).toLowerCase();
+  a.innerHTML = '<span class="go" aria-hidden="true">→</span><span class="ic">'+ICONS[t.icon]+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><span class="cpc">'+t.tag+'</span>';
+  grid.appendChild(a);
 });
-function activate(id, scroll){
-  TOOLS.forEach(function(t){ $("panel-"+t.id).classList.toggle("on", t.id===id); });
-  document.querySelectorAll(".tool-card").forEach(function(c){ c.classList.toggle("active", c.dataset.id===id); });
-  var t = TOOLS.find(function(x){ return x.id===id; });
-  $("wsTitle").textContent = t.title; $("wsDesc").textContent = t.ws;
-  if(scroll) $("workspace").scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-/* ---------- Deep links: text links & URL hash open a specific tool ---------- */
-document.querySelectorAll("[data-tool-link]").forEach(function(a){
-  a.addEventListener("click", function(){ activate(a.getAttribute("data-tool-link"), false); });
-});
-(function(){
-  var m = (location.hash || "").match(/calculator-([a-z]+)/);
-  if(m && $("panel-" + m[1])) activate(m[1], false);
-})();
-
 /* ---------- Filters & search ---------- */
 document.querySelectorAll(".chip").forEach(function(chip){
   chip.addEventListener("click", function(){
@@ -864,318 +592,6 @@ function filterCards(){
     c.classList.toggle("hidden-card", !(okCat && okQ));
   });
 }
-
-/* ---------- MORTGAGE ---------- */
-function calcMortgage(){
-  var price=v("m-price"), down=v("m-down"), loan=Math.max(price-down,0);
-  var months=v("m-term")*12, pi=pmt(loan, v("m-rate"), months);
-  var tax=v("m-tax")/12, ins=v("m-ins")/12, hoa=v("m-hoa");
-  var total=pi+tax+ins+hoa;
-  var totalInterest = pi*months - loan;
-  var segs=[["Principal & interest",pi,"#0f2a44"],["Property tax",tax,"#0e7c5b"],["Insurance",ins,"#c98a12"],["HOA",hoa,"#b3402e"]].filter(function(s){return s[1]>0;});
-  var C=2*Math.PI*52, off=0, circles="";
-  segs.forEach(function(s){
-    var frac = total? s[1]/total : 0;
-    circles += '<circle cx="70" cy="70" r="52" fill="none" stroke="'+s[2]+'" stroke-width="22" stroke-dasharray="'+(frac*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 70 70)"/>';
-    off += frac*C;
-  });
-  var legend = segs.map(function(s){ return '<div><span class="dot" style="background:'+s[2]+'"></span>'+s[0]+' — <b>'+fmt.format(s[1])+'/mo</b></div>'; }).join("");
-  var extra = '<div class="donut-wrap"><svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Payment breakdown chart">'+circles+'</svg><div class="legend">'+legend+'</div></div>';
-  $("res-mortgage").innerHTML = bigResult("Estimated monthly payment", fmt.format(total), [
-    ["Loan amount", fmt.format(loan)],
-    ["Down payment", fmt.format(down)+" ("+(price? Math.round(down/price*100):0)+"% of price)"],
-    ["Total interest over "+v("m-term")+" years", fmt.format(totalInterest)],
-    ["Total cost of loan", fmt.format(pi*months + v("m-tax")*v("m-term") + v("m-ins")*v("m-term") + hoa*months)]
-  ], extra) + '<p class="note">Principal &amp; interest only: <b>'+fmt.format(pi)+'/mo</b>. Add roughly 0.5–1% if your lender requires PMI with under 20% down.</p>';
-}
-$("form-mortgage").addEventListener("submit", function(e){ e.preventDefault(); calcMortgage(); });
-
-/* ---------- LOAN ---------- */
-function calcLoan(){
-  var amt=v("l-amt"), months=Math.max(v("l-months"),1), pay=pmt(amt, v("l-rate"), months);
-  $("res-loan").innerHTML = bigResult("Monthly payment", fmt2.format(pay), [
-    ["Loan amount", fmt.format(amt)],
-    ["Total of "+months+" payments", fmt.format(pay*months)],
-    ["Total interest paid", fmt.format(pay*months - amt)],
-    ["Payoff in", Math.floor(months/12)+" yrs "+(months%12)+" mos"]
-  ]);
-}
-$("form-loan").addEventListener("submit", function(e){ e.preventDefault(); calcLoan(); });
-
-/* ---------- COMPOUND ---------- */
-function calcCompound(){
-  var P=v("c-principal"), m=v("c-monthly"), r=v("c-rate")/100/12, years=Math.min(Math.max(v("c-years"),1),60);
-  var bal=P, bars="", maxBal=0, yearly=[];
-  for(var y=1;y<=years;y++){ for(var i=0;i<12;i++){ bal = bal*(1+r)+m; } yearly.push(bal); }
-  maxBal = yearly[yearly.length-1] || 1;
-  var step = Math.max(1, Math.ceil(years/10));
-  yearly.forEach(function(balY, idx){ if((idx+1)%step===0 || idx===yearly.length-1){ bars += '<div style="height:'+Math.max(balY/maxBal*100,2)+'%"><span>Yr '+(idx+1)+'</span></div>'; } });
-  var contributed = P + m*12*years;
-  $("res-compound").innerHTML = bigResult("Balance after "+years+" years", fmt.format(bal), [
-    ["You contributed", fmt.format(contributed)],
-    ["Interest earned", fmt.format(bal-contributed)],
-    ["Growth multiple", (contributed? (bal/contributed).toFixed(2):"0")+"× your money"]
-  ], '<div class="bars bars-pad" aria-hidden="true">'+bars+'</div>') + '<p class="note">Past returns don\'t guarantee future results. This projection assumes a steady return, compounded monthly.</p>';
-}
-$("form-compound").addEventListener("submit", function(e){ e.preventDefault(); calcCompound(); });
-
-/* ---------- PAYCHECK ---------- */
-function calcPaycheck(){
-  var amt=v("p-amt"), hrs=Math.max(v("p-hours"),1), annual, hourly;
-  if($("p-type").value==="hourly"){ hourly=amt; annual=amt*hrs*52; } else { annual=amt; hourly=amt/(hrs*52); }
-  $("res-paycheck").innerHTML = bigResult("Annual gross pay", fmt.format(annual), [
-    ["Hourly wage", fmt2.format(hourly)],
-    ["Weekly pay", fmt.format(annual/52)],
-    ["Biweekly pay (26 checks)", fmt.format(annual/26)],
-    ["Semi-monthly (24 checks)", fmt.format(annual/24)],
-    ["Monthly pay", fmt.format(annual/12)]
-  ]);
-}
-$("form-paycheck").addEventListener("submit", function(e){ e.preventDefault(); calcPaycheck(); });
-
-/* ---------- TAX 2025 ---------- */
-var BRACKETS = {
-  single:  { ded:15750, bands:[[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[Infinity,.37]] },
-  married: { ded:31500, bands:[[23850,.10],[96950,.12],[206700,.22],[394600,.24],[501050,.32],[751600,.35],[Infinity,.37]] },
-  head:    { ded:23625, bands:[[17000,.10],[64850,.12],[103350,.22],[197300,.24],[250500,.32],[626350,.35],[Infinity,.37]] }
-};
-function calcTax(){
-  var st = BRACKETS[$("t-status").value];
-  var taxable = Math.max(v("t-income") - st.ded, 0), tax=0, prev=0, marginal=0;
-  st.bands.forEach(function(b){ if(taxable>prev){ tax += (Math.min(taxable,b[0])-prev)*b[1]; marginal=b[1]; prev=b[0]; } });
-  var eff = v("t-income")? tax/v("t-income")*100 : 0;
-  $("res-tax").innerHTML = bigResult("Estimated federal tax", fmt.format(tax), [
-    ["Standard deduction (2025)", fmt.format(st.ded)],
-    ["Taxable income", fmt.format(taxable)],
-    ["Effective tax rate", eff.toFixed(1)+"%"],
-    ["Top marginal bracket", Math.round(marginal*100)+"%"],
-    ["Take-home after federal tax", fmt.format(v("t-income")-tax)],
-    ["Monthly take-home", fmt.format((v("t-income")-tax)/12)]
-  ]) + '<p class="note">Before FICA (Social Security &amp; Medicare, typically 7.65%) and any state income tax.</p>';
-}
-$("form-tax").addEventListener("submit", function(e){ e.preventDefault(); calcTax(); });
-
-/* ---------- BMI ---------- */
-function calcBMI(){
-  var inches = v("b-ft")*12 + v("b-in"), lb = v("b-lb");
-  var bmi = inches>0 ? 703*lb/(inches*inches) : 0;
-  var cat = bmi<18.5 ? "Underweight" : bmi<25 ? "Healthy weight" : bmi<30 ? "Overweight" : "Obese";
-  var pct = Math.min(Math.max((bmi-13)/(40-13)*100,0),100);
-  var lo = 18.5*inches*inches/703, hi = 24.9*inches*inches/703;
-  $("res-bmi").innerHTML = bigResult("Your BMI", bmi.toFixed(1), [
-    ["Category (CDC)", cat],
-    ["Healthy weight for your height", Math.round(lo)+" – "+Math.round(hi)+" lbs"]
-  ], '<div class="gauge" aria-hidden="true"><span class="pin" style="left:'+pct+'%"></span></div>') + '<p class="note">BMI is a screening measure for adults 20+. It does not directly measure body fat — talk to a clinician for a full picture.</p>';
-}
-$("form-bmi").addEventListener("submit", function(e){ e.preventDefault(); calcBMI(); });
-
-/* ---------- TIP ---------- */
-function calcTip(){
-  var bill=v("tip-bill"), pct=v("tip-pct"), people=Math.max(v("tip-people"),1);
-  var tip=bill*pct/100, total=bill+tip;
-  $("res-tip").innerHTML = bigResult("Per person", fmt2.format(total/people), [
-    ["Tip amount ("+pct+"%)", fmt2.format(tip)],
-    ["Total with tip", fmt2.format(total)],
-    ["Tip per person", fmt2.format(tip/people)],
-    ["Bill per person (before tip)", fmt2.format(bill/people)]
-  ]);
-}
-$("form-tip").addEventListener("submit", function(e){ e.preventDefault(); calcTip(); });
-
-/* ---------- AGE ---------- */
-function calcAge(){
-  var dobVal=$("a-dob").value, atVal=$("a-at").value;
-  if(!dobVal){ $("res-age").innerHTML='<p class="note">Pick a date of birth first.</p>'; return; }
-  var dob=new Date(dobVal+"T12:00:00"), at= atVal? new Date(atVal+"T12:00:00") : new Date();
-  if(dob>at){ $("res-age").innerHTML='<p class="note">Date of birth is after the “age at” date — check the dates.</p>'; return; }
-  var y=at.getFullYear()-dob.getFullYear(), mo=at.getMonth()-dob.getMonth(), d=at.getDate()-dob.getDate();
-  if(d<0){ mo--; d += new Date(at.getFullYear(), at.getMonth(), 0).getDate(); }
-  if(mo<0){ y--; mo+=12; }
-  var days=Math.floor((at-dob)/86400000);
-  var next=new Date(at.getFullYear(), dob.getMonth(), dob.getDate());
-  if(next<at) next.setFullYear(at.getFullYear()+1);
-  var toNext=Math.ceil((next-at)/86400000);
-  $("res-age").innerHTML = bigResult("Exact age", y+" years", [
-    ["Full age", y+" years, "+mo+" months, "+d+" days"],
-    ["Total days lived", num.format(days)],
-    ["Total weeks lived", num.format(Math.floor(days/7))],
-    ["Next birthday", next.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+" ("+toNext+" days away)"],
-    ["Day of week born", dob.toLocaleDateString("en-US",{weekday:"long"})]
-  ]);
-}
-$("form-age").addEventListener("submit", function(e){ e.preventDefault(); calcAge(); });
-
-/* ---------- GPA ---------- */
-var GRADE_PTS = {A:4, "A-":3.7, "B+":3.3, B:3, "B-":2.7, "C+":2.3, C:2, "C-":1.7, "D+":1.3, D:1, F:0};
-function gpaRow(name, grade, credits){
-  var opts = Object.keys(GRADE_PTS).map(function(g){ return '<option '+(g===grade?'selected':'')+'>'+g+'</option>'; }).join("");
-  var div=document.createElement("div"); div.className="gpa-row";
-  div.innerHTML='<input type="text" placeholder="Class name" value="'+name+'" aria-label="Class name"><select aria-label="Grade">'+opts+'</select><input type="number" value="'+credits+'" min="0" step="0.5" aria-label="Credit hours"><button type="button" aria-label="Remove class">×</button>';
-  div.querySelector("button").addEventListener("click", function(){ div.remove(); });
-  return div;
-}
-var gpaBox=$("gpaRows");
-[["English 101","A",3],["Biology","B+",4],["U.S. History","A-",3],["Algebra","B",3]].forEach(function(r){ gpaBox.appendChild(gpaRow(r[0],r[1],r[2])); });
-$("gpaAdd").addEventListener("click", function(){ gpaBox.appendChild(gpaRow("","A",3)); });
-function calcGPA(){
-  var pts=0, creds=0;
-  gpaBox.querySelectorAll(".gpa-row").forEach(function(row){
-    var g=row.querySelector("select").value, c=parseFloat(row.querySelectorAll("input")[1].value)||0;
-    pts += GRADE_PTS[g]*c; creds += c;
-  });
-  var gpa = creds? pts/creds : 0;
-  var standing = gpa>=3.7 ? "Dean's List territory — excellent" : gpa>=3.0 ? "Solid B average or better" : gpa>=2.0 ? "Passing — room to climb" : "Below 2.0 — academic warning risk at most schools";
-  $("res-gpa").innerHTML = bigResult("Your weighted GPA", gpa.toFixed(2), [
-    ["Total credit hours", creds],
-    ["Quality points", pts.toFixed(1)],
-    ["Standing", standing]
-  ]);
-}
-$("form-gpa").addEventListener("submit", function(e){ e.preventDefault(); calcGPA(); });
-
-/* ---------- SALES TAX DATA: 2025 statewide base rates ---------- */
-var STATE_TAX = [
-["Alabama",4.00],["Alaska",0.00],["Arizona",5.60],["Arkansas",6.50],["California",7.25],["Colorado",2.90],["Connecticut",6.35],["Delaware",0.00],["District of Columbia",6.00],["Florida",6.00],["Georgia",4.00],["Hawaii",4.00],["Idaho",6.00],["Illinois",6.25],["Indiana",7.00],["Iowa",6.00],["Kansas",6.50],["Kentucky",6.00],["Louisiana",5.00],["Maine",5.50],["Maryland",6.00],["Massachusetts",6.25],["Michigan",6.00],["Minnesota",6.875],["Mississippi",7.00],["Missouri",4.225],["Montana",0.00],["Nebraska",5.50],["Nevada",6.85],["New Hampshire",0.00],["New Jersey",6.625],["New Mexico",4.875],["New York",4.00],["North Carolina",4.75],["North Dakota",5.00],["Ohio",5.75],["Oklahoma",4.50],["Oregon",0.00],["Pennsylvania",6.00],["Rhode Island",7.00],["South Carolina",6.00],["South Dakota",4.20],["Tennessee",7.00],["Texas",6.25],["Utah",6.10],["Vermont",6.00],["Virginia",5.30],["Washington",6.50],["West Virginia",6.00],["Wisconsin",5.00],["Wyoming",4.00]
-];
-(function(){
-  var sel = $("st-state");
-  STATE_TAX.forEach(function(s){
-    var o = document.createElement("option");
-    o.value = s[0]; o.textContent = s[0] + " — " + s[1].toFixed(s[1]%1?3:2).replace(/0+$/,"").replace(/\.$/,".0") + "%";
-    o.dataset.rate = s[1];
-    if(s[0]==="California") o.selected = true;
-    sel.appendChild(o);
-  });
-  sel.addEventListener("change", function(){
-    var opt = sel.options[sel.selectedIndex];
-    $("st-rate").value = opt.dataset.rate;
-    calcSalesTax();
-  });
-  /* Render the by-state tables in three balanced columns */
-  var wrap = $("taxTables"), per = Math.ceil(STATE_TAX.length/3);
-  for(var c=0;c<3;c++){
-    var rows = STATE_TAX.slice(c*per,(c+1)*per).map(function(s){
-      return '<tr><td>'+s[0]+'</td><td>'+(s[1]===0 ? "No tax" : s[1].toFixed(3).replace(/0+$/,"").replace(/\.$/,".00")+"%")+'</td></tr>';
-    }).join("");
-    var div = document.createElement("div"); div.className = "tax-table-wrap";
-    div.innerHTML = '<table class="tax-table"><thead><tr><th>State</th><th>Base rate</th></tr></thead><tbody>'+rows+'</tbody></table>';
-    wrap.appendChild(div);
-  }
-})();
-
-/* ---------- CREDIT CARD PAYOFF ---------- */
-function calcCreditCard(){
-  var bal=v("cc-balance"), apr=v("cc-apr"), pay=v("cc-pay");
-  var monthlyRate = apr/100/12;
-  var firstInterest = bal*monthlyRate;
-  if(pay <= firstInterest){
-    $("res-creditcard").innerHTML = bigResult("Payment too low", fmt2.format(pay)+"/mo", [
-      ["Monthly interest right now", fmt2.format(firstInterest)],
-      ["Minimum needed to make progress", fmt2.format(firstInterest+1)]
-    ]) + '<p class="note">Your payment does not cover the monthly interest, so the balance would grow, not shrink. Raise the payment above '+fmt2.format(firstInterest)+' to start paying the card off.</p>';
-    return;
-  }
-  var b=bal, months=0, interest=0;
-  while(b>0 && months<1200){ var i=b*monthlyRate; interest+=i; b = b + i - Math.min(pay, b+i); months++; }
-  var payoff = new Date(); payoff.setMonth(payoff.getMonth()+months);
-  var withExtra = (function(){
-    var bb=bal, mm=0, ii=0, p2=pay+50;
-    while(bb>0 && mm<1200){ var i2=bb*monthlyRate; ii+=i2; bb = bb + i2 - Math.min(p2, bb+i2); mm++; }
-    return {months:mm, interest:ii};
-  })();
-  $("res-creditcard").innerHTML = bigResult("Debt-free in", months+" months", [
-    ["Payoff date", payoff.toLocaleDateString("en-US",{month:"long", year:"numeric"})],
-    ["Total interest paid", fmt.format(interest)],
-    ["Total you will pay", fmt.format(bal+interest)],
-    ["Paying $50/mo more", withExtra.months+" months · saves "+fmt.format(interest-withExtra.interest)+" interest"]
-  ]) + '<p class="note">Assumes no new charges on the card and the same APR throughout. One-off extra payments shorten the timeline further.</p>';
-}
-$("form-creditcard").addEventListener("submit", function(e){ e.preventDefault(); calcCreditCard(); });
-
-/* ---------- RENT ---------- */
-function calcRent(){
-  var annual=v("rent-income"), grossMo=annual/12, debts=v("rent-debts");
-  var comfortable=grossMo*0.25, standard=grossMo*0.30, stretch=grossMo*0.35;
-  var leftAfter = grossMo - standard - debts;
-  $("res-rent").innerHTML = bigResult("Rent you can afford (30% rule)", fmt.format(standard)+"/mo", [
-    ["Gross monthly income", fmt.format(grossMo)],
-    ["Comfortable rent (25%)", fmt.format(comfortable)+"/mo"],
-    ["Stretch maximum (35%)", fmt.format(stretch)+"/mo"],
-    ["Income a landlord wants to see", "≈ "+fmt.format(standard*3)+"/mo gross"],
-    ["Left after standard rent + your debts", fmt.format(leftAfter)+"/mo"]
-  ]) + '<p class="note">Before taxes and utilities. If the “left after” line feels tight, aim for the comfortable rent — deposits, moving costs and furniture come out of the same paycheck.</p>';
-}
-$("form-rent").addEventListener("submit", function(e){ e.preventDefault(); calcRent(); });
-
-/* ---------- SALES TAX ---------- */
-function calcSalesTax(){
-  var price=v("st-price"), rate=v("st-rate"), tax=price*rate/100;
-  $("res-salestax").innerHTML = bigResult("Total with tax", fmt2.format(price+tax), [
-    ["Price before tax", fmt2.format(price)],
-    ["Tax rate", rate+"%"],
-    ["Sales tax amount", fmt2.format(tax)],
-    ["Price if tax were included (reverse)", fmt2.format(price) + " → pre-tax " + fmt2.format(price/(1+rate/100))]
-  ]) + '<p class="note">State: <b>'+$("st-state").value+'</b> base rate. Add your city/county rate to the % box if you know it — combined U.S. rates commonly run 7–10%.</p>';
-}
-$("form-salestax").addEventListener("submit", function(e){ e.preventDefault(); calcSalesTax(); });
-
-/* ---------- PERCENTAGE ---------- */
-var PCT_LABELS = {
-  of:["Percent (%)","Of this number"],
-  iswhat:["This number (part)","Is what % of this number (whole)"],
-  change:["From (old value)","To (new value)"]
-};
-function syncPctLabels(){
-  var mode=$("pct-mode").value, L=PCT_LABELS[mode];
-  $("pct-a-label").textContent=L[0]; $("pct-b-label").textContent=L[1];
-}
-$("pct-mode").addEventListener("change", function(){ syncPctLabels(); calcPercentage(); });
-function calcPercentage(){
-  var mode=$("pct-mode").value, a=parseFloat($("pct-a").value), b=parseFloat($("pct-b").value);
-  if(isNaN(a)||isNaN(b)){ $("res-percentage").innerHTML='<p class="note">Enter both numbers first.</p>'; return; }
-  var headline, rows;
-  if(mode==="of"){
-    var r=a/100*b;
-    headline=fmt2.format(r).replace("$","$");
-    rows=[["Calculation", a+"% of "+num.format(b)],["Result", num.format(Math.round(r*100)/100)],["Remaining ("+(100-a)+"%)", num.format(Math.round((b-r)*100)/100)]];
-    $("res-percentage").innerHTML = bigResult(a+"% of "+num.format(b)+" is", num.format(Math.round(r*100)/100), rows);
-  } else if(mode==="iswhat"){
-    if(b===0){ $("res-percentage").innerHTML='<p class="note">The second number cannot be zero.</p>'; return; }
-    var p=a/b*100;
-    $("res-percentage").innerHTML = bigResult(num.format(a)+" is this % of "+num.format(b), p.toFixed(2)+"%", [
-      ["As a fraction", (a/b).toFixed(4)],
-      ["The other part ("+num.format(b-a)+")", (100-p).toFixed(2)+"%"]
-    ]);
-  } else {
-    if(a===0){ $("res-percentage").innerHTML='<p class="note">The starting value cannot be zero.</p>'; return; }
-    var ch=(b-a)/a*100;
-    $("res-percentage").innerHTML = bigResult(ch>=0 ? "Percentage increase" : "Percentage decrease", Math.abs(ch).toFixed(2)+"%", [
-      ["Change in value", num.format(b-a)],
-      ["From", num.format(a)],
-      ["To", num.format(b)]
-    ]);
-  }
-}
-$("form-percentage").addEventListener("submit", function(e){ e.preventDefault(); calcPercentage(); });
-
-/* ---------- RETIREMENT ---------- */
-function calcRetirement(){
-  var years=Math.max(v("r-retire")-v("r-age"),0), r=v("r-rate")/100/12, bal=v("r-saved"), m=v("r-monthly");
-  for(var i=0;i<years*12;i++){ bal = bal*(1+r)+m; }
-  var contributed = v("r-saved") + m*12*years;
-  $("res-retirement").innerHTML = bigResult("Projected balance at age "+v("r-retire"), fmt.format(bal), [
-    ["Years of growth", years],
-    ["Total you contribute", fmt.format(contributed)],
-    ["Growth from returns", fmt.format(bal-contributed)],
-    ["Same savings with 0% return", fmt.format(contributed)]
-  ]) + '<p class="note">Estimate only — actual returns vary year to year. Social Security, employer matches, taxes and inflation are not included.</p>';
-}
-$("form-retirement").addEventListener("submit", function(e){ e.preventDefault(); calcRetirement(); });
-
-/* ---------- Init: run every calculator once ---------- */
-$("a-at").value = new Date().toISOString().slice(0,10);
-syncPctLabels();
-calcMortgage(); calcLoan(); calcCompound(); calcPaycheck(); calcTax(); calcBMI(); calcTip(); calcAge(); calcGPA(); calcRetirement(); calcCreditCard(); calcRent(); calcSalesTax(); calcPercentage();
 
 /* ---------- Ticker: duplicate track for a seamless loop ---------- */
 (function(){
@@ -1225,6 +641,12 @@ calcMortgage(); calcLoan(); calcCompound(); calcPaycheck(); calcTax(); calcBMI()
     }
     requestAnimationFrame(step);
   });
+})();
+
+/* ---------- Legacy deep links: #calculator-<id> now opens that tool's own page ---------- */
+(function(){
+  var m = (location.hash || "").match(/calculator-([a-z]+)/);
+  if(m && PAGES[m[1]]) location.replace(PAGES[m[1]]);
 })();
 </script>
 
