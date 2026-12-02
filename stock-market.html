@@ -406,8 +406,8 @@ var THEME = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" :
 tv("tvTicker", "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js", {
   symbols: [
     {proName: "FOREXCOM:SPXUSD", title: "S&P 500"},
-    {proName: "INDEX:DJI", title: "Dow 30"},
-    {proName: "NASDAQ:NDX", title: "Nasdaq 100"},
+    {proName: "AMEX:DIA", title: "Dow Jones (DIA)"},
+    {proName: "NASDAQ:QQQ", title: "Nasdaq 100 (QQQ)"},
     {proName: "NASDAQ:AAPL", title: "Apple"},
     {proName: "NASDAQ:MSFT", title: "Microsoft"},
     {proName: "NASDAQ:NVDA", title: "Nvidia"},
@@ -430,9 +430,9 @@ tv("tvOverview", "https://s3.tradingview.com/external-embedding/embed-widget-mar
   tabs: [
     {title: "Indices", symbols: [
       {s: "FOREXCOM:SPXUSD", d: "S&P 500"},
-      {s: "INDEX:DJI", d: "Dow 30"},
-      {s: "NASDAQ:NDX", d: "Nasdaq 100"},
-      {s: "CBOE:VIX", d: "VIX"}
+      {s: "AMEX:DIA", d: "Dow Jones (DIA)"},
+      {s: "NASDAQ:QQQ", d: "Nasdaq 100 (QQQ)"},
+      {s: "AMEX:GLD", d: "Gold (GLD)"}
     ], originalTitle: "Indices"},
     {title: "Top stocks", symbols: [
       {s: "NASDAQ:AAPL", d: "Apple"},
