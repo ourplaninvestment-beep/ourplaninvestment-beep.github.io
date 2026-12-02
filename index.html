@@ -52,9 +52,9 @@
         { "@type": "ListItem", "position": 1, "item": { "@type": "WebApplication", "name": "Mortgage Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Estimate a monthly house payment including principal, interest, property tax, homeowners insurance and HOA dues." } },
         { "@type": "ListItem", "position": 2, "item": { "@type": "WebApplication", "name": "Auto & Loan Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Calculate car, personal or student loan monthly payments, total interest and payoff cost." } },
         { "@type": "ListItem", "position": 3, "item": { "@type": "WebApplication", "name": "Compound Interest Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Project how savings and investments grow with compound interest and monthly contributions." } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "WebApplication", "name": "Retirement Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Project a 401(k) or IRA balance at retirement from current savings and monthly contributions." } },
-        { "@type": "ListItem", "position": 5, "item": { "@type": "WebApplication", "name": "Salary & Paycheck Converter", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Convert an annual salary to hourly, weekly, biweekly and monthly pay, or an hourly wage to annual pay." } },
-        { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "Income Tax Estimator 2026", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Estimate 2026 federal income tax, effective rate, marginal bracket and take-home pay using official IRS brackets and standard deductions." } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "WebApplication", "name": "401(k) & Retirement Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Project a 401(k) or IRA balance at retirement from current savings and monthly contributions." } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "WebApplication", "name": "Paycheck & Salary Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Convert an annual salary to hourly, weekly, biweekly and monthly pay, or an hourly wage to annual pay." } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "Income Tax Calculator 2026", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Estimate 2026 federal income tax, effective rate, marginal bracket and take-home pay using official IRS brackets and standard deductions." } },
         { "@type": "ListItem", "position": 7, "item": { "@type": "WebApplication", "name": "Tip Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Work out a restaurant tip and split the bill fairly between any number of people." } },
         { "@type": "ListItem", "position": 8, "item": { "@type": "WebApplication", "name": "Age Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Find an exact age in years, months and days, total days lived and the next birthday." } },
         { "@type": "ListItem", "position": 9, "item": { "@type": "WebApplication", "name": "BMI Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Calculate body mass index from height in feet and inches and weight in pounds, with CDC adult categories." } },
@@ -70,7 +70,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "Are these calculators really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on this page is free with no account, no email and no limits. The site is supported by the advertising slots you see on the page." } },
         { "@type": "Question", "name": "Is my financial information stored or shared?", "acceptedAnswer": { "@type": "Answer", "text": "No. All calculations run entirely in your own browser using JavaScript. The numbers you type never leave your device and are never sent to a server." } },
-        { "@type": "Question", "name": "How accurate is the tax estimator?", "acceptedAnswer": { "@type": "Answer", "text": "It applies the official 2026 IRS federal brackets and standard deductions for single, married-filing-jointly and head-of-household filers. It does not include state taxes, credits, or itemized deductions, so use it for planning — not for filing." } },
+        { "@type": "Question", "name": "How accurate is the income tax calculator?", "acceptedAnswer": { "@type": "Answer", "text": "It applies the official 2026 IRS federal brackets and standard deductions for single, married-filing-jointly and head-of-household filers. It does not include state taxes, credits, or itemized deductions, so use it for planning — not for filing." } },
         { "@type": "Question", "name": "Does the mortgage calculator include taxes and insurance?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Property tax, homeowners insurance and HOA dues are added to principal and interest to give you the full monthly PITI payment most lenders quote." } },
         { "@type": "Question", "name": "Can I use these tools on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely — every calculator is designed for phones first and works the same on tablets and desktops." } },
         { "@type": "Question", "name": "How much rent can I afford on my salary?", "acceptedAnswer": { "@type": "Answer", "text": "A common rule is to keep rent at or below 30% of your gross monthly income. On a $60,000 salary that is about $1,500 a month. The rent affordability calculator shows a comfortable, standard and maximum range for your income." } },
@@ -143,6 +143,9 @@ a{color:var(--accent)}
 .searchbar input{flex:1 1 260px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(6,20,36,.55);backdrop-filter:blur(8px);color:#fff;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.25)}
 .searchbar input::placeholder{color:#93aec9}
 .searchbar input:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.searchbar.light{margin-top:0;max-width:520px}
+.searchbar.light input{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.searchbar.light input::placeholder{color:var(--muted)}
 .hero-hint{font-size:13px;color:#8fa9c2;margin-top:10px}
 .hero-hint b{color:#d7e5f2}
 
@@ -176,7 +179,7 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -345,7 +348,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
         <div class="glass-card gc-tax float-b">
           <div class="lbl">Take-home · $85k salary</div>
           <div class="amt">$74,851 / yr</div>
-          <div class="sub" style="font-size:13px;color:#c9daeb">After 2026 federal tax</div>
+          <div class="sub" style="font-size:13px;color:#c9daeb">After 2026 federal tax (excludes FICA &amp; state tax)</div>
         </div>
         <div class="glass-card gc-tip float-c">
           <div class="lbl">Tip · 20% split ×2</div>
@@ -358,7 +361,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
 <div class="ticker" aria-hidden="true">
   <div class="marquee-track" id="tickerTrack">
-    <span>Mortgage <b>·</b></span><span>Credit Card Payoff <b>·</b></span><span>Rent Affordability <b>·</b></span><span>Income Tax 2026 <b>·</b></span><span>Sales Tax by State <b>·</b></span><span>401(k) &amp; IRA <b>·</b></span><span>Auto Loans <b>·</b></span><span>Compound Interest <b>·</b></span><span>Paycheck Converter <b>·</b></span><span>Percentage <b>·</b></span><span>BMI <b>·</b></span><span>Tip Splitter <b>·</b></span><span>GPA <b>·</b></span><span>Age Calculator <b>·</b></span>
+    <span>Mortgage <b>·</b></span><span>Credit Card Payoff <b>·</b></span><span>Rent Affordability <b>·</b></span><span>Income Tax 2026 <b>·</b></span><span>Sales Tax by State <b>·</b></span><span>401(k) &amp; Retirement Calculator <b>·</b></span><span>Auto &amp; Loan Calculator <b>·</b></span><span>Compound Interest <b>·</b></span><span>Paycheck &amp; Salary Calculator <b>·</b></span><span>Percentage <b>·</b></span><span>BMI <b>·</b></span><span>Tip Calculator <b>·</b></span><span>GPA <b>·</b></span><span>Age Calculator <b>·</b></span>
   </div>
 </div>
 
@@ -380,6 +383,10 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     </div>
   </div>
 
+  <div class="searchbar light" style="margin-bottom:14px">
+    <input id="toolSearch2" type="search" placeholder="Search 21 tools — try “mortgage”, “tax”, “tip”…" aria-label="Search tools" />
+  </div>
+
   <div class="chips" id="tools" role="group" aria-label="Filter tools by category">
     <button class="chip" data-cat="all" aria-pressed="true">All tools</button>
     <button class="chip" data-cat="money" aria-pressed="false">Money &amp; Loans</button>
@@ -391,7 +398,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   <div class="grid" id="toolGrid"></div>
 
   <!-- AD: Adsterra Rectangle 300×250 -->
-  <div class="adslot ad-live" style="margin-top:18px" role="complementary" aria-label="Advertisement">
+  <div class="adslot ad-live" role="complementary" aria-label="Advertisement">
     <div class="ad-label">Advertisement</div>
     <div class="ad-frame">
 <script>
@@ -412,16 +419,16 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <div class="section-head"><h2>Popular searches <span class="accent-word">in the USA</span></h2></div>
     <p class="lede">The money questions Americans type into Google every day — each one opens the matching calculator, already explained below it.</p>
     <div class="pop-links">
-      <a href="credit-card-payoff-calculator.html">How long to pay off a credit card?</a>
-      <a href="rent-affordability-calculator.html">How much rent can I afford?</a>
-      <a href="mortgage-calculator.html">Mortgage payment on a $400k house</a>
-      <a href="sales-tax-calculator.html">Sales tax in my state</a>
-      <a href="income-tax-calculator.html">Tax on an $85,000 salary</a>
-      <a href="percentage-calculator.html">What is 15% of 240?</a>
-      <a href="paycheck-calculator.html">$75,000 a year is how much an hour?</a>
-      <a href="retirement-calculator.html">401(k) at age 65</a>
-      <a href="compound-interest-calculator.html">Compound interest over 20 years</a>
-      <a href="tip-calculator.html">Tip on an $86 check, split 2 ways</a>
+      <a href="credit-card-payoff-calculator.html?balance=5000&amp;apr=22.9&amp;payment=200">How long to pay off a credit card?</a>
+      <a href="rent-affordability-calculator.html?income=60000">How much rent can I afford?</a>
+      <a href="mortgage-calculator.html?price=400000">Mortgage payment on a $400k house</a>
+      <a href="sales-tax-calculator.html?price=100">Sales tax in my state</a>
+      <a href="income-tax-calculator.html?salary=85000">Tax on an $85,000 salary</a>
+      <a href="percentage-calculator.html?percent=15&amp;value=240">What is 15% of 240?</a>
+      <a href="paycheck-calculator.html?salary=75000">$75,000 a year is how much an hour?</a>
+      <a href="retirement-calculator.html?retire=65">401(k) at age 65</a>
+      <a href="compound-interest-calculator.html?years=20">Compound interest over 20 years</a>
+      <a href="tip-calculator.html?bill=86&amp;people=2">Tip on an $86 check, split 2 ways</a>
     </div>
   </section>
 
@@ -430,16 +437,16 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <div class="section-head"><h2>Money guides for <span class="accent-word">U.S. households</span></h2></div>
     <p class="lede">Short, plain-English explainers behind the numbers — the same topics Americans search for every day.</p>
     <div class="guides">
-      <article class="guide"><div class="g-num">01</div><h3>How much house can you afford?</h3><p>Lenders like the 28/36 rule: housing costs under 28% of gross monthly income, and all debts under 36%. On an $85,000 salary that's roughly a $1,980 monthly payment — run it through the mortgage calculator with taxes and insurance included, because those add $400–$700 a month in most states.</p></article>
-      <article class="guide"><div class="g-num">02</div><h3>How federal income tax brackets really work</h3><p>Earning more never makes your whole paycheck taxed at the higher rate. Only the dollars inside each bracket are taxed at that bracket's rate — which is why your effective rate is always lower than your top (marginal) rate. The tax estimator above shows both side by side.</p></article>
-      <article class="guide"><div class="g-num">03</div><h3>The 401(k) match is free money</h3><p>Most employers match part of what you contribute — commonly 50% of the first 6% of pay. Contributing at least enough to get the full match beats almost any other use of that money. Try the retirement calculator with and without an extra $100 a month to see the 35-year difference.</p></article>
+      <article class="guide"><div class="g-num">01</div><h3>How much house can you afford?</h3><p>Lenders like the 28/36 rule: housing costs under 28% of gross monthly income, and all debts under 36%. On an $85,000 salary that's roughly a $1,980 monthly payment — run it through the <a href="mortgage-calculator.html">mortgage calculator</a> with taxes and insurance included, because those add $400–$700 a month in most states.</p></article>
+      <article class="guide"><div class="g-num">02</div><h3>How federal income tax brackets really work</h3><p>Earning more never makes your whole paycheck taxed at the higher rate. Only the dollars inside each bracket are taxed at that bracket's rate — which is why your effective rate is always lower than your top (marginal) rate. The <a href="income-tax-calculator.html">income tax calculator</a> above shows both side by side.</p></article>
+      <article class="guide"><div class="g-num">03</div><h3>The 401(k) match is free money</h3><p>Most employers match part of what you contribute — commonly 50% of the first 6% of pay. Contributing at least enough to get the full match beats almost any other use of that money. Try the <a href="retirement-calculator.html">401(k) &amp; retirement calculator</a> with and without an extra $100 a month to see the 35-year difference.</p></article>
       <article class="guide"><div class="g-num">04</div><h3>15-year vs 30-year mortgage</h3><p>A 15-year loan usually carries a lower rate and builds equity far faster, but the monthly payment is much higher. On a $340,000 loan at 6.6%, switching from 30 to 15 years saves well over $200,000 in interest — at the cost of about $800 more per month.</p></article>
       <article class="guide"><div class="g-num">05</div><h3>What is a healthy BMI?</h3><p>For adults, the CDC ranges are: underweight below 18.5, healthy 18.5–24.9, overweight 25–29.9, and obese 30 and above. BMI is a screening tool, not a diagnosis — muscle, age and build all matter, so treat the number as a starting point for a conversation with your doctor.</p></article>
       <article class="guide"><div class="g-num">06</div><h3>Tipping norms in the USA</h3><p>Visitors are often surprised: tipping is a core part of pay for U.S. service workers. Plan on 18–20% at sit-down restaurants, $1–$2 per drink at bars, 10–15% for delivery, and a few dollars per night for hotel housekeeping.</p></article>
-      <article class="guide"><div class="g-num">07</div><h3>Why minimum credit card payments keep you in debt</h3><p>Minimum payments are usually just 1–3% of your balance, so they shrink every month while interest keeps charging on what's left. A $5,000 balance at 22.9% APR paid at a fixed $200 a month is gone in about 32 months with roughly $1,370 of interest. Pay only the minimum and the same debt can drag past a decade and cost far more. Fix the payment, not the minimum — try it in the payoff calculator.</p></article>
-      <article class="guide"><div class="g-num">08</div><h3>The 30% rule for rent, explained</h3><p>Housing experts and most landlords use 30% of gross monthly income as the rent ceiling. On $60,000 a year that's $1,500 a month. In expensive metros many renters stretch to 35–40%, but then savings, debts and emergencies get squeezed — the rent calculator shows a comfortable range below the ceiling so you can see both numbers before signing a lease.</p></article>
-      <article class="guide"><div class="g-num">09</div><h3>Sales tax: why the price tag is never the price</h3><p>Unlike most countries, U.S. shelf prices exclude tax. Five states charge no statewide sales tax at all — Oregon, Montana, New Hampshire, Delaware and Alaska (some Alaska towns charge local tax) — while California's 7.25% base is the highest state rate, and combined state-plus-local rates top 10% in parts of Louisiana, Tennessee, Arkansas and Washington. Check the full state table below before a big purchase.</p></article>
-      <article class="guide"><div class="g-num">10</div><h3>Build a starter emergency fund</h3><p>Three to six months of essential expenses is the standard target, but the first $1,000 matters most — it keeps a car repair or medical bill off a 25% APR credit card. Park it in a high-yield savings account, then use the compound interest calculator to see what steady monthly deposits turn into once the fund is full and the same habit moves to investing.</p></article>
+      <article class="guide"><div class="g-num">07</div><h3>Why minimum credit card payments keep you in debt</h3><p>Minimum payments are usually just 1–3% of your balance, so they shrink every month while interest keeps charging on what's left. A $5,000 balance at 22.9% APR paid at a fixed $200 a month is gone in about 32 months with roughly $1,370 of interest. Pay only the minimum and the same debt can drag past a decade and cost far more. Fix the payment, not the minimum — try it in the <a href="credit-card-payoff-calculator.html?balance=5000&amp;apr=22.9&amp;payment=200">payoff calculator</a>.</p></article>
+      <article class="guide"><div class="g-num">08</div><h3>The 30% rule for rent, explained</h3><p>Housing experts and most landlords use 30% of gross monthly income as the rent ceiling. On $60,000 a year that's $1,500 a month. In expensive metros many renters stretch to 35–40%, but then savings, debts and emergencies get squeezed — the <a href="rent-affordability-calculator.html">rent calculator</a> shows a comfortable range below the ceiling so you can see both numbers before signing a lease.</p></article>
+      <article class="guide"><div class="g-num">09</div><h3>Sales tax: why the price tag is never the price</h3><p>Unlike most countries, U.S. shelf prices exclude tax. Five states charge no statewide sales tax at all — Oregon, Montana, New Hampshire, Delaware and Alaska (some Alaska towns charge local tax) — while California's 7.25% base is the highest state rate, and combined state-plus-local rates top 10% in parts of Louisiana, Tennessee, Arkansas and Washington. Check the <a href="#sales-tax-by-state">full state table below</a> before a big purchase.</p></article>
+      <article class="guide"><div class="g-num">10</div><h3>Build a starter emergency fund</h3><p>Three to six months of essential expenses is the standard target, but the first $1,000 matters most — it keeps a car repair or medical bill off a 25% APR credit card. Park it in a high-yield savings account, then use the <a href="compound-interest-calculator.html">compound interest calculator</a> to see what steady monthly deposits turn into once the fund is full and the same habit moves to investing.</p></article>
     </div>
   </section>
 
@@ -452,7 +459,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
       <article class="guide"><h3><a href="income-tax-calculator.html">Income Tax Calculator 2026</a></h3><p>Estimate your 2026 federal income tax in seconds using the official IRS brackets and standard deductions for single, married-filing-jointly and head-of-household filers. See your effective tax rate, your top marginal bracket and your take-home pay side by side — useful before a raise, a new job or tax season.</p></article>
       <article class="guide"><h3><a href="auto-loan-calculator.html">Auto &amp; Loan Calculator</a></h3><p>Financing a car, consolidating debt or taking a student loan? This loan payment calculator shows the monthly payment, total interest and full payoff cost for any loan amount, APR and term in months — so a low monthly payment never hides an expensive loan.</p></article>
       <article class="guide"><h3><a href="paycheck-calculator.html">Paycheck &amp; Salary Calculator</a></h3><p>Convert an annual salary into hourly, weekly, biweekly, semi-monthly and monthly pay — or turn an hourly wage into yearly earnings. Handy for comparing job offers, negotiating a raise, or checking what a salary really means per paycheck.</p></article>
-      <article class="guide"><h3><a href="retirement-calculator.html">Retirement &amp; 401(k) Calculator</a></h3><p>Project what your 401(k) or IRA could be worth at retirement based on what you have saved today, your monthly contribution and an expected annual return. Small monthly increases compound into large differences over 30–35 years — try adding $100 a month and see.</p></article>
+      <article class="guide"><h3><a href="retirement-calculator.html">401(k) &amp; Retirement Calculator</a></h3><p>Project what your 401(k) or IRA could be worth at retirement based on what you have saved today, your monthly contribution and an expected annual return. Small monthly increases compound into large differences over 30–35 years — try adding $100 a month and see.</p></article>
       <article class="guide"><h3><a href="compound-interest-calculator.html">Compound Interest Calculator</a></h3><p>See how a savings account, CD or investment portfolio grows year by year when interest earns interest. Enter a starting amount, monthly contributions, annual return and time horizon to get the final balance, total contributions and interest earned.</p></article>
       <article class="guide"><h3><a href="bmi-calculator.html">BMI Calculator</a></h3><p>Calculate your body mass index from height in feet and inches and weight in pounds, matched against the CDC adult ranges — underweight, healthy, overweight and obese — plus the healthy weight range for your height.</p></article>
       <article class="guide"><h3><a href="tip-calculator.html">Tip Calculator</a></h3><p>Work out the right tip at U.S. restaurants and split the check fairly between any number of people. Choose 15%, 18%, 20% or more and see the tip, the total, and exactly what each person owes.</p></article>
@@ -493,6 +500,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   <section class="section reveal" id="sales-tax-by-state">
     <div class="section-head"><h2>Sales tax by state <span class="accent-word">2026</span></h2></div>
     <p class="lede">Statewide base sales tax rates for all 50 states and Washington, DC. Your real rate is this base plus city, county and district taxes — in many places the combined rate runs 1–3 points higher. Five states (AK, DE, MT, NH, OR) have no statewide tax; Alaska still allows local taxes.</p>
+    <div class="searchbar light" style="margin-bottom:16px">
+      <input id="taxSearch" type="search" placeholder="Search your state — try “Texas”, “California”…" aria-label="Search states" />
+    </div>
     <div class="tax-cols" id="taxTables"><div class="tax-table-wrap"><table class="tax-table"><thead><tr><th>State</th><th>Base rate</th></tr></thead><tbody><tr><td>Alabama</td><td>4.0%</td></tr><tr><td>Alaska</td><td>0.0%</td></tr><tr><td>Arizona</td><td>5.6%</td></tr><tr><td>Arkansas</td><td>6.5%</td></tr><tr><td>California</td><td>7.25%</td></tr><tr><td>Colorado</td><td>2.9%</td></tr><tr><td>Connecticut</td><td>6.35%</td></tr><tr><td>Delaware</td><td>0.0%</td></tr><tr><td>District of Columbia</td><td>6.0%</td></tr><tr><td>Florida</td><td>6.0%</td></tr><tr><td>Georgia</td><td>4.0%</td></tr><tr><td>Hawaii</td><td>4.0%</td></tr><tr><td>Idaho</td><td>6.0%</td></tr><tr><td>Illinois</td><td>6.25%</td></tr><tr><td>Indiana</td><td>7.0%</td></tr><tr><td>Iowa</td><td>6.0%</td></tr><tr><td>Kansas</td><td>6.5%</td></tr></tbody></table></div><div class="tax-table-wrap"><table class="tax-table"><thead><tr><th>State</th><th>Base rate</th></tr></thead><tbody><tr><td>Kentucky</td><td>6.0%</td></tr><tr><td>Louisiana</td><td>5.0%</td></tr><tr><td>Maine</td><td>5.5%</td></tr><tr><td>Maryland</td><td>6.0%</td></tr><tr><td>Massachusetts</td><td>6.25%</td></tr><tr><td>Michigan</td><td>6.0%</td></tr><tr><td>Minnesota</td><td>6.875%</td></tr><tr><td>Mississippi</td><td>7.0%</td></tr><tr><td>Missouri</td><td>4.225%</td></tr><tr><td>Montana</td><td>0.0%</td></tr><tr><td>Nebraska</td><td>5.5%</td></tr><tr><td>Nevada</td><td>6.85%</td></tr><tr><td>New Hampshire</td><td>0.0%</td></tr><tr><td>New Jersey</td><td>6.625%</td></tr><tr><td>New Mexico</td><td>4.875%</td></tr><tr><td>New York</td><td>4.0%</td></tr><tr><td>North Carolina</td><td>4.75%</td></tr></tbody></table></div><div class="tax-table-wrap"><table class="tax-table"><thead><tr><th>State</th><th>Base rate</th></tr></thead><tbody><tr><td>North Dakota</td><td>5.0%</td></tr><tr><td>Ohio</td><td>5.75%</td></tr><tr><td>Oklahoma</td><td>4.5%</td></tr><tr><td>Oregon</td><td>0.0%</td></tr><tr><td>Pennsylvania</td><td>6.0%</td></tr><tr><td>Rhode Island</td><td>7.0%</td></tr><tr><td>South Carolina</td><td>6.0%</td></tr><tr><td>South Dakota</td><td>4.2%</td></tr><tr><td>Tennessee</td><td>7.0%</td></tr><tr><td>Texas</td><td>6.25%</td></tr><tr><td>Utah</td><td>6.1%</td></tr><tr><td>Vermont</td><td>6.0%</td></tr><tr><td>Virginia</td><td>5.3%</td></tr><tr><td>Washington</td><td>6.5%</td></tr><tr><td>West Virginia</td><td>6.0%</td></tr><tr><td>Wisconsin</td><td>5.0%</td></tr><tr><td>Wyoming</td><td>4.0%</td></tr></tbody></table></div></div>
     <p class="note" style="margin-top:14px">Rates shown are statewide base rates in effect for 2026, for general merchandise. Groceries, clothing and medicines are taxed differently in many states — some exempt them entirely. Use the <a href="sales-tax-calculator.html">sales tax calculator</a> above to total any purchase.</p>
   </section>
@@ -503,13 +513,13 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p class="lede">Quick answers about the tools on this page.</p>
     <details><summary>Are these calculators really free?</summary><p>Yes. Every tool on this page is free with no account, no email and no limits. The site is supported by the advertising slots you see on the page.</p></details>
     <details><summary>Is my financial information stored or shared?</summary><p>No. All calculations run entirely in your own browser using JavaScript. The numbers you type never leave your device and are never sent to a server.</p></details>
-    <details><summary>How accurate is the tax estimator?</summary><p>It applies the official 2026 IRS federal brackets and standard deductions for single, married-filing-jointly and head-of-household filers. It does not include state taxes, credits, or itemized deductions, so use it for planning — not for filing.</p></details>
+    <details><summary>How accurate is the income tax calculator?</summary><p>It applies the official 2026 IRS federal brackets and standard deductions for single, married-filing-jointly and head-of-household filers. It does not include state taxes, credits, or itemized deductions, so use it for planning — not for filing.</p></details>
     <details><summary>Does the mortgage calculator include taxes and insurance?</summary><p>Yes. Property tax, homeowners insurance and HOA dues are added to principal and interest to give you the full monthly PITI payment most lenders quote.</p></details>
     <details><summary>Can I use these tools on my phone?</summary><p>Absolutely — every calculator is designed for phones first and works the same on tablets and desktops.</p></details>
-    <details><summary>How much rent can I afford on my salary?</summary><p>A common rule is to keep rent at or below 30% of your gross monthly income. On a $60,000 salary that is about $1,500 a month. The rent affordability calculator shows a comfortable, standard and maximum range for your income.</p></details>
-    <details><summary>How long will it take to pay off my credit card?</summary><p>It depends on your balance, APR and monthly payment. Paying only the minimum can stretch a $5,000 balance at 22% APR beyond 10 years, while a fixed $200 monthly payment clears it in about 32 months. The credit card payoff calculator shows your exact timeline and total interest.</p></details>
+    <details><summary>How much rent can I afford on my salary?</summary><p>A common rule is to keep rent at or below 30% of your gross monthly income. On a $60,000 salary that is about $1,500 a month. The <a href="rent-affordability-calculator.html">rent affordability calculator</a> shows a comfortable, standard and maximum range for your income.</p></details>
+    <details><summary>How long will it take to pay off my credit card?</summary><p>It depends on your balance, APR and monthly payment. Paying only the minimum can stretch a $5,000 balance at 22% APR beyond 10 years, while a fixed $200 monthly payment clears it in about 32 months. The <a href="credit-card-payoff-calculator.html">credit card payoff calculator</a> shows your exact timeline and total interest.</p></details>
     <details><summary>What is the sales tax rate in my state?</summary><p>Statewide base rates for 2026 range from 0% in Oregon, Montana, New Hampshire and Delaware to 7.25% in California and 7% in Tennessee, Indiana, Mississippi and Rhode Island. Cities and counties add local tax on top, so your combined rate is usually higher than the state base rate — see the full table above.</p></details>
-    <details><summary>How do I calculate a percentage increase?</summary><p>Subtract the old value from the new value, divide by the old value, then multiply by 100. For example, going from $50 to $65 is a 30% increase. The percentage calculator does all three common percentage jobs instantly.</p></details>
+    <details><summary>How do I calculate a percentage increase?</summary><p>Subtract the old value from the new value, divide by the old value, then multiply by 100. For example, going from $50 to $65 is a 30% increase. The <a href="percentage-calculator.html">percentage calculator</a> does all three common percentage jobs instantly.</p></details>
   </section>
 </div>
 
@@ -520,9 +530,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
         <a href="mortgage-calculator.html">Mortgage Calculator</a><br>
         <a href="auto-loan-calculator.html">Auto & Loan Calculator</a><br>
         <a href="compound-interest-calculator.html">Compound Interest Calculator</a><br>
-        <a href="retirement-calculator.html">Retirement Calculator</a><br>
-        <a href="paycheck-calculator.html">Salary & Paycheck Converter</a><br>
-        <a href="income-tax-calculator.html">Income Tax Estimator 2026</a><br>
+        <a href="retirement-calculator.html">401(k) &amp; Retirement Calculator</a><br>
+        <a href="paycheck-calculator.html">Paycheck & Salary Calculator</a><br>
+        <a href="income-tax-calculator.html">Income Tax Calculator 2026</a><br>
         <a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a><br>
         <a href="rent-affordability-calculator.html">Rent Affordability Calculator</a><br>
         <a href="sales-tax-calculator.html">Sales Tax Calculator</a><br>
@@ -579,9 +589,9 @@ var TOOLS = [
   {id:"mortgage", cat:"money", icon:"home", title:"Mortgage Calculator", desc:"Monthly house payment with taxes, insurance & HOA.", tag:"Top U.S. search", ws:"Estimate your monthly house payment with taxes, insurance and HOA included."},
   {id:"loan", cat:"money", icon:"car", title:"Auto & Loan Calculator", desc:"Car, personal or student loan payments and total interest.", tag:"High demand", ws:"See the true cost of any loan — monthly payment, total interest and payoff total."},
   {id:"compound", cat:"money", icon:"chart", title:"Compound Interest Calculator", desc:"Watch savings and investments grow year by year.", tag:"Investing", ws:"Project how your money grows with regular monthly contributions."},
-  {id:"retirement", cat:"money", icon:"sun", title:"Retirement Calculator", desc:"Project your 401(k) and IRA balance at retirement.", tag:"401(k) & IRA", ws:"Estimate your nest egg at retirement based on savings and monthly contributions."},
-  {id:"paycheck", cat:"work", icon:"wallet", title:"Salary & Paycheck Converter", desc:"Convert annual salary to hourly, weekly and biweekly pay.", tag:"Very popular", ws:"Convert between annual salary and hourly wage, with every pay period broken out."},
-  {id:"tax", cat:"work", icon:"tax", title:"Income Tax Estimator 2026", desc:"Federal tax, effective rate and take-home pay estimate.", tag:"2026 brackets", ws:"Estimate your 2026 federal income tax using official IRS brackets and standard deductions."},
+  {id:"retirement", cat:"money", icon:"sun", title:"401(k) & Retirement Calculator", desc:"Project your 401(k) and IRA balance at retirement.", tag:"401(k)", ws:"Estimate your nest egg at retirement based on savings and monthly contributions."},
+  {id:"paycheck", cat:"work", icon:"wallet", title:"Paycheck & Salary Calculator", desc:"Convert annual salary to hourly, weekly and biweekly pay.", tag:"Very popular", ws:"Convert between annual salary and hourly wage, with every pay period broken out."},
+  {id:"tax", cat:"work", icon:"tax", title:"Income Tax Calculator 2026", desc:"Federal tax, effective rate and take-home pay estimate.", tag:"2026 brackets", ws:"Estimate your 2026 federal income tax using official IRS brackets and standard deductions."},
   {id:"creditcard", cat:"money", icon:"card", title:"Credit Card Payoff Calculator", desc:"Months to debt-free, payoff date and total interest at any APR.", tag:"High intent", ws:"See exactly when a fixed monthly payment clears your card — and what the interest really costs."},
   {id:"rent", cat:"money", icon:"key", title:"Rent Affordability Calculator", desc:"How much rent you can afford on your income — the 30% rule, done for you.", tag:"Very popular", ws:"Turn your salary into a comfortable, standard and maximum rent using the 30% rule."},
   {id:"salestax", cat:"life", icon:"receipt", title:"Sales Tax Calculator", desc:"Tax and total for any purchase, with 2026 rates for all 50 states.", tag:"All 50 states", ws:"Pick your state, enter the price, and get the tax and the true total before checkout."},
@@ -616,7 +626,14 @@ document.querySelectorAll(".chip").forEach(function(chip){
     filterCards();
   });
 });
-$("toolSearch").addEventListener("input", filterCards);
+function onToolSearchInput(src){
+  var other = src.id === "toolSearch" ? $("toolSearch2") : $("toolSearch");
+  if(other) other.value = src.value;
+  filterCards();
+}
+$("toolSearch").addEventListener("input", function(){ onToolSearchInput(this); });
+var toolSearch2El = $("toolSearch2");
+if(toolSearch2El) toolSearch2El.addEventListener("input", function(){ onToolSearchInput(this); });
 function filterCards(){
   var cat = document.querySelector('.chip[aria-pressed="true"]').dataset.cat;
   var q = $("toolSearch").value.trim().toLowerCase();
@@ -626,6 +643,24 @@ function filterCards(){
     c.classList.toggle("hidden-card", !(okCat && okQ));
   });
 }
+
+/* ---------- Sales tax by state: live state filter ---------- */
+(function(){
+  var input = $("taxSearch");
+  if(!input) return;
+  input.addEventListener("input", function(){
+    var q = input.value.trim().toLowerCase();
+    document.querySelectorAll("#taxTables .tax-table-wrap").forEach(function(wrap){
+      var any = false;
+      wrap.querySelectorAll("tbody tr").forEach(function(tr){
+        var show = !q || tr.cells[0].textContent.toLowerCase().indexOf(q) !== -1;
+        tr.style.display = show ? "" : "none";
+        if(show) any = true;
+      });
+      wrap.style.display = any ? "" : "none";
+    });
+  });
+})();
 
 /* ---------- Ticker: duplicate track for a seamless loop ---------- */
 (function(){
