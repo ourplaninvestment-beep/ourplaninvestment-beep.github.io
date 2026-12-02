@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Add your classes, letter grades and credit hours to get your weighted GPA on the standard U.S. 4.0 scale — the same calculation high schools and colleges u" />
+<meta name="description" content="Calculate your weighted GPA on the standard U.S. 4.0 scale from class letter grades and credit hours — for transcripts, scholarships and academic standing." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="author" content="USA Tools" />
 <meta name="geo.region" content="US" />
@@ -21,15 +21,15 @@
 <link rel="canonical" href="https://rtmheadlines.com/gpa-calculator.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="USA Tools" />
-<meta property="og:title" content="GPA Calculator | USA Tools" />
-<meta property="og:description" content="Add your classes, letter grades and credit hours to get your weighted GPA on the standard U.S. 4.0 scale — the same calculation high schools and colleges u" />
+<meta property="og:title" content="GPA Calculator: Weighted 4.0 Scale Grade Calculator | USA Tools" />
+<meta property="og:description" content="Calculate your weighted GPA on the standard U.S. 4.0 scale from class letter grades and credit hours — for transcripts, scholarships and academic standing." />
 <meta property="og:url" content="https://rtmheadlines.com/gpa-calculator.html" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2170953935632526"
      crossorigin="anonymous"></script>
 <link rel="icon" href="data:," />
-<title>GPA Calculator | USA Tools</title>
+<title>GPA Calculator: Weighted 4.0 Scale Grade Calculator | USA Tools</title>
 <style>
 :root{
   --bg:#eef2f5; --surface:#ffffff; --surface2:#e8eef3; --ink:#122334; --muted:#54687c;
@@ -242,6 +242,13 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 .reveal{opacity:0;transform:translateY(26px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+.breadcrumbs{margin:0 0 14px;font-size:13px}
+.breadcrumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.breadcrumbs li{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.breadcrumbs li+li::before{content:"›";color:var(--muted)}
+.breadcrumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.breadcrumbs a:hover{text-decoration:underline}
+.breadcrumbs [aria-current]{color:var(--ink);font-weight:600}
 </style>
 <style>
   .tool-hero{padding:40px 0 6px}
@@ -268,6 +275,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
   .more-tools a:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 34px rgba(0,0,0,.4)}
   .tool-panel input:focus,.tool-panel select:focus{outline:none;border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rtmheadlines.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://rtmheadlines.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "GPA Calculator", "item": "https://rtmheadlines.com/gpa-calculator.html"}]}
+</script>
 </head>
 <body>
 
@@ -285,6 +295,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 
 <header class="tool-hero">
   <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#tools">Calculators</a></li><li aria-current="page">GPA Calculator</li></ol></nav>
     <span class="hero-badge"><i></i> 4.0 scale</span>
     <h1>GPA Calculator</h1>
     <p>Add your classes, letter grades and credit hours to get your weighted GPA.</p>
