@@ -251,6 +251,8 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 .breadcrumbs a{color:var(--accent);text-decoration:none;font-weight:600}
 .breadcrumbs a:hover{text-decoration:underline}
 .breadcrumbs [aria-current]{color:var(--ink);font-weight:600}
+.faq-item{margin:0 0 14px}
+.faq-item h3{margin:0 0 4px;font-size:16.5px}
 </style>
 <style>
   .tool-hero{padding:40px 0 6px}
@@ -282,6 +284,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GPA Calculator: Weighted 4.0 Scale Grade Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/gpa-calculator.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is GPA calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each letter grade converts to grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0), each course's points are multiplied by its credit hours, and the products are added and divided by total credit hours. That weighted average is your GPA."}}, {"@type": "Question", "name": "Why do credit hours matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because a 4-credit A contributes more than a 1-credit A. In the worked example, a 4-credit B in Algebra pulled the average down more than a 1-credit A in PE could pull it up — the semester works out to about 3.51."}}, {"@type": "Question", "name": "What are plus and minus grades worth?", "acceptedAnswer": {"@type": "Answer", "text": "Many schools use plus and minus grades, where an A-minus is 3.7, a B-plus is 3.3, and so on. Enter the grade your school reports and the calculator applies the standard 4.0 scale values."}}, {"@type": "Question", "name": "Does an F count in my GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — at most schools an F still counts in the denominator: it adds credits with zero points, which is why one failed course can drop a GPA sharply. Retaking it, where the school replaces the grade, is often worth it. Also note that cumulative GPA moves slowly once you have many credits."}}]}
 </script>
 </head>
 <body>
@@ -346,6 +351,8 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <p>The first mistake is averaging letter grades without credit weights, which gives a wrong answer whenever courses carry different credits. A second mistake is mixing scales: some high schools report weighted GPAs above 4.0 for honors and AP classes, while colleges usually recalculate on the plain 4.0 scale — know which one your audience wants. Third, remember that an F still counts in the denominator at most schools: it adds credits with zero points, which is why one failed course can drop a GPA sharply, and why retaking it (where the school replaces the grade) is often worth it. Finally, cumulative GPA moves slowly once you have many credits, so one great semester lifts a freshman far more than a senior.</p>
 <h3>What to do with the result</h3>
 <p>Use your GPA to plan: enter your current courses with the grades you are aiming for and see whether you clear the threshold you need for a scholarship, a program, or good standing (usually 2.0 in college). If you are below target, the calculator shows which course gives the most leverage — improving a grade in a 4-credit class beats the same improvement in a 1-credit class every time. Recheck after each grading period so there are no surprises at transcript time.</p>
+    <h3>GPA Calculator FAQ</h3>
+    <div class="faq-item"><h3>How is GPA calculated?</h3><p>Each letter grade converts to grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0), each course&#x27;s points are multiplied by its credit hours, and the products are added and divided by total credit hours. That weighted average is your GPA.</p></div><div class="faq-item"><h3>Why do credit hours matter?</h3><p>Because a 4-credit A contributes more than a 1-credit A. In the worked example, a 4-credit B in Algebra pulled the average down more than a 1-credit A in PE could pull it up — the semester works out to about 3.51.</p></div><div class="faq-item"><h3>What are plus and minus grades worth?</h3><p>Many schools use plus and minus grades, where an A-minus is 3.7, a B-plus is 3.3, and so on. Enter the grade your school reports and the calculator applies the standard 4.0 scale values.</p></div><div class="faq-item"><h3>Does an F count in my GPA?</h3><p>Yes — at most schools an F still counts in the denominator: it adds credits with zero points, which is why one failed course can drop a GPA sharply. Retaking it, where the school replaces the grade, is often worth it. Also note that cumulative GPA moves slowly once you have many credits.</p></div>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 

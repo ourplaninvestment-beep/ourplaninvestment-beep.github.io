@@ -251,6 +251,8 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 .breadcrumbs a{color:var(--accent);text-decoration:none;font-weight:600}
 .breadcrumbs a:hover{text-decoration:underline}
 .breadcrumbs [aria-current]{color:var(--ink);font-weight:600}
+.faq-item{margin:0 0 14px}
+.faq-item h3{margin:0 0 4px;font-size:16.5px}
 </style>
 <style>
   .tool-hero{padding:40px 0 6px}
@@ -282,6 +284,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Age Calculator: Exact Age in Years, Months & Days", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/age-calculator.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is exact age calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator counts full years from the birth date to the target date, then full months from the last birthday, then the remaining days — the same way people naturally state an age. It also counts total days lived, which automatically includes every leap day."}}, {"@type": "Question", "name": "Why is subtracting birth year from current year not enough?", "acceptedAnswer": {"@type": "Answer", "text": "Because it ignores whether the birthday has happened yet this year. Someone born in December 2000 is not yet 26 in November 2026, even though 2026 minus 2000 equals 26 — they turn 26 the following month."}}, {"@type": "Question", "name": "How are February 29 birthdays handled?", "acceptedAnswer": {"@type": "Answer", "text": "People born on leap day legally age on March 1 (or February 28, depending on the state and context) in non-leap years, which matters for licenses and eligibility. When a form asks for age on a specific date, always calculate to that date, not to today."}}, {"@type": "Question", "name": "What else does the calculator show?", "acceptedAnswer": {"@type": "Answer", "text": "Total days and weeks lived, the weekday of birth, and a countdown to the next birthday. For example, someone born February 27, 1997 is 29 years, 9 months, and 5 days old on December 2, 2026 — about 10,872 days lived — and their 30th birthday falls 87 days later."}}]}
 </script>
 </head>
 <body>
@@ -345,6 +350,8 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <p>The most common mistake is subtracting years only: someone born in December 2000 is not yet 26 in November 2026, even though 2026 minus 2000 equals 26 — they turn 26 the following month. A second mistake is forgetting leap years when counting total days; over a lifetime, leap days add up to more than a week. Third, watch out for the February 29 birthday: people born on leap day legally age on March 1 (or February 28, depending on the state and context) in non-leap years, which matters for licenses and eligibility. When a form asks for age on a specific date, always calculate to that date, not to today.</p>
 <h3>What to do with the result</h3>
 <p>Use the exact age for any form with a cutoff date, the total-days figure for fun milestones (your 10,000th day is a real occasion), and the countdown for planning celebrations. Parents can check whether a child meets a school or league age cutoff before registering, and anyone approaching 65 can pinpoint eligibility dates for Medicare enrollment windows, which are tied to your 65th birthday month.</p>
+    <h3>Age Calculator FAQ</h3>
+    <div class="faq-item"><h3>How is exact age calculated?</h3><p>The calculator counts full years from the birth date to the target date, then full months from the last birthday, then the remaining days — the same way people naturally state an age. It also counts total days lived, which automatically includes every leap day.</p></div><div class="faq-item"><h3>Why is subtracting birth year from current year not enough?</h3><p>Because it ignores whether the birthday has happened yet this year. Someone born in December 2000 is not yet 26 in November 2026, even though 2026 minus 2000 equals 26 — they turn 26 the following month.</p></div><div class="faq-item"><h3>How are February 29 birthdays handled?</h3><p>People born on leap day legally age on March 1 (or February 28, depending on the state and context) in non-leap years, which matters for licenses and eligibility. When a form asks for age on a specific date, always calculate to that date, not to today.</p></div><div class="faq-item"><h3>What else does the calculator show?</h3><p>Total days and weeks lived, the weekday of birth, and a countdown to the next birthday. For example, someone born February 27, 1997 is 29 years, 9 months, and 5 days old on December 2, 2026 — about 10,872 days lived — and their 30th birthday falls 87 days later.</p></div>
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
