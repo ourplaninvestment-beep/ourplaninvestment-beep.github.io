@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF9L3EGEP6"></script>
@@ -121,7 +121,9 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted);min-height:90px}
+.adslot.ad-tall{min-height:250px}
+.adslot.ad-xl{min-height:300px}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -253,6 +255,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rtmheadlines.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://rtmheadlines.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Calorie Calculator", "item": "https://rtmheadlines.com/calorie-calculator.html"}]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Calorie Calculator: Daily Calories to Lose or Gain Weight", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/calorie-calculator.html"}
+</script>
 </head>
 <body>
 
@@ -335,11 +340,12 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
-<div class="adslot" style="text-align:center;margin:26px auto;overflow:hidden"><script>
+<div class="adslot ad-tall" style="text-align:center;margin:26px auto;overflow:hidden"><script>
   atOptions = { 'key' : '8fb280e3ef16bbaf9a205cf7a4bdc65e', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8fb280e3ef16bbaf9a205cf7a4bdc65e"></script></div>
 
+  <p class="note" style="margin:26px 0 4px"><b>Sources:</b> Calorie needs and healthy-weight guidance follow the U.S. Centers for Disease Control and Prevention (<a href="https://www.cdc.gov">cdc.gov</a>).</p>
   <h2 style="margin:26px 0 4px">More free calculators</h2>
   <div class="more-tools">
       <a href="mortgage-calculator.html"><b>Mortgage Calculator</b><span>Monthly house payment with taxes, insurance & HOA.</span></a>

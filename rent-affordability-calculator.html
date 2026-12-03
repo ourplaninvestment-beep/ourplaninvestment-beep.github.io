@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF9L3EGEP6"></script>
@@ -121,7 +121,9 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted);min-height:90px}
+.adslot.ad-tall{min-height:250px}
+.adslot.ad-xl{min-height:300px}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -278,6 +280,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rtmheadlines.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://rtmheadlines.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Rent Affordability Calculator", "item": "https://rtmheadlines.com/rent-affordability-calculator.html"}]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "How Much Rent Can I Afford? 30% Rule Rent Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/rent-affordability-calculator.html"}
+</script>
 </head>
 <body>
 
@@ -315,6 +320,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
           <div class="field"><label for="rent-income">Annual gross income</label><input id="rent-income" type="number" value="60000" min="0" step="1000"></div>
           <div class="field"><label for="rent-debts">Monthly debts <span class="hint">(car, cards, student loans — optional)</span></label><input id="rent-debts" type="number" value="350" min="0" step="25"></div>
           <button class="btn" type="submit">How much rent can I afford?</button>
+          <button class="btn secondary" type="button" id="copyLinkBtn" style="margin-top:10px">Copy result link</button>
           <p class="note">Landlords commonly require gross income of about 3× the rent, and use the 30% rule as a guide.</p>
         </form>
         <div class="ws-result" id="res-rent"></div>
@@ -344,7 +350,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
-<div class="adslot" style="text-align:center;margin:26px auto;overflow:hidden"><script>
+<div class="adslot ad-tall" style="text-align:center;margin:26px auto;overflow:hidden"><script>
   atOptions = { 'key' : '8fb280e3ef16bbaf9a205cf7a4bdc65e', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8fb280e3ef16bbaf9a205cf7a4bdc65e"></script></div>
@@ -501,6 +507,28 @@ calcRent();
     var form = document.querySelector("form");
     if(form) form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
   }
+})();
+</script>
+<script>
+/* Copy a shareable link with the current calculator inputs */
+(function(){
+  var btn = document.getElementById("copyLinkBtn");
+  if(!btn) return;
+  var map = {"rent-income": "income", "rent-debts": "debts"};
+  btn.addEventListener("click", function(){
+    var q = new URLSearchParams();
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.value !== "") q.set(map[id], el.value);
+    });
+    var url = location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "");
+    function done(){ var t = btn.textContent; btn.textContent = "Link copied!"; setTimeout(function(){ btn.textContent = t; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt("Copy this link:", url); });
+    } else {
+      window.prompt("Copy this link:", url);
+    }
+  });
 })();
 </script>
 </body>

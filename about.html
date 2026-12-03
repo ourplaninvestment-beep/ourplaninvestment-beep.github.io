@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF9L3EGEP6"></script>
@@ -121,7 +121,9 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted);min-height:90px}
+.adslot.ad-tall{min-height:250px}
+.adslot.ad-xl{min-height:300px}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -274,6 +276,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p>Every calculation runs instantly in your own browser using JavaScript. The numbers you type never leave your device, are never sent to a server, and are never stored. Each calculator page also explains the math behind the result in plain English, with a worked example, so you can see exactly how the number was reached.</p>
     <h2>Where the figures come from</h2>
     <p>Tax figures use the official IRS federal brackets and standard deductions (for 2026, IRS Revenue Procedure 2025-32). Sales tax figures are statewide base rates; your real rate adds city, county and district taxes on top. Retirement and Social Security figures come from IRS and Social Security Administration publications. Pages show when they were last reviewed, and we update them when the underlying figures change.</p>
+    <p>Official sources we rely on: the Internal Revenue Service (<a href="https://www.irs.gov">irs.gov</a>) for tax brackets and retirement limits, the Social Security Administration (<a href="https://www.ssa.gov">ssa.gov</a>) for benefit rules, the Bureau of Labor Statistics (<a href="https://www.bls.gov">bls.gov</a>) for inflation data, and the Centers for Disease Control and Prevention (<a href="https://www.cdc.gov">cdc.gov</a>) for health ranges.</p>
     <h2>Who publishes this site</h2>
     <p>USA Tools is published by <b>RTM Headlines</b>. The site is supported by advertising, which keeps every calculator free for everyone. If you spot an error in a rate or a calculation, or want to suggest a new tool, please <a href="contact.html">contact us</a> — corrections are welcome and acted on quickly.</p>
     <p>Results on this site are estimates for education and planning only, not financial, tax, legal or medical advice. For important decisions, confirm with a qualified professional.</p>

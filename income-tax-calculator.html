@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF9L3EGEP6"></script>
@@ -121,7 +121,9 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted);min-height:90px}
+.adslot.ad-tall{min-height:250px}
+.adslot.ad-xl{min-height:300px}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -278,6 +280,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rtmheadlines.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://rtmheadlines.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Income Tax Calculator 2026", "item": "https://rtmheadlines.com/income-tax-calculator.html"}]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2026 Federal Income Tax Calculator & Take-Home Pay Estimator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/income-tax-calculator.html"}
+</script>
 </head>
 <body>
 
@@ -316,6 +321,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
           <div class="field"><label for="t-status">Filing status</label>
             <select id="t-status"><option value="single" selected>Single</option><option value="married">Married filing jointly</option><option value="head">Head of household</option></select></div>
           <button class="btn" type="submit">Estimate federal tax</button>
+          <button class="btn secondary" type="button" id="copyLinkBtn" style="margin-top:10px">Copy result link</button>
           <p class="note">Uses 2026 federal brackets and the standard deduction. Estimate only — state tax, credits and deductions will change your real bill.</p>
         </form>
         <div class="ws-result" id="res-tax"></div>
@@ -345,10 +351,18 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
-<div class="adslot" style="text-align:center;margin:26px auto;overflow:hidden"><script>
+<div class="adslot ad-tall" style="text-align:center;margin:26px auto;overflow:hidden"><script>
   atOptions = { 'key' : '8fb280e3ef16bbaf9a205cf7a4bdc65e', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8fb280e3ef16bbaf9a205cf7a4bdc65e"></script></div>
+
+  <p class="note" style="margin:26px 0 4px"><b>Sources:</b> Federal brackets and standard deductions are from the Internal Revenue Service (<a href="https://www.irs.gov">irs.gov</a>) — Revenue Procedure 2025-32 for 2026, and Revenue Procedure 2026-35 for the 2027 figures on this page.</p>
+  <section class="howto" id="brackets-2027">
+    <h2>2027 federal income tax brackets (official IRS figures)</h2>
+    <p>The calculator above uses the <b>2026</b> brackets. The IRS has already published the inflation-adjusted figures for <b>tax year 2027</b> in Revenue Procedure 2026-35 (announced in IR-2026-133, November 5, 2026); they apply to tax returns filed in 2028. The seven rates stay the same — only the income thresholds move up. Each figure below is the taxable income above which that rate applies.</p>
+    <div class="tax-table-wrap"><table class="tax-table"><thead><tr><th>Rate</th><th>Single</th><th>Married filing jointly</th><th>Head of household</th></tr></thead><tbody><tr><td>10%</td><td>$0</td><td>$0</td><td>$0</td></tr><tr><td>12%</td><td>$12,800</td><td>$25,600</td><td>$18,250</td></tr><tr><td>22%</td><td>$52,025</td><td>$104,050</td><td>$69,650</td></tr><tr><td>24%</td><td>$109,125</td><td>$218,250</td><td>$109,100</td></tr><tr><td>32%</td><td>$208,325</td><td>$416,650</td><td>$208,300</td></tr><tr><td>35%</td><td>$264,550</td><td>$529,100</td><td>$264,550</td></tr><tr><td>37%</td><td>$661,375</td><td>$793,650</td><td>$661,350</td></tr></tbody></table></div>
+    <p>The 2027 standard deduction rises to <b>$16,600</b> for single filers, <b>$33,200</b> for married couples filing jointly, and <b>$24,925</b> for heads of household. Source: <a href="https://www.irs.gov">irs.gov</a>, Revenue Procedure 2026-35.</p>
+  </section>
 
   <h2 style="margin:26px 0 4px">More free calculators</h2>
   <div class="more-tools">
@@ -509,6 +523,28 @@ calcTax();
     var form = document.querySelector("form");
     if(form) form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
   }
+})();
+</script>
+<script>
+/* Copy a shareable link with the current calculator inputs */
+(function(){
+  var btn = document.getElementById("copyLinkBtn");
+  if(!btn) return;
+  var map = {"t-income": "salary", "t-status": "status"};
+  btn.addEventListener("click", function(){
+    var q = new URLSearchParams();
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.value !== "") q.set(map[id], el.value);
+    });
+    var url = location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "");
+    function done(){ var t = btn.textContent; btn.textContent = "Link copied!"; setTimeout(function(){ btn.textContent = t; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt("Copy this link:", url); });
+    } else {
+      window.prompt("Copy this link:", url);
+    }
+  });
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF9L3EGEP6"></script>
@@ -121,7 +121,9 @@ a{color:var(--accent)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Ad slots ---------- */
-.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted)}
+.adslot{background:transparent;border:none;text-align:center;padding:10px 0;margin:30px 0;color:var(--muted);min-height:90px}
+.adslot.ad-tall{min-height:250px}
+.adslot.ad-xl{min-height:300px}
 .adslot .ad-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .adslot .ad-main{font-weight:700;color:var(--ink);margin-top:4px;font-size:15px}
 .adslot .ad-sub{font-size:13px;margin-top:2px}
@@ -278,6 +280,9 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rtmheadlines.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://rtmheadlines.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "401(k) & Retirement Calculator", "item": "https://rtmheadlines.com/retirement-calculator.html"}]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "401(k) & Retirement Calculator: Project Your Nest Egg", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://rtmheadlines.com/retirement-calculator.html"}
+</script>
 </head>
 <body>
 
@@ -322,6 +327,7 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
           </div>
           <div class="field"><label for="r-rate">Expected annual return (%)</label><input id="r-rate" type="number" value="7" min="0" step="0.25"></div>
           <button class="btn" type="submit">Project retirement savings</button>
+          <button class="btn secondary" type="button" id="copyLinkBtn" style="margin-top:10px">Copy result link</button>
         </form>
         <div class="ws-result" id="res-retirement"></div>
         </div>
@@ -350,11 +356,12 @@ footer .fine{border-top:1px solid #24405e;margin-top:24px;padding-top:16px;color
     <p>Every calculation runs instantly in your browser — nothing you type is sent to a server or stored. Results are estimates for planning; confirm important decisions with a qualified professional.</p>
   </section>
 
-<div class="adslot" style="text-align:center;margin:26px auto;overflow:hidden"><script>
+<div class="adslot ad-tall" style="text-align:center;margin:26px auto;overflow:hidden"><script>
   atOptions = { 'key' : '8fb280e3ef16bbaf9a205cf7a4bdc65e', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8fb280e3ef16bbaf9a205cf7a4bdc65e"></script></div>
 
+  <p class="note" style="margin:26px 0 4px"><b>Sources:</b> 401(k) and IRA contribution limits and retirement plan rules are published by the Internal Revenue Service (<a href="https://www.irs.gov">irs.gov</a>).</p>
   <h2 style="margin:26px 0 4px">More free calculators</h2>
   <div class="more-tools">
       <a href="mortgage-calculator.html"><b>Mortgage Calculator</b><span>Monthly house payment with taxes, insurance & HOA.</span></a>
@@ -506,6 +513,28 @@ calcRetirement();
     var form = document.querySelector("form");
     if(form) form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
   }
+})();
+</script>
+<script>
+/* Copy a shareable link with the current calculator inputs */
+(function(){
+  var btn = document.getElementById("copyLinkBtn");
+  if(!btn) return;
+  var map = {"r-age": "age", "r-retire": "retire", "r-saved": "saved", "r-monthly": "monthly", "r-rate": "rate"};
+  btn.addEventListener("click", function(){
+    var q = new URLSearchParams();
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.value !== "") q.set(map[id], el.value);
+    });
+    var url = location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "");
+    function done(){ var t = btn.textContent; btn.textContent = "Link copied!"; setTimeout(function(){ btn.textContent = t; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt("Copy this link:", url); });
+    } else {
+      window.prompt("Copy this link:", url);
+    }
+  });
 })();
 </script>
 </body>
