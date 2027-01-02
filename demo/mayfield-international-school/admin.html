@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Principal Admin — Mayfield International School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#eef2f7;color:#14213d}
+header{background:linear-gradient(135deg,#047857,#84cc16);color:#fff;padding:22px 16px}header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.92}
+.wrap{max-width:980px;margin:auto;padding:16px 14px 90px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:15px;margin:7px 0 13px;border:2px solid #cbd5e1;border-radius:12px;font-size:17px;background:#fff}
+label{font-weight:800}button,.btn{display:inline-block;border:0;border-radius:13px;padding:15px 20px;font-size:17px;font-weight:900;cursor:pointer;background:#047857;color:#fff;text-decoration:none;margin:4px 4px 4px 0}
+button.alt{background:#f59e0b;color:#111}button.danger{background:#dc2626}button.gray{background:#e2e8f0;color:#14213d}button.small{padding:10px 14px;font-size:15px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 2px;position:sticky;top:0;background:#eef2f7;z-index:5}.tabs button{white-space:nowrap;background:#fff;color:#14213d;border:2px solid #cbd5e1}.tabs button.on{background:#047857;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#f8fafc;border-radius:15px;padding:16px}.stat b{font-size:28px;display:block}.green{color:#047857}.red{color:#dc2626}
+.item{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0}.item h3{margin:4px 0}.muted{color:#64748b}.badge{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.warn{background:#fff7ed;border:2px solid #fdba74}.passbox{background:#ecfdf5;border:2px dashed #047857;text-align:center;font-size:20px}.passbox code{font-size:26px;font-weight:900}
+.hidden{display:none!important}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}button{width:100%}.tabs button{width:auto}}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
+</style></head><body>
+<header><h1>🏫 Mayfield International School</h1><p>প্রিন্সিপাল অ্যাডমিন প্যানেল · Principal Admin Panel</p></header>
+<div class="wrap">
+<section id="login" class="card">
+<h2>🔐 প্রিন্সিপাল লগইন</h2>
+<div class="passbox card"><div>ডেমো পাসওয়ার্ড</div><code id="demoPass">principal123</code><div class="muted">লগইনের পর সেটিংস থেকে বদলানো যাবে</div></div>
+<label>পাসওয়ার্ড লিখুন</label><input id="pass" type="password" autocomplete="current-password" placeholder="principal123">
+<button onclick="login()">লগইন করুন →</button>
+<p id="loginMsg" class="red"></p>
+<div class="card warn"><b>⚠️ ডেমো সংস্করণ:</b> তথ্য এই ফোন/ব্রাউজারেই সেভ থাকে। আসল সংস্করণে সব ডিভাইসে একই তথ্য পেতে হোস্টিং + ডাটাবেস লাগবে।</div>
+<a class="btn gray" href="index.html">← ওয়েবসাইটে ফিরুন</a>
+</section>
+
+<main id="panel" class="hidden">
+<div class="tabs" id="tabs">
+<button data-t="dash" class="on">🏠 ড্যাশবোর্ড</button><button data-t="notices">📢 নোটিশ</button><button data-t="accounts">💰 হিসাব</button><button data-t="fees">🎓 ফি আদায়</button><button data-t="news">📰 আপডেট</button><button data-t="apps">✍️ ভর্তি আবেদন</button><button data-t="reports">📊 রিপোর্ট</button><button data-t="students">👩‍🎓 শিক্ষার্থী</button><button data-t="results">🏆 রেজাল্ট</button><button data-t="sms">📱 অভিভাবক SMS</button><button data-t="teachers">👩‍🏫 শিক্ষক</button><button data-t="routine">🗓️ রুটিন</button><button data-t="settings">⚙️ সেটিংস</button>
+</div>
+
+<section class="tab" id="tab-dash"><div class="card"><h2>আজকের সারসংক্ষেপ</h2><div class="grid" id="dashStats"></div>
+<p><button onclick="go('notices')">📢 নতুন নোটিশ দিন</button><button class="alt" onclick="go('accounts')">💰 হিসাব যোগ করুন</button><button onclick="go('apps')">✍️ ভর্তি আবেদন দেখুন</button></p>
+<div class="card warn"><b>ডেমো নোট:</b> এখানে বদলালে এই ব্রাউজারের হোমপেজে সঙ্গে সঙ্গে দেখা যাবে। আসল মাল্টি-ডিভাইস সিস্টেমের জন্য হোস্টিং + ডাটাবেসসহ ব্যাকএন্ড লাগবে।</div></div></section>
+
+<section class="tab hidden" id="tab-notices"><div class="card"><h2>📢 নোটিশ বোর্ড</h2>
+<input type="hidden" id="noticeId"><label>শিরোনাম</label><input id="noticeTitle" placeholder="যেমন: আগামীকাল ক্লাস বন্ধ">
+<div class="row"><div><label>তারিখ</label><input id="noticeDate" type="date"></div></div>
+<label>বিস্তারিত</label><textarea id="noticeBody" rows="4" placeholder="নোটিশের বিস্তারিত লিখুন"></textarea>
+<button onclick="saveItem('notices','notice')">নোটিশ সেভ করুন</button><button class="gray" onclick="clearForm('notice')">নতুন করে লিখুন</button>
+<div id="noticeList"></div></div></section>
+
+<section class="tab hidden" id="tab-accounts"><div class="card"><h2>💰 আয়–ব্যয়ের হিসাব</h2>
+<label>মাস বেছে নিন</label><input id="accMonth" type="month" onchange="renderAccounts()">
+<div class="grid" id="accStats"></div></div>
+<div class="card"><h3>নতুন হিসাব যোগ করুন</h3><input type="hidden" id="accId">
+<div class="row"><div><label>ধরন</label><select id="accType"><option value="income">আয় (টাকা এসেছে)</option><option value="expense">ব্যয় (টাকা গেছে)</option></select></div>
+<div><label>তারিখ</label><input id="accDate" type="date"></div></div>
+<label>খাত</label><input id="accCategory" placeholder="যেমন: ভর্তি ফি / শিক্ষক বেতন / বিদ্যুৎ বিল">
+<label>বিবরণ</label><input id="accDesc" placeholder="কার কাছ থেকে / কিসের জন্য">
+<label>টাকার পরিমাণ (৳)</label><input id="accAmount" type="number" min="0" inputmode="numeric" placeholder="5000">
+<button onclick="saveAccount()">হিসাব সেভ করুন</button><button class="gray" onclick="clearAccount()">নতুন করে লিখুন</button>
+<div id="accList"></div></div></section>
+
+<section class="tab hidden" id="tab-fees"><div class="card"><h2>🎓 শিক্ষার্থীর ফি আদায়</h2>
+<input type="hidden" id="feeId">
+<label>শিক্ষার্থীর নাম</label><input id="feeStudent" placeholder="শিক্ষার্থীর নাম">
+<div class="row"><div><label>ক্লাস</label><input id="feeClass" placeholder="Class 5"></div>
+<div><label>কোন মাসের ফি</label><input id="feeMonth" type="month"></div></div>
+<div class="row"><div><label>টাকা (৳)</label><input id="feeAmount" type="number" min="0" inputmode="numeric"></div>
+<div><label>মাধ্যম</label><select id="feeMethod"><option>নগদ</option><option>বিকাশ</option><option>নগদ (Nagad)</option><option>ব্যাংক</option></select></div></div>
+<label>আদায়ের তারিখ</label><input id="feeDate" type="date">
+<button onclick="saveFee()">ফি আদায় সেভ করুন</button><button class="gray" onclick="clearFee()">নতুন করে লিখুন</button>
+<p class="muted">ফি সেভ করলে আয়ের হিসাবে নিজে নিজে যোগ হয়ে যাবে।</p>
+<div id="feeList"></div></div></section>
+
+<section class="tab hidden" id="tab-news"><div class="card"><h2>📰 আপডেট / খবর</h2>
+<input type="hidden" id="newsId"><label>শিরোনাম</label><input id="newsTitle" placeholder="যেমন: বার্ষিক ক্রীড়া প্রতিযোগিতা">
+<label>তারিখ</label><input id="newsDate" type="date">
+<label>বিস্তারিত</label><textarea id="newsBody" rows="4"></textarea>
+<button onclick="saveItem('news','news')">আপডেট সেভ করুন</button><button class="gray" onclick="clearForm('news')">নতুন করে লিখুন</button>
+<div id="newsList"></div></div></section>
+
+<section class="tab hidden" id="tab-apps"><div class="card"><h2>✍️ ভর্তি আবেদনসমূহ</h2>
+<p class="muted">হোমপেজের ভর্তি ফর্ম থেকে আবেদন করলে এখানে জমা হবে (একই ব্রাউজারে)।</p><div id="appList"></div></div></section>
+
+
+<section class="tab hidden" id="tab-reports"><div class="card"><h2>📊 সাপ্তাহিক ও মাসিক হিসাব রিপোর্ট</h2>
+<p class="muted" id="repNote"></p><div id="repWeekly"></div><div id="repMonthly"></div>
+<button onclick="printReport()">🖨️ রিপোর্ট প্রিন্ট করুন</button></div></section>
+
+<section class="tab hidden" id="tab-students"><div class="card"><h2>👩‍🎓 শিক্ষার্থী ব্যবস্থাপনা</h2>
+<input type="hidden" id="stuId"><label>শিক্ষার্থীর নাম</label><input id="stuName" placeholder="শিক্ষার্থীর নাম">
+<div class="row"><div><label>ক্লাস</label><select id="stuClass" class="classSel"></select></div>
+<div><label>রোল</label><input id="stuRoll" inputmode="numeric" placeholder="1"></div></div>
+<label>অভিভাবকের নাম</label><input id="stuGuardian" placeholder="অভিভাবকের নাম">
+<label>অভিভাবকের মোবাইল</label><input id="stuPhone" inputmode="tel" placeholder="01700000000">
+<button onclick="saveStudent()">শিক্ষার্থী সেভ করুন</button><button class="gray" onclick="clearStudent()">নতুন করে লিখুন</button>
+<div id="stuList"></div></div>
+<div class="card warn"><h3>⬆️ Promotion</h3>
+<p class="muted">Promotion-এ শিক্ষার্থীরা পরের ক্লাসে চলে যাবে, পুরনো রেজাল্ট আগের ক্লাসের নামেই থাকবে।</p>
+<button class="alt" onclick="promoteClass()">⬆️ এই ক্লাসের সবাইকে পরের ক্লাসে তুলুন (Promotion)</button>
+<button onclick="promoteAll()">⬆️ সব ক্লাস একসঙ্গে Promotion করুন</button></div></section>
+
+<section class="tab hidden" id="tab-results"><div class="card"><h2>🏆 নম্বর ও মার্কশিট / রেজাল্ট</h2>
+<label>শিক্ষার্থী বেছে নিন</label><select id="markStudent" onchange="renderMarksheet()"></select>
+<div class="row"><div><label>পরীক্ষা</label><select id="markExam" onchange="renderMarksheet()"><option>অর্ধবার্ষিক</option><option>বার্ষিক</option><option>মডেল টেস্ট</option></select></div>
+<div><label>বিষয়</label><select id="markSubject"></select></div></div>
+<div class="row"><div><label>পূর্ণমান</label><input id="markFull" type="number" value="100" inputmode="numeric"></div>
+<div><label>প্রাপ্ত নম্বর</label><input id="markObtained" type="number" inputmode="numeric" placeholder="85"></div></div>
+<button onclick="saveMark()">নম্বর সেভ করুন</button>
+<p class="muted">গ্রেড ও GPA নিজে নিজে হিসাব হবে। কোনো বিষয়ে ফেল থাকলে GPA 0.00 হবে।</p>
+<div id="marksheetBox"></div>
+<button class="alt" onclick="printMarksheet()">🖨️ মার্কশিট প্রিন্ট করুন</button></div></section>
+
+<section class="tab hidden" id="tab-sms"><div class="card"><h2>📱 অভিভাবককে SMS / WhatsApp</h2>
+<label>কাকে পাঠাবেন</label><select id="smsTo" onchange="renderSmsTargets()"><option value="one">একজন অভিভাবক</option><option value="class">এই ক্লাসের সব অভিভাবক</option><option value="all">সব ক্লাসের সব অভিভাবক</option></select>
+<label>শিক্ষার্থী বেছে নিন</label><select id="smsStudent"></select>
+<label>বার্তা লিখুন</label><textarea id="smsBody" rows="4" placeholder="আসসালামু আলাইকুম, আগামীকাল অভিভাবক সভা সকাল ১০টায়।"></textarea>
+<button onclick="renderSmsTargets()">বার্তা তৈরি করুন</button>
+<p class="muted">ডেমোতে ফোনের SMS/WhatsApp অ্যাপ খুলবে, প্রতিজনের জন্য আলাদা চাপ দিতে হবে। আসল অটো বাল্ক SMS-এর জন্য SMS gateway (প্রতি SMS-এ খরচ) লাগবে।</p>
+<div id="smsList"></div></div></section>
+
+<section class="tab hidden" id="tab-teachers"><div class="card"><h2>👩‍🏫 শিক্ষক ব্যবস্থাপনা</h2>
+<input type="hidden" id="teaId"><label>শিক্ষকের নাম</label><input id="teaName" placeholder="শিক্ষকের নাম">
+<div class="row"><div><label>বিষয়</label><input id="teaSubject" placeholder="গণিত"></div>
+<div><label>মোবাইল</label><input id="teaPhone" inputmode="tel" placeholder="01700000000"></div></div>
+<label>যোগ্যতা / অভিজ্ঞতা</label><input id="teaQual" placeholder="BSc, ১০ বছরের অভিজ্ঞতা">
+<label>বিস্তারিত</label><textarea id="teaDetails" rows="3"></textarea>
+<button onclick="saveTeacher()">শিক্ষক সেভ করুন</button><button class="gray" onclick="clearTeacher()">নতুন করে লিখুন</button>
+<p class="muted">ছবি: নামের প্রথম অক্ষরের রঙিন অ্যাভাটার অটো বসবে, আসল ছবি পরে বসানো যাবে।</p>
+<div id="teaList"></div></div></section>
+
+<section class="tab hidden" id="tab-routine"><div class="card"><h2>🗓️ ক্লাস রুটিন</h2>
+<input type="hidden" id="rouId">
+<div class="row"><div><label>দিন</label><select id="rouDay"><option>শনি</option><option>রবি</option><option>সোম</option><option>মঙ্গল</option><option>বুধ</option><option>বৃহস্পতি</option><option>শুক্র</option></select></div>
+<div><label>সময়</label><input id="rouTime" placeholder="সকাল ৮টা–৯টা"></div></div>
+<div class="row"><div><label>বিষয়</label><input id="rouSubject" placeholder="গণিত"></div>
+<div><label>শিক্ষক</label><input id="rouTeacher" placeholder="শিক্ষকের নাম"></div></div>
+<button onclick="saveRoutine()">রুটিন সেভ করুন</button><button class="gray" onclick="clearRoutine()">নতুন করে লিখুন</button>
+<div id="rouList"></div></div></section>
+
+<section class="tab hidden" id="tab-settings"><div class="card"><h2>⚙️ সেটিংস</h2>
+<label>প্রতিষ্ঠানের ফোন নম্বর</label><input id="setPhone" inputmode="tel">
+<label>ভর্তির শেষ তারিখ</label><input id="setDeadline" type="date">
+<label>ফির তথ্য (হোমপেজে দেখাবে)</label><textarea id="setFees" rows="3"></textarea>
+<button onclick="saveSettings()">সেটিংস সেভ করুন</button></div>
+<div class="card"><h3>🔐 পাসওয়ার্ড বদলান</h3><label>নতুন পাসওয়ার্ড</label><input id="newPass" type="text" placeholder="নতুন পাসওয়ার্ড লিখুন">
+<button class="alt" onclick="changePass()">পাসওয়ার্ড বদলান</button>
+<p class="muted">ডেমোতে পাসওয়ার্ড এই ব্রাউজারেই থাকে।</p></div>
+<div class="card"><h3>💾 ব্যাকআপ</h3>
+<button onclick="backup()">সব তথ্য ডাউনলোড করুন</button>
+<button class="danger" onclick="resetAll()">ডেমো তথ্য রিসেট করুন</button>
+<button class="gray" onclick="logout()">লগআউট</button>
+<a class="btn gray" href="index.html">ওয়েবসাইট দেখুন</a></div></section>
+</main></div>
+<script>
+var KEY="mayfieldDemoAdminV1", SITE="Mayfield International School";
+var DEFAULTS={"password": "principal123", "notices": [{"id": "n1", "title": "নতুন শিক্ষাবর্ষের ক্লাস শুরু*", "date": "2027-01-08", "body": "Play Group থেকে Class Five পর্যন্ত সব ক্লাস শুরু।"}], "news": [{"id": "w1", "title": "অভিভাবক পরিচিতি সভা*", "date": "2027-01-18", "body": "নতুন অভিভাবকদের সঙ্গে পরিচিতি ও ক্যাম্পাস ট্যুর।"}], "accounts": [{"id": "a1", "type": "income", "date": "2027-01-02", "category": "ভর্তি ফি (নমুনা)", "desc": "নমুনা আয়", "amount": 5000}, {"id": "a2", "type": "expense", "date": "2027-01-02", "category": "স্টেশনারি (নমুনা)", "desc": "নমুনা ব্যয়", "amount": 800}], "fees": [], "applications": [], "settings": {"phone": "01715118783", "deadline": "2027-01-31", "feesText": "Play Group–KG: ৳২,৫০০/মাস · Class 1–3: ৳৩,০০০/মাস · Class 4–5: ৳৩,৫০০/মাস (নমুনা)"}};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return d}catch(e){} var d=clone(DEFAULTS);localStorage.setItem(KEY,JSON.stringify(d));return d}
+var DB=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));renderAll()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){return new Date().toISOString().slice(0,10)}
+function money(n){return "৳"+Number(n||0).toLocaleString("en-IN")}
+function fmtDate(d){if(!d)return "";try{return new Date(d+"T00:00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
+function login(){if(document.getElementById("pass").value===DB.password){sessionStorage.setItem(KEY+"-login","1");show()}else{document.getElementById("loginMsg").textContent="পাসওয়ার্ড মেলেনি। ডেমো পাসওয়ার্ড উপরে দেওয়া আছে।"}}
+function logout(){sessionStorage.removeItem(KEY+"-login");location.reload()}
+function show(){document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");renderAll()}
+function go(t){document.querySelectorAll(".tab").forEach(function(x){x.classList.add("hidden")});document.getElementById("tab-"+t).classList.remove("hidden");
+document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo(0,0)}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+function totals(month){var inc=0,exp=0;DB.accounts.forEach(function(a){if(month&&String(a.date).slice(0,7)!==month)return;if(a.type==="income")inc+=+a.amount||0;else exp+=+a.amount||0});return{inc:inc,exp:exp,bal:inc-exp}}
+function renderDash(){var m=today().slice(0,7),t=totals(m),all=totals("");
+document.getElementById("dashStats").innerHTML=
+'<div class="stat">এই মাসের আয়<b class="green">'+money(t.inc)+'</b></div><div class="stat">এই মাসের ব্যয়<b class="red">'+money(t.exp)+'</b></div>'+
+'<div class="stat">এই মাসের ব্যালেন্স<b>'+money(t.bal)+'</b></div><div class="stat">মোট ব্যালেন্স<b>'+money(all.bal)+'</b></div>'+
+'<div class="stat">নোটিশ<b>'+DB.notices.length+'</b></div><div class="stat">ভর্তি আবেদন<b>'+DB.applications.length+'</b></div>'}
+function itemHTML(kind,x){return '<div class="item"><span class="badge">📅 '+esc(fmtDate(x.date))+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p>'+
+'<button class="small gray" onclick="editItem(\''+kind+'\',\''+x.id+'\')">✏️ বদলান</button><button class="small danger" onclick="delItem(\''+kind+'\',\''+x.id+'\')">🗑️ মুছুন</button></div>'}
+function renderItems(kind,listId){var arr=DB[kind].slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+document.getElementById(listId).innerHTML=arr.length?arr.map(function(x){return itemHTML(kind,x)}).join(""):'<p class="muted">এখনো কিছু নেই। উপরে লিখে সেভ করুন।</p>'}
+function saveItem(kind,prefix){var id=document.getElementById(prefix+"Id").value,title=document.getElementById(prefix+"Title").value.trim(),
+date=document.getElementById(prefix+"Date").value||today(),body=document.getElementById(prefix+"Body").value.trim();
+if(!title){alert("শিরোনাম লিখুন");return}
+if(id){DB[kind].forEach(function(x){if(x.id===id){x.title=title;x.date=date;x.body=body}})}else DB[kind].unshift({id:uid(),title:title,date:date,body:body});
+clearForm(prefix);save();alert("সেভ হয়েছে ✅ হোমপেজে দেখা যাবে।")}
+function editItem(kind,id){var x=DB[kind].filter(function(y){return y.id===id})[0];if(!x)return;var p=kind==="notices"?"notice":"news";
+document.getElementById(p+"Id").value=x.id;document.getElementById(p+"Title").value=x.title;document.getElementById(p+"Date").value=x.date;document.getElementById(p+"Body").value=x.body;window.scrollTo(0,0)}
+function delItem(kind,id){if(!confirm("মুছে ফেলবেন?"))return;DB[kind]=DB[kind].filter(function(x){return x.id!==id});save()}
+function clearForm(p){document.getElementById(p+"Id").value="";document.getElementById(p+"Title").value="";document.getElementById(p+"Date").value=today();document.getElementById(p+"Body").value=""}
+function renderAccounts(){var m=document.getElementById("accMonth").value||today().slice(0,7);document.getElementById("accMonth").value=m;
+var t=totals(m),all=totals("");
+document.getElementById("accStats").innerHTML='<div class="stat">মাসের আয়<b class="green">'+money(t.inc)+'</b></div><div class="stat">মাসের ব্যয়<b class="red">'+money(t.exp)+'</b></div><div class="stat">মাসের ব্যালেন্স<b>'+money(t.bal)+'</b></div><div class="stat">সর্বমোট ব্যালেন্স<b>'+money(all.bal)+'</b></div>';
+var arr=DB.accounts.filter(function(a){return String(a.date).slice(0,7)===m}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+document.getElementById("accList").innerHTML=arr.length?arr.map(function(a){return '<div class="item"><span class="badge">'+esc(fmtDate(a.date))+'</span> <b class="'+(a.type==="income"?"green":"red")+'">'+(a.type==="income"?"আয় +":"ব্যয় −")+money(a.amount)+'</b><h3>'+esc(a.category)+'</h3><p>'+esc(a.desc)+'</p><button class="small gray" onclick="editAccount(\''+a.id+'\')">✏️ বদলান</button><button class="small danger" onclick="delAccount(\''+a.id+'\')">🗑️ মুছুন</button></div>'}).join(""):'<p class="muted">এই মাসে হিসাব নেই।</p>'}
+function saveAccount(){var id=document.getElementById("accId").value,amt=+document.getElementById("accAmount").value;
+if(!amt){alert("টাকার পরিমাণ লিখুন");return}
+var rec={id:id||uid(),type:document.getElementById("accType").value,date:document.getElementById("accDate").value||today(),
+category:document.getElementById("accCategory").value.trim()||"অন্যান্য",desc:document.getElementById("accDesc").value.trim(),amount:amt};
+if(id)DB.accounts=DB.accounts.map(function(a){return a.id===id?rec:a});else DB.accounts.unshift(rec);
+clearAccount();save();alert("হিসাব সেভ হয়েছে ✅")}
+function editAccount(id){var a=DB.accounts.filter(function(x){return x.id===id})[0];if(!a)return;
+document.getElementById("accId").value=a.id;document.getElementById("accType").value=a.type;document.getElementById("accDate").value=a.date;
+document.getElementById("accCategory").value=a.category;document.getElementById("accDesc").value=a.desc;document.getElementById("accAmount").value=a.amount;window.scrollTo(0,0)}
+function delAccount(id){if(!confirm("মুছে ফেলবেন?"))return;DB.accounts=DB.accounts.filter(function(a){return a.id!==id});save()}
+function clearAccount(){["accId","accCategory","accDesc","accAmount"].forEach(function(i){document.getElementById(i).value=""});document.getElementById("accDate").value=today()}
+function renderFees(){var arr=DB.fees.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+var total=DB.fees.reduce(function(s,f){return s+(+f.amount||0)},0);
+document.getElementById("feeList").innerHTML='<div class="stat">মোট ফি আদায়<b class="green">'+money(total)+'</b></div>'+(arr.length?arr.map(function(f){
+return '<div class="item"><span class="badge">'+esc(fmtDate(f.date))+'</span><h3>'+esc(f.student)+' · '+esc(f.className)+'</h3><p>'+esc(f.month)+' মাসের ফি · '+esc(f.method)+' · <b class="green">'+money(f.amount)+'</b></p><button class="small danger" onclick="delFee(\''+f.id+'\')">🗑️ মুছুন</button></div>'}).join(""):'<p class="muted">এখনো ফি আদায় নেই।</p>')}
+function saveFee(){var student=document.getElementById("feeStudent").value.trim(),amt=+document.getElementById("feeAmount").value;
+if(!student||!amt){alert("শিক্ষার্থীর নাম ও টাকা লিখুন");return}
+var f={id:uid(),student:student,className:document.getElementById("feeClass").value.trim(),month:document.getElementById("feeMonth").value||today().slice(0,7),
+amount:amt,method:document.getElementById("feeMethod").value,date:document.getElementById("feeDate").value||today()};
+DB.fees.unshift(f);DB.accounts.unshift({id:uid(),type:"income",date:f.date,category:"শিক্ষার্থী ফি",desc:student+" ("+f.className+") "+f.month+" মাস",amount:amt,feeId:f.id});
+clearFee();save();alert("ফি আদায় সেভ হয়েছে ✅ আয়ের হিসাবেও যোগ হয়েছে।")}
+function delFee(id){if(!confirm("ফি রেকর্ড মুছবেন? আয়ের হিসাব থেকেও মুছে যাবে।"))return;
+DB.fees=DB.fees.filter(function(f){return f.id!==id});DB.accounts=DB.accounts.filter(function(a){return a.feeId!==id});save()}
+function clearFee(){["feeId","feeStudent","feeClass","feeAmount"].forEach(function(i){document.getElementById(i).value=""});
+document.getElementById("feeMonth").value=today().slice(0,7);document.getElementById("feeDate").value=today()}
+function renderApps(){var arr=DB.applications.slice().reverse();
+document.getElementById("appList").innerHTML=arr.length?arr.map(function(a){return '<div class="item"><span class="badge">'+esc(a.at||"")+'</span><h3>'+esc(a.student)+' · '+esc(a.className)+'</h3><p>অভিভাবক: '+esc(a.parent)+'<br>মোবাইল: <a href="tel:'+esc(a.mobile)+'">'+esc(a.mobile)+'</a><br>'+esc(a.msg||"")+'</p><p>অবস্থা: <b>'+esc(a.status||"নতুন")+'</b></p><button class="small" onclick="appStatus(\''+a.id+'\',\'যোগাযোগ হয়েছে\')">যোগাযোগ হয়েছে</button><button class="small alt" onclick="appStatus(\''+a.id+'\',\'ভর্তি সম্পন্ন\')">ভর্তি সম্পন্ন</button><button class="small danger" onclick="delApp(\''+a.id+'\')">🗑️ মুছুন</button></div>'}).join(""):'<p class="muted">এখনো আবেদন আসেনি। হোমপেজের ফর্ম থেকে আবেদন করলে এখানে দেখা যাবে।</p>'}
+function appStatus(id,s){DB.applications.forEach(function(a){if(a.id===id)a.status=s});save()}
+function delApp(id){if(!confirm("মুছে ফেলবেন?"))return;DB.applications=DB.applications.filter(function(a){return a.id!==id});save()}
+function renderSettings(){document.getElementById("setPhone").value=DB.settings.phone||"";document.getElementById("setDeadline").value=DB.settings.deadline||"";
+document.getElementById("setFees").value=DB.settings.feesText||""}
+function saveSettings(){DB.settings.phone=document.getElementById("setPhone").value.trim();DB.settings.deadline=document.getElementById("setDeadline").value;
+DB.settings.feesText=document.getElementById("setFees").value.trim();save();alert("সেটিংস সেভ হয়েছে ✅ হোমপেজে দেখা যাবে।")}
+function changePass(){var p=document.getElementById("newPass").value.trim();if(p.length<4){alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন");return}
+DB.password=p;document.getElementById("demoPass").textContent=p;save();alert("পাসওয়ার্ড বদলানো হয়েছে ✅")}
+function backup(){var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});var a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download=SITE.replace(/\s+/g,"-")+"-admin-backup.json";a.click()}
+function resetAll(){if(!confirm("সব ডেমো তথ্য মুছে নতুন করে শুরু করবেন?"))return;DB=clone(DEFAULTS);save();alert("রিসেট হয়েছে")}
+function renderAll(){renderDash();renderItems("notices","noticeList");renderAccounts();renderFees();renderItems("news","newsList");renderApps();renderSettings()}
+["noticeDate","newsDate","accDate","feeDate"].forEach(function(i){document.getElementById(i).value=today()});
+document.getElementById("accMonth").value=today().slice(0,7);document.getElementById("feeMonth").value=today().slice(0,7);
+if(DB.password!=="principal123")document.getElementById("demoPass").textContent=DB.password;
+if(sessionStorage.getItem(KEY+"-login")==="1")show();
+</script>
+
+
+
+
+
+<script id="extAdmin">
+var EXT={"classes": ["Play Group", "Nursery", "KG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"], "subjects": ["English", "বাংলা", "Math", "Science", "Art", "Computer"], "students": [{"id": "s1", "name": "আয়ান রহমান (নমুনা)", "className": "Class 5", "roll": "1", "guardian": "মো. আরিফুর রহমান", "phone": "01700000011"}, {"id": "s2", "name": "মাইশা আক্তার (নমুনা)", "className": "Class 5", "roll": "2", "guardian": "মোছা. ফারহানা আক্তার", "phone": "01700000012"}, {"id": "s3", "name": "জারিফ হাসান (নমুনা)", "className": "Class 5", "roll": "3", "guardian": "মো. মাহমুদ হাসান", "phone": "01700000013"}, {"id": "s4", "name": "আলিশা নূর (নমুনা)", "className": "Class 3", "roll": "1", "guardian": "মো. নূরুল ইসলাম", "phone": "01700000014"}, {"id": "s5", "name": "রায়ান কবির (নমুনা)", "className": "Class 3", "roll": "2", "guardian": "মো. হুমায়ুন কবির", "phone": "01700000015"}, {"id": "s6", "name": "ইনায়া ফারহিন (নমুনা)", "className": "KG", "roll": "1", "guardian": "মোছা. তানিয়া ফারহিন", "phone": "01700000016"}], "teachers": [{"id": "t1", "name": "মিসেস ফারজানা হক (নমুনা)", "subject": "English", "qual": "MA English, phonics trained", "phone": "01700000111", "details": "Phonics ও spoken English-এ শিশুদের আত্মবিশ্বাস গড়েন।"}, {"id": "t2", "name": "মিসেস রুমানা পারভীন (নমুনা)", "subject": "Math", "qual": "BSc Mathematics", "phone": "01700000112", "details": "খেলার ছলে গণিত শেখানোয় অভিজ্ঞ।"}, {"id": "t3", "name": "মো. সাকিব হাসান (নমুনা)", "subject": "Science & Computer", "qual": "BSc CSE", "phone": "01700000113", "details": "Science project ও computer class পরিচালনা করেন।"}, {"id": "t4", "name": "মিসেস দিলরুবা খানম (নমুনা)", "subject": "বাংলা ও Art", "qual": "MA Bangla, Fine Arts diploma", "phone": "01700000114", "details": "বাংলা, আঁকা ও সৃজনশীল কাজে যত্নশীল।"}], "marks": [{"id": "m1", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "English", "full": 100, "obtained": 90}, {"id": "m2", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "বাংলা", "full": 100, "obtained": 84}, {"id": "m3", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Math", "full": 100, "obtained": 95}, {"id": "m4", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Science", "full": 100, "obtained": 88}, {"id": "m5", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Art", "full": 100, "obtained": 96}, {"id": "m6", "studentId": "s1", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Computer", "full": 100, "obtained": 92}, {"id": "m10", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "English", "full": 100, "obtained": 83}, {"id": "m11", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "বাংলা", "full": 100, "obtained": 77}, {"id": "m12", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Math", "full": 100, "obtained": 88}, {"id": "m13", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Science", "full": 100, "obtained": 81}, {"id": "m14", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Art", "full": 100, "obtained": 89}, {"id": "m15", "studentId": "s2", "className": "Class 5", "exam": "অর্ধবার্ষিক", "subject": "Computer", "full": 100, "obtained": 85}], "routines": [{"id": "r1", "className": "Class 5", "day": "শনি", "time": "সকাল ৮টা–৯টা", "subject": "English", "teacher": "মিসেস দিলরুবা খানম"}, {"id": "r2", "className": "Class 5", "day": "রবি", "time": "সকাল ৮টা–৯টা", "subject": "বাংলা", "teacher": "মিসেস রুমানা পারভীন"}, {"id": "r3", "className": "Class 5", "day": "সোম", "time": "সকাল ৮টা–৯টা", "subject": "Math", "teacher": "মিসেস ফারজানা হক"}, {"id": "r4", "className": "Class 5", "day": "মঙ্গল", "time": "সকাল ৮টা–৯টা", "subject": "Science", "teacher": "মো. সাকিব হাসান"}, {"id": "r5", "className": "Class 5", "day": "বুধ", "time": "সকাল ৮টা–৯টা", "subject": "Math", "teacher": "মিসেস ফারজানা হক"}, {"id": "r6", "className": "Class 5", "day": "বৃহস্পতি", "time": "সকাল ৮টা–৯টা", "subject": "বাংলা", "teacher": "মিসেস রুমানা পারভীন"}]};
+var CLASSES=EXT.classes, CURCLASS=localStorage.getItem(KEY+"-class")||"ALL";
+if(CURCLASS!=="ALL"&&CLASSES.indexOf(CURCLASS)<0)CURCLASS="ALL";
+["students","teachers","marks","routines"].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});
+if(!DB.extSeeded){["students","teachers","marks","routines"].forEach(function(k){if(!DB[k].length)DB[k]=clone(EXT[k])});DB.extSeeded=1;localStorage.setItem(KEY,JSON.stringify(DB));}
+function classOptions(sel,all){return (all?'<option value="ALL">সব ক্লাস</option>':"")+CLASSES.map(function(c){return '<option'+(c===sel?" selected":"")+'>'+esc(c)+'</option>'}).join("")}
+function inClass(c){return CURCLASS==="ALL"||c===CURCLASS}
+function stuById(id){return DB.students.filter(function(s){return s.id===id})[0]}
+function initials(n){var p=String(n||"?").replace(/\(.*?\)/g,"").trim().split(/\s+/);return ((p[0]||"?")[0]+((p[1]||"")[0]||"")).toUpperCase()}
+var AVCOLORS=["#1d4ed8","#059669","#d97706","#dc2626","#7c3aed","#0891b2","#db2777"];
+function avatarHTML(name,size){var h=0;String(name).split("").forEach(function(c){h+=c.charCodeAt(0)});return '<span style="display:inline-flex;align-items:center;justify-content:center;width:'+(size||54)+'px;height:'+(size||54)+'px;border-radius:50%;background:'+AVCOLORS[h%AVCOLORS.length]+';color:#fff;font-weight:900;font-size:'+Math.round((size||54)*0.36)+'px;flex:none">'+esc(initials(name))+'</span>'}
+function gradeOf(pct){if(pct>=80)return["A+",5];if(pct>=70)return["A",4];if(pct>=60)return["A-",3.5];if(pct>=50)return["B",3];if(pct>=40)return["C",2];if(pct>=33)return["D",1];return["F",0]}
+function marksheetHTML(st,exam){
+ var ms=DB.marks.filter(function(m){return m.studentId===st.id&&m.exam===exam});
+ if(!ms.length)return '<p class="muted">এখনো নম্বর দেওয়া হয়নি।</p>';
+ var tot=0,full=0,pts=0,fail=false;
+ var rows=ms.map(function(m){var pct=m.full?m.obtained/m.full*100:0,g=gradeOf(pct);tot+=+m.obtained;full+=+m.full;pts+=g[1];if(g[0]==="F")fail=true;
+  return '<tr><td>'+esc(m.subject)+'</td><td>'+m.full+'</td><td><b>'+m.obtained+'</b></td><td>'+g[0]+'</td><td>'+g[1].toFixed(2)+'</td></tr>'}).join("");
+ var gpa=fail?0:pts/ms.length, avg=full?tot/full*100:0;
+ return '<div class="item" style="border:2px solid #1d4ed8"><h3 style="text-align:center">🏆 মার্কশিট — '+esc(SITE)+'</h3>'
+ +'<p>নাম: <b>'+esc(st.name)+'</b><br>ক্লাস: <b>'+esc(st.className)+'</b> · রোল: <b>'+esc(st.roll)+'</b><br>পরীক্ষা: <b>'+esc(exam)+'</b><br>অভিভাবক: '+esc(st.guardian)+' · মোবাইল: '+esc(st.phone)+'</p>'
+ +'<table><tr><th>বিষয়</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th><th>পয়েন্ট</th></tr>'+rows+'</table>'
+ +'<p>মোট নম্বর: <b>'+tot+' / '+full+'</b> · গড়: <b>'+avg.toFixed(1)+'%</b> · GPA: <b>'+gpa.toFixed(2)+'</b> · গ্রেড: <b>'+(fail?"F":gradeOf(avg)[0])+'</b></p>'
+ +'<p style="display:flex;justify-content:space-between;margin-top:34px"><span>শ্রেণি শিক্ষকের স্বাক্ষর</span><span>প্রিন্সিপালের স্বাক্ষর</span></p></div>'}
+function printHTML(title,body){var w=window.open("","_blank");if(!w){alert("প্রিন্ট উইন্ডো খুলতে পপআপ অনুমতি দিন");return}
+ w.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#14213d}table{width:100%;border-collapse:collapse}td,th{border:1px solid #94a3b8;padding:9px;text-align:left}.item{border:2px solid #1d4ed8;border-radius:12px;padding:18px}</style></head><body>'+body+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close()}
+/* class bar */
+(function(){var tabs=document.getElementById("tabs");var bar=document.createElement("div");bar.className="card";bar.style.cssText="position:sticky;top:58px;z-index:4;padding:12px 16px";
+ bar.innerHTML='<label>🎯 সবকিছু ক্লাস অনুযায়ী অটো</label><select id="globalClass" style="margin-bottom:4px">'+classOptions(CURCLASS,true)+'</select><p class="muted" style="margin:4px 0">ক্লাস বেছে নিন — শিক্ষার্থী, ফি, নম্বর, রেজাল্ট, SMS, রুটিন ও হিসাব সেই ক্লাস অনুযায়ী অটো বদলে যাবে।</p>';
+ tabs.parentNode.insertBefore(bar,tabs.nextSibling);
+ document.getElementById("globalClass").onchange=function(){setClass(this.value)};
+ document.querySelectorAll(".classSel").forEach(function(s){s.innerHTML=classOptions(CURCLASS==="ALL"?CLASSES[0]:CURCLASS,false)});
+ var ms=document.getElementById("markSubject");ms.innerHTML=EXT.subjects.map(function(s){return "<option>"+esc(s)+"</option>"}).join("");
+ /* fee student datalist */
+ var dl=document.createElement("datalist");dl.id="feeStuList";document.body.appendChild(dl);
+ document.getElementById("feeStudent").setAttribute("list","feeStuList");
+ /* accounts class note */
+ var acc=document.getElementById("tab-accounts");var note=document.createElement("p");note.className="muted";note.id="accClassNote";acc.insertBefore(note,acc.children[1]||null);
+})();
+function setClass(c){CURCLASS=c;localStorage.setItem(KEY+"-class",c);
+ document.getElementById("globalClass").value=c;
+ document.querySelectorAll(".classSel").forEach(function(s){if(c!=="ALL")s.value=c});
+ renderAll()}
+/* students */
+function renderStudents(){
+ var arr=DB.students.filter(function(s){return inClass(s.className)}).sort(function(a,b){return a.className.localeCompare(b.className)||(+a.roll)-(+b.roll)});
+ document.getElementById("stuList").innerHTML='<h3>এই ক্লাসের শিক্ষার্থী: '+arr.length+' জন</h3>'+(arr.length?arr.map(function(s){
+  return '<div class="item"><span class="badge">'+esc(s.className)+' · রোল '+esc(s.roll)+'</span><h3>'+esc(s.name)+'</h3><p>অভিভাবক: '+esc(s.guardian)+'<br>মোবাইল: <a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a></p>'
+  +'<button class="small" onclick="editStudent(\''+s.id+'\')">✏️ বদলান</button><button class="small alt" onclick="goResult(\''+s.id+'\')">🏆 রেজাল্ট</button><button class="small danger" onclick="delStudent(\''+s.id+'\')">🗑️ মুছুন</button></div>'}).join("")
+  :'<p class="muted">এই ক্লাসে এখনো শিক্ষার্থী নেই। উপরে যোগ করুন।</p>');
+ var opts=arr.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' · '+esc(s.className)+' · রোল '+esc(s.roll)+'</option>'}).join("");
+ ["markStudent","smsStudent"].forEach(function(id){var el=document.getElementById(id),v=el.value;el.innerHTML=opts;if(arr.some(function(s){return s.id===v}))el.value=v});
+ document.getElementById("feeStuList").innerHTML=arr.map(function(s){return '<option value="'+esc(s.name)+'">'}).join("");
+ if(CURCLASS!=="ALL")document.getElementById("feeClass").value=CURCLASS;
+}
+function saveStudent(){var name=document.getElementById("stuName").value.trim(),cls=document.getElementById("stuClass").value,roll=document.getElementById("stuRoll").value.trim(),id=document.getElementById("stuId").value;
+ if(!name||!roll){alert("শিক্ষার্থীর নাম ও রোল লিখুন");return}
+ if(DB.students.some(function(s){return s.id!==id&&s.className===cls&&String(s.roll)===roll})){alert("একই ক্লাসে একই রোল আগেই আছে।");return}
+ var rec={id:id||uid(),name:name,className:cls,roll:roll,guardian:document.getElementById("stuGuardian").value.trim(),phone:document.getElementById("stuPhone").value.trim()};
+ if(id)DB.students=DB.students.map(function(s){return s.id===id?rec:s});else DB.students.push(rec);
+ clearStudent();save();alert("সেভ হয়েছে ✅")}
+function editStudent(id){var s=stuById(id);if(!s)return;document.getElementById("stuId").value=s.id;document.getElementById("stuName").value=s.name;
+ document.getElementById("stuClass").value=s.className;document.getElementById("stuRoll").value=s.roll;
+ document.getElementById("stuGuardian").value=s.guardian;document.getElementById("stuPhone").value=s.phone;window.scrollTo(0,0)}
+function delStudent(id){if(!confirm("মুছে ফেলবেন?"))return;DB.students=DB.students.filter(function(s){return s.id!==id});DB.marks=DB.marks.filter(function(m){return m.studentId!==id});save()}
+function clearStudent(){["stuId","stuName","stuRoll","stuGuardian","stuPhone"].forEach(function(i){document.getElementById(i).value=""})}
+function nextClass(c){var i=CLASSES.indexOf(c);return i<0?c:(i+1<CLASSES.length?CLASSES[i+1]:"উত্তীর্ণ (Passed Out)")}
+function promoteClass(){if(CURCLASS==="ALL"){alert("আগে উপরে একটি ক্লাস বেছে নিন");return}
+ var n=DB.students.filter(function(s){return s.className===CURCLASS}).length;
+ if(!n){alert("এই ক্লাসে শিক্ষার্থী নেই");return}
+ if(!confirm(CURCLASS+"-এর "+n+" জনকে "+nextClass(CURCLASS)+"-এ তোলা হবে?"))return;
+ DB.students.forEach(function(s){if(s.className===CURCLASS)s.className=nextClass(CURCLASS)});
+ var nx=nextClass(CURCLASS);save();if(CLASSES.indexOf(nx)>-1)setClass(nx);alert("Promotion সম্পন্ন ✅")}
+function promoteAll(){if(!confirm("সব ক্লাসের শিক্ষার্থী এক ধাপ উপরে উঠবে?"))return;
+ for(var i=CLASSES.length-1;i>=0;i--){(function(c){DB.students.forEach(function(s){if(s.className===c)s.className=nextClass(c)})})(CLASSES[i])}
+ save();alert("সব ক্লাসের Promotion সম্পন্ন ✅")}
+/* marks */
+function goResult(id){go("results");document.getElementById("markStudent").value=id;renderMarksheet()}
+function saveMark(){var sid=document.getElementById("markStudent").value,st=stuById(sid);
+ if(!st){alert("আগে শিক্ষার্থী যোগ করুন");return}
+ var sub=document.getElementById("markSubject").value,exam=document.getElementById("markExam").value,
+ full=+document.getElementById("markFull").value||100,obt=+document.getElementById("markObtained").value;
+ if(isNaN(obt)||obt<0||obt>full){alert("সঠিক প্রাপ্ত নম্বর লিখুন");return}
+ var ex=DB.marks.filter(function(m){return m.studentId===sid&&m.exam===exam&&m.subject===sub})[0];
+ if(ex){ex.full=full;ex.obtained=obt;ex.className=st.className}
+ else DB.marks.push({id:uid(),studentId:sid,className:st.className,exam:exam,subject:sub,full:full,obtained:obt});
+ save();alert("সেভ হয়েছে ✅")}
+function renderMarksheet(){var st=stuById(document.getElementById("markStudent").value);
+ document.getElementById("marksheetBox").innerHTML=st?marksheetHTML(st,document.getElementById("markExam").value):'<p class="muted">এই ক্লাসে এখনো শিক্ষার্থী নেই। উপরে যোগ করুন।</p>'}
+function printMarksheet(){var st=stuById(document.getElementById("markStudent").value);if(!st)return;
+ printHTML("মার্কশিট",marksheetHTML(st,document.getElementById("markExam").value))}
+/* reports */
+function periodKey(d,weekly){var dt=new Date(d+"T00:00:00");if(isNaN(dt))return String(d).slice(0,7);
+ if(!weekly)return String(d).slice(0,7);
+ var day=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-day);return dt.toISOString().slice(0,10)}
+function reportRows(weekly){
+ var map={};
+ DB.accounts.forEach(function(a){
+   var tagged=a.className||((String(a.desc||"").match(/\(([^)]+)\)/)||[])[1]||"");
+   var isClassFee=tagged&&CLASSES.indexOf(tagged)>-1;
+   if(CURCLASS!=="ALL"&&isClassFee&&tagged!==CURCLASS)return;
+   var k=periodKey(a.date,weekly);map[k]=map[k]||{inc:0,exp:0,genExp:0};
+   if(a.type==="income"){if(CURCLASS==="ALL"||tagged===CURCLASS)map[k].inc+=+a.amount||0}
+   else{if(CURCLASS==="ALL")map[k].exp+=+a.amount||0;else if(tagged===CURCLASS)map[k].exp+=+a.amount||0;else map[k].genExp+=+a.amount||0}
+ });
+ return Object.keys(map).sort().reverse().map(function(k){var r=map[k];
+  return '<tr><td>'+esc(weekly?("সপ্তাহ: "+fmtDate(k)):k)+'</td><td class="green">'+money(r.inc)+'</td><td class="red">'+money(r.exp)+'</td><td><b>'+money(r.inc-r.exp)+'</b></td>'+(CURCLASS!=="ALL"?'<td>'+money(r.genExp)+'</td>':"")+'</tr>'}).join("")}
+function reportTable(weekly){return '<h3>'+(weekly?"সপ্তাহ অনুযায়ী":"মাস অনুযায়ী")+'</h3><div style="overflow:auto"><table><tr><th>সময়কাল</th><th>আয়</th><th>ব্যয়</th><th>ব্যালেন্স</th>'+(CURCLASS!=="ALL"?'<th>সাধারণ ব্যয় (ক্লাস ছাড়া)</th>':"")+'</tr>'+reportRows(weekly)+'</table></div>'}
+function renderReports(){
+ document.getElementById("repNote").textContent=CURCLASS==="ALL"?"সব ক্লাসের হিসাব দেখাচ্ছে।":"শুধু এই ক্লাসের ফি-আয় ধরা হয়েছে; ক্লাস ছাড়া সাধারণ ব্যয় আলাদা দেখানো হয়েছে। ("+CURCLASS+")";
+ document.getElementById("repWeekly").innerHTML=reportTable(true);
+ document.getElementById("repMonthly").innerHTML=reportTable(false);
+ var n=document.getElementById("accClassNote");if(n)n.textContent=CURCLASS==="ALL"?"সব ক্লাসের হিসাব দেখাচ্ছে।":"ক্লাস: "+CURCLASS+" — ফি আদায় এই ক্লাসে অটো বসবে, রিপোর্টে এই ক্লাসের হিসাব আলাদা দেখাবে।";
+}
+function printReport(){printHTML("হিসাব রিপোর্ট",'<h2>📊 সাপ্তাহিক ও মাসিক হিসাব রিপোর্ট — '+esc(SITE)+'</h2><p>'+esc(CURCLASS==="ALL"?"সব ক্লাস":CURCLASS)+'</p>'+reportTable(true)+reportTable(false))}
+/* fees override: class-filtered */
+var _origRenderFees=renderFees;
+renderFees=function(){
+ var arr=DB.fees.filter(function(f){return inClass(f.className)}).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+ var total=arr.reduce(function(s,f){return s+(+f.amount||0)},0);
+ document.getElementById("feeList").innerHTML='<div class="stat">ফি আদায় (এই ক্লাস)<b class="green">'+money(total)+'</b></div>'
+ +'<p class="muted">ক্লাসের ফি দেখাচ্ছে: '+esc(CURCLASS==="ALL"?"সব ক্লাস":CURCLASS)+' · শিক্ষার্থী বেছে নিলে নাম অটো বসবে</p>'
+ +(arr.length?arr.map(function(f){return '<div class="item"><span class="badge">'+esc(fmtDate(f.date))+'</span><h3>'+esc(f.student)+' · '+esc(f.className)+'</h3><p>'+esc(f.month)+' মাসের ফি · '+esc(f.method)+' · <b class="green">'+money(f.amount)+'</b></p><button class="small danger" onclick="delFee(\''+f.id+'\')">🗑️ মুছুন</button></div>'}).join(""):'<p class="muted">এখনো ফি আদায় নেই।</p>');
+ if(CURCLASS!=="ALL")document.getElementById("feeClass").value=CURCLASS;
+};
+/* tag account with class on fee save (wrap) */
+var _origSaveFee=saveFee;
+saveFee=function(){var before=DB.accounts.length;_origSaveFee();
+ if(DB.accounts.length>before){DB.accounts[0].className=document.getElementById("feeClass").value||CURCLASS;localStorage.setItem(KEY,JSON.stringify(DB));renderReports()}};
+/* sms */
+function smsTargets(){var mode=document.getElementById("smsTo").value;
+ if(mode==="one"){var s=stuById(document.getElementById("smsStudent").value);return s?[s]:[]}
+ if(mode==="class")return DB.students.filter(function(s){return inClass(s.className)});
+ return DB.students.slice()}
+function renderSmsTargets(){var body=document.getElementById("smsBody").value.trim()||"আসসালামু আলাইকুম।";
+ var arr=smsTargets();
+ document.getElementById("smsList").innerHTML='<h3>'+arr.length+' জন অভিভাবক</h3>'+(arr.length?arr.map(function(s){
+  var ph=String(s.phone||"").replace(/\D/g,"").replace(/^88/,""),enc=encodeURIComponent(body);
+  return '<div class="item"><h3>'+esc(s.name)+' · '+esc(s.className)+' · রোল '+esc(s.roll)+'</h3><p>অভিভাবক: '+esc(s.guardian)+' · '+esc(s.phone)+'</p>'
+  +'<a class="btn" href="sms:+88'+ph+'?&body='+enc+'">📱 SMS পাঠান</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/88'+ph+'?text='+enc+'">💬 WhatsApp পাঠান</a></div>'}).join("")
+  :'<p class="muted">এই ক্লাসে এখনো শিক্ষার্থী নেই। উপরে যোগ করুন।</p>')}
+/* teachers */
+function renderTeachers(){var arr=DB.teachers;
+ document.getElementById("teaList").innerHTML=arr.length?arr.map(function(t){
+  return '<div class="item" style="display:flex;gap:14px">'+avatarHTML(t.name,64)+'<div><h3>'+esc(t.name)+'</h3><p><b>'+esc(t.subject)+'</b> · '+esc(t.qual)+'<br>'+esc(t.details)+'<br>মোবাইল: <a href="tel:'+esc(t.phone)+'">'+esc(t.phone)+'</a></p>'
+  +'<button class="small" onclick="editTeacher(\''+t.id+'\')">✏️ বদলান</button><button class="small danger" onclick="delTeacher(\''+t.id+'\')">🗑️ মুছুন</button></div></div>'}).join("")
+  :'<p class="muted">এখনো শিক্ষক যোগ হয়নি।</p>'}
+function saveTeacher(){var name=document.getElementById("teaName").value.trim(),id=document.getElementById("teaId").value;
+ if(!name){alert("শিক্ষকের নাম লিখুন");return}
+ var rec={id:id||uid(),name:name,subject:document.getElementById("teaSubject").value.trim(),phone:document.getElementById("teaPhone").value.trim(),
+ qual:document.getElementById("teaQual").value.trim(),details:document.getElementById("teaDetails").value.trim()};
+ if(id)DB.teachers=DB.teachers.map(function(t){return t.id===id?rec:t});else DB.teachers.push(rec);
+ clearTeacher();save();alert("সেভ হয়েছে ✅")}
+function editTeacher(id){var t=DB.teachers.filter(function(x){return x.id===id})[0];if(!t)return;
+ document.getElementById("teaId").value=t.id;document.getElementById("teaName").value=t.name;document.getElementById("teaSubject").value=t.subject;
+ document.getElementById("teaPhone").value=t.phone;document.getElementById("teaQual").value=t.qual;document.getElementById("teaDetails").value=t.details;window.scrollTo(0,0)}
+function delTeacher(id){if(!confirm("মুছে ফেলবেন?"))return;DB.teachers=DB.teachers.filter(function(t){return t.id!==id});save()}
+function clearTeacher(){["teaId","teaName","teaSubject","teaPhone","teaQual","teaDetails"].forEach(function(i){document.getElementById(i).value=""})}
+/* routine */
+var DAYORDER=["শনি","রবি","সোম","মঙ্গল","বুধ","বৃহস্পতি","শুক্র"];
+function renderRoutine(){var arr=DB.routines.filter(function(r){return inClass(r.className)})
+ .sort(function(a,b){return DAYORDER.indexOf(a.day)-DAYORDER.indexOf(b.day)});
+ document.getElementById("rouList").innerHTML='<h3>'+esc(CURCLASS==="ALL"?"সব ক্লাস":CURCLASS)+'</h3>'+(arr.length?
+ '<div style="overflow:auto"><table><tr><th>দিন</th><th>সময়</th><th>ক্লাস / বিষয়</th><th>শিক্ষক</th><th></th></tr>'+arr.map(function(r){
+  return '<tr><td>'+esc(r.day)+'</td><td>'+esc(r.time)+'</td><td>'+esc(r.className)+' · '+esc(r.subject)+'</td><td>'+esc(r.teacher)+'</td><td><button class="small" onclick="editRoutine(\''+r.id+'\')">✏️</button><button class="small danger" onclick="delRoutine(\''+r.id+'\')">🗑️</button></td></tr>'}).join("")+'</table></div>'
+ :'<p class="muted">এই ক্লাসের রুটিন নেই।</p>')}
+function saveRoutine(){if(CURCLASS==="ALL"){alert("আগে উপরে একটি ক্লাস বেছে নিন");return}
+ var id=document.getElementById("rouId").value,sub=document.getElementById("rouSubject").value.trim();
+ if(!sub){alert("বিষয় লিখুন");return}
+ var rec={id:id||uid(),className:CURCLASS,day:document.getElementById("rouDay").value,time:document.getElementById("rouTime").value.trim(),subject:sub,teacher:document.getElementById("rouTeacher").value.trim()};
+ if(id)DB.routines=DB.routines.map(function(r){return r.id===id?rec:r});else DB.routines.push(rec);
+ clearRoutine();save();alert("সেভ হয়েছে ✅")}
+function editRoutine(id){var r=DB.routines.filter(function(x){return x.id===id})[0];if(!r)return;
+ if(r.className!==CURCLASS)setClass(r.className);
+ document.getElementById("rouId").value=r.id;document.getElementById("rouDay").value=r.day;document.getElementById("rouTime").value=r.time;
+ document.getElementById("rouSubject").value=r.subject;document.getElementById("rouTeacher").value=r.teacher;window.scrollTo(0,0)}
+function delRoutine(id){if(!confirm("মুছে ফেলবেন?"))return;DB.routines=DB.routines.filter(function(r){return r.id!==id});save()}
+function clearRoutine(){["rouId","rouTime","rouSubject","rouTeacher"].forEach(function(i){document.getElementById(i).value=""})}
+function renderExt(){renderStudents();renderMarksheet();renderReports();renderTeachers();renderRoutine();renderSmsTargets()}
+var _origRenderAll=renderAll;
+renderAll=function(){_origRenderAll();renderExt()};
+if(!document.getElementById("panel").classList.contains("hidden"))renderAll();
+</script>
+
+<script id="i18nToggle">
+(function(){
+var DICT={"WhatsApp-এ তথ্য নিন": "Get info on WhatsApp", "› Plan Your Visit": "› Plan Your Visit", "ক্যাম্পাস ঘুরে দেখুন": "Tour our campus", "ফি ও ছাড়ের তথ্য": "Fees & discounts", "আজই ভর্তির আবেদন": "Apply for admission today", "শিক্ষার্থী*": "Students*", "বছরের অভিজ্ঞতা*": "Years of experience*", "* নমুনা সংখ্যা — প্রতিষ্ঠানের আসল তথ্য বসিয়ে দেওয়া হবে।": "* Sample numbers — real institution data will be inserted.", "আমাদের লক্ষ্য ও প্রতিশ্রুতি": "Our goal & promise", "› আনন্দে শেখা, যত্নে বেড়ে ওঠা": "› Learning with joy, growing with care", "নমুনা ছবি — প্রতিষ্ঠানের আসল ছবি বসবে": "Sample photo — real institution photo will be placed here", "Vision — আমাদের স্বপ্ন": "Vision — Our Dream", "Mission — আমাদের কাজ": "Mission — Our Work", "আপনার সন্তানের জন্য সঠিক প্রোগ্রাম": "The right program for your child", "প্রতিটি বয়স ও ধাপের জন্য সাজানো পাঠপরিকল্পনা, অভিজ্ঞ শিক্ষক আর নিয়মিত মূল্যায়ন।": "Structured lessons for every age and stage, experienced teachers and regular assessment.", "আমাদের শিক্ষা পদ্ধতি": "Our Education System", "শুধু মুখস্থ নয় — বুঝে শেখা, নিয়মিত মূল্যায়ন আর অভিভাবকের সঙ্গে যোগাযোগ।": "Not rote learning — understanding, regular assessment and parent communication.", "খবর ও নোটিশ": "News & Notices", "শিক্ষার্থী জীবন": "Student Life", "পড়াশোনার পাশাপাশি খেলা, শিল্প, বিতর্ক আর নেতৃত্বের অনুশীলন।": "Sports, art, debate and leadership alongside studies.", "এখানে প্রতিষ্ঠানের আসল ছবি বসবে।": "Real institution photos will be placed here.", "ক্যাম্পাস সুবিধা": "Campus Facilities", "যত্নশীল শিক্ষক, প্রমাণিত ফলাফল": "Caring teachers, proven results", "সাপ্তাহিক রুটিন (নমুনা)": "Weekly Routine (Sample)", "দিন": "Day", "সময়": "Time", "ক্লাস / বিষয়": "Class / Subject", "ফি ও প্যাকেজ (নমুনা)": "Fees & Packages (Sample)", "আসল ফি প্রতিষ্ঠান থেকে নিশ্চিত করে বসানো হবে।": "Real fees will be confirmed with the institution.", "ভর্তি মাত্র ৪ ধাপে": "Admission in just 4 steps", "আবেদন করুন": "Apply", "ভর্তি সম্পন্ন": "Admission complete", "ভর্তির আবেদন করুন": "Apply for Admission", "ফর্মটি পূরণ করলে WhatsApp-এ সরাসরি প্রতিষ্ঠানের কাছে বার্তা যাবে।": "Submitting this form sends a WhatsApp message directly to the institution.", "ক্লাস বেছে নিন": "Select class", "WhatsApp-এ আবেদন পাঠান →": "Send application on WhatsApp →", "সাধারণ প্রশ্ন": "Frequently Asked Questions", "সব প্রোগ্রাম": "All Programs", "শিক্ষা পদ্ধতি": "Education System", "ফি ও প্যাকেজ": "Fees & Packages", "নোটিশ": "Notice", "উপরে যান ↑": "Back to top ↑", "📞 কল করুন": "📞 Call Now", "শিক্ষার্থীর নাম": "Student's name", "অভিভাবকের নাম": "Parent's name", "মোবাইল নম্বর": "Mobile number", "কিছু জানতে চাইলে লিখুন (ঐচ্ছিক)": "Anything you'd like to ask (optional)", "সন্তানের সাফল্যের সঠিক ঠিকানা": "The right address for your child's success", "SSC ও HSC স্পেশাল ব্যাচ, নিয়মিত মডেল টেস্ট আর ব্যক্তিগত যত্নে বোর্ড পরীক্ষার পূর্ণ প্রস্তুতি — মিরপুরেই।": "SSC & HSC special batches, regular model tests and personal care for full board-exam preparation — right here in Mirpur.", "অভিজ্ঞ শিক্ষক*": "Experienced teachers*", "A+ সাফল্য*": "A+ results*", "মিরপুরের অভিভাবকদের আস্থার নাম — ছোট ব্যাচ, নিয়মিত পরীক্ষা আর প্রতিটি শিক্ষার্থীর প্রতি ব্যক্তিগত নজর।": "A name Mirpur parents trust — small batches, regular tests and personal attention to every student.", "মিরপুরের প্রতিটি শিক্ষার্থী যেন আত্মবিশ্বাস নিয়ে বোর্ড পরীক্ষায় সেরা ফল করে, সেই ভবিষ্যৎ গড়া।": "Building a future where every Mirpur student achieves top board results with confidence.", "বুঝে শেখানো, সাপ্তাহিক মূল্যায়ন আর অভিভাবককে নিয়মিত রিপোর্ট দিয়ে প্রতিটি শিক্ষার্থীকে এগিয়ে নেওয়া।": "Moving every student forward through concept-based teaching, weekly assessment and regular parent reports.", "হাতের লেখা, পড়া ও গণিতের শক্ত ভিত্তি, যত্নশীল পরিবেশে।": "Strong foundation in handwriting, reading and maths in a caring environment.", "সব বিষয়ে নিয়মিত ক্লাস, অধ্যায়ভিত্তিক পরীক্ষা ও নোট।": "Regular classes in all subjects, chapter-wise tests and notes.", "SSC স্পেশাল ব্যাচ": "SSC Special Batch", "মডেল টেস্ট, সাজেশন ও উত্তর লেখার বিশেষ প্রশিক্ষণ।": "Model tests, suggestions and special answer-writing training.", "HSC স্পেশাল ব্যাচ": "HSC Special Batch", "বিজ্ঞান, ব্যবসায় ও মানবিক — বোর্ডের পূর্ণ প্রস্তুতি।": "Science, Business & Humanities — full board preparation.", "প্রতিটি অধ্যায় বুঝিয়ে পড়ানো, মুখস্থের বদলে ধারণা।": "Every chapter taught with understanding, concepts instead of memorising.", "প্রতি সপ্তাহে পরীক্ষা, খাতা দেখে ভুল ধরিয়ে দেওয়া।": "Weekly tests with checked scripts and mistakes explained.", "অভিভাবককে নিয়মিত রেজাল্ট ও উপস্থিতির খবর।": "Regular result and attendance updates for parents.", "পরীক্ষার আগে সাজেশন, মডেল টেস্ট ও রিভিশন ক্লাস।": "Suggestions, model tests and revision classes before exams.", "SSC মডেল টেস্ট সিরিজ শুরু*": "SSC Model Test Series begins*", "প্রতি শুক্রবার পূর্ণ সিলেবাসের মডেল টেস্ট, খাতা মূল্যায়নসহ।": "Full-syllabus model test every Friday, with script evaluation.", "অভিভাবক সভা*": "Parents' Meeting*", "শিক্ষার্থীদের অগ্রগতি নিয়ে অভিভাবকদের সঙ্গে আলোচনা।": "Discussion with parents on students' progress.", "ভর্তির শেষ তারিখ*": "Admission deadline*", "২০২৭ ব্যাচে ভর্তির আবেদন শেষ, আসন সীমিত।": "Applications for the 2027 batch close soon, seats are limited.", "📖 মনোযোগী ক্লাসরুম": "📖 Focused Classroom", "🧪 প্র্যাকটিক্যাল ক্লাস": "🧪 Practical Classes", "🏆 পুরস্কার বিতরণী": "🏆 Prize Giving", "🎤 বিতর্ক ও উপস্থাপনা": "🎤 Debate & Presentation", "আধুনিক ক্লাসরুম": "Modern Classrooms", "আলো-বাতাসপূর্ণ, ছোট ব্যাচে পড়ার পরিবেশ।": "Bright, airy rooms for small-batch learning.", "নোট ও সাজেশন": "Notes & Suggestions", "অধ্যায়ভিত্তিক নোট, সাজেশন ও মডেল প্রশ্ন।": "Chapter-wise notes, suggestions and model questions.", "নিরাপদ পরিবেশ": "Safe Environment", "শৃঙ্খলাপূর্ণ ও যত্নশীল তত্ত্বাবধান।": "Disciplined and caring supervision.", "অভিভাবক আপডেট": "Parent Updates", "SMS/WhatsApp-এ রেজাল্ট ও উপস্থিতির খবর।": "Result and attendance news via SMS/WhatsApp.", "নমুনা শিক্ষক — গণিত": "Sample Teacher — Mathematics", "BSc, ১০ বছরের অভিজ্ঞতা*": "BSc, 10 years' experience*", "নমুনা শিক্ষক — ইংরেজি": "Sample Teacher — English", "MA English, বোর্ড পরীক্ষক অভিজ্ঞতা*": "MA English, board examiner experience*", "নমুনা শিক্ষক — বিজ্ঞান": "Sample Teacher — Science", "শনি–বৃহস্পতি": "Sat–Thu", "সকাল ৭–৯টা": "7–9 AM", "বিকেল ৪–৭টা": "4–7 PM", "শুক্রবার": "Friday", "সকাল ৯টা": "9 AM", "SSC/HSC মডেল টেস্ট": "SSC/HSC Model Test", "৳১,৫০০/মাস*": "৳1,500/month*", "সব বিষয় অন্তর্ভুক্ত": "All subjects included", "৳২,০০০/মাস*": "৳2,000/month*", "সাপ্তাহিক পরীক্ষাসহ": "Including weekly tests", "SSC / HSC ব্যাচ": "SSC / HSC Batch", "৳২,৫০০/মাস*": "৳2,500/month*", "মডেল টেস্ট ও নোটসহ": "Including model tests & notes", "নিচের ফর্ম বা WhatsApp-এ তথ্য পাঠান।": "Send your details via the form below or WhatsApp.", "ডেমো ক্লাস": "Demo Class", "একটি ফ্রি ডেমো ক্লাসে অংশ নিন*।": "Join one free demo class*.", "ব্যাচ নির্বাচন": "Choose Batch", "ক্লাস ও সময় অনুযায়ী ব্যাচ ঠিক করুন।": "Pick a batch by class and time.", "ফি জমা দিয়ে ক্লাস শুরু করুন।": "Pay the fee and start classes.", "ভর্তি হতে কী লাগবে?": "What is needed for admission?", "শিক্ষার্থীর নাম, ক্লাস আর অভিভাবকের মোবাইল নম্বর।": "Student's name, class and parent's mobile number.", "ফ্রি ক্লাস করা যাবে?": "Can we take a free class?", "হ্যাঁ, ভর্তির আগে একটি ডেমো ক্লাসের সুযোগ আছে (নমুনা)।": "Yes, one demo class is available before admission (sample).", "ফি কবে দিতে হয়?": "When is the fee due?", "প্রতি মাসের প্রথম সপ্তাহে। বিকাশ/নগদে দেওয়া যায় (নমুনা)।": "In the first week of each month. bKash/Nagad accepted (sample).", "© 2027 Lead Coaching Center · Demo website made by Md Abdur Rahim, WhatsApp 01612-621766 · নমুনা তথ্য আসল তথ্য দিয়ে বদলে দেওয়া হবে ·": "© 2027 Lead Coaching Center · Demo website made by Md Abdur Rahim, WhatsApp 01612-621766 · Sample data will be replaced with real data ·", "আপনার সন্তানের উজ্জ্বল শুরুর ঠিকানা": "A bright beginning for your child", "English Medium curriculum, phonics-based learning আর নিরাপদ, আনন্দময় ক্যাম্পাস — মিরপুর-১০-এ।": "English-medium curriculum, phonics-based learning and a safe, joyful campus — in Mirpur-10.", "যত্নশীল শিক্ষক*": "Caring teachers*", "শিক্ষার্থী/ক্লাস*": "Students/class*", "ছোট ক্লাস, যত্নশীল শিক্ষক আর প্রথম দিন থেকেই spoken English অনুশীলন — শিশুর আত্মবিশ্বাস গড়ার পরিবেশ।": "Small classes, caring teachers and spoken English from day one — an environment that builds your child's confidence.", "প্রতিটি শিশু যেন আনন্দে শিখে, আত্মবিশ্বাসে বেড়ে ওঠে আর বিশ্বের জন্য প্রস্তুত হয়।": "Every child learning with joy, growing in confidence and ready for the world.", "খেলার ছলে শেখা, phonics-ভিত্তিক পাঠ আর চরিত্র গঠনের মাধ্যমে শক্ত একাডেমিক ভিত্তি তৈরি করা।": "Building a strong academic foundation through play-based learning, phonics and character building.", "Fun-based early learning, ছড়া, গান আর খেলায় শেখা।": "Fun-based early learning with rhymes, songs and play.", "Phonics, numbers ও হাতের লেখার ভিত্তি।": "Foundation in phonics, numbers and handwriting.", "English, Math, Science — concept-based পড়াশোনা।": "English, Math, Science — concept-based learning.", "Spoken English, computer ও নেতৃত্বের অনুশীলন।": "Spoken English, computer and leadership practice.", "শব্দের ধ্বনি ধরে পড়া শেখা, সঠিক উচ্চারণ।": "Learning to read by sounds, with correct pronunciation.", "খেলা, ছবি আর প্রজেক্টের মাধ্যমে শেখা।": "Learning through play, pictures and projects.", "প্রতি মাসে মূল্যায়ন ও অভিভাবক রিপোর্ট।": "Monthly assessment and parent report.", "শিষ্টাচার, শৃঙ্খলা ও আত্মবিশ্বাস গড়ে তোলা।": "Building manners, discipline and confidence.", "নতুন শিক্ষাবর্ষের ক্লাস শুরু*": "New academic year classes begin*", "Play Group থেকে Class Five পর্যন্ত সব ক্লাস শুরু।": "All classes from Play Group to Class Five begin.", "অভিভাবক পরিচিতি সভা*": "Parent Orientation*", "নতুন অভিভাবকদের সঙ্গে পরিচিতি ও ক্যাম্পাস ট্যুর।": "Meet new parents and tour the campus.", "২০২৭ সেশনে ভর্তির আবেদন শেষ, আসন সীমিত।": "Applications for the 2027 session close soon, seats are limited.", "নিরাপদ ক্যাম্পাস": "Safe Campus", "শিশুবান্ধব, পরিষ্কার ও নিরাপদ পরিবেশ।": "Child-friendly, clean and safe environment.", "আঁকা, গান ও সৃজনশীল কাজের জায়গা।": "Space for drawing, music and creative work.", "বয়স অনুযায়ী ইংরেজি বইয়ের সংগ্রহ।": "Age-appropriate English book collection.", "যত্নশীল তত্ত্বাবধান": "Caring Supervision", "প্রতিটি শিশুর প্রতি ব্যক্তিগত নজর।": "Personal attention to every child.", "রবি–বৃহস্পতি": "Sun–Thu", "সকাল ৮টা–১২টা": "8 AM–12 PM", "সকাল ৮টা–১:৩০টা": "8 AM–1:30 PM", "সাপ্তাহিক ছুটি": "Weekly holiday", "ভর্তি ফি আলাদা*": "Admission fee separate*", "৳৩,০০০/মাস*": "৳3,000/month*", "বই ও খাতা আলাদা*": "Books & notebooks separate*", "৳৩,৫০০/মাস*": "৳3,500/month*", "কম্পিউটার ক্লাসসহ*": "Including computer class*", "ক্যাম্পাস ভিজিট": "Campus Visit", "এসে ক্যাম্পাস ঘুরে দেখুন, শিক্ষকদের সঙ্গে কথা বলুন।": "Visit the campus and talk with teachers.", "শিশুর পরিচিতি": "Child Introduction", "ছোট্ট পরিচিতি ও পর্যবেক্ষণ*।": "A short introduction and observation*.", "ভর্তির বয়স কত?": "What is the admission age?", "Play Group-এর জন্য সাধারণত ৩+ বছর (নমুনা)।": "Usually 3+ years for Play Group (sample).", "ক্যাম্পাস দেখতে পারি?": "Can we visit the campus?", "অবশ্যই, অফিস সময়ে এসে ঘুরে দেখতে পারবেন।": "Of course, visit during office hours.", "ট্রান্সপোর্ট আছে?": "Is transport available?", "এলাকাভিত্তিক সুবিধা সম্পর্কে অফিসে জিজ্ঞাসা করুন (নমুনা)।": "Ask the office about area-wise transport (sample).", "© 2027 Mayfield International School · Demo website made by Md Abdur Rahim, WhatsApp 01612-621766 · নমুনা তথ্য আসল তথ্য দিয়ে বদলে দেওয়া হবে ·": "© 2027 Mayfield International School · Demo website made by Md Abdur Rahim, WhatsApp 01612-621766 · Sample data will be replaced with real data ·", "প্রিন্সিপাল অ্যাডমিন প্যানেল · Principal Admin Panel": "Principal Admin Panel", "🔐 প্রিন্সিপাল লগইন": "🔐 Principal Login", "ডেমো পাসওয়ার্ড": "Demo password", "লগইনের পর সেটিংস থেকে বদলানো যাবে": "Can be changed in Settings after login", "পাসওয়ার্ড লিখুন": "Enter password", "লগইন করুন →": "Log in →", "← ওয়েবসাইটে ফিরুন": "← Back to website", "তথ্য এই ফোন/ব্রাউজারেই সেভ থাকে। আসল সংস্করণে সব ডিভাইসে একই তথ্য পেতে হোস্টিং + ডাটাবেস লাগবে।": "Data is saved in this phone/browser. The real version needs hosting + database for the same data on all devices.", "🏠 ড্যাশবোর্ড": "🏠 Dashboard", "📢 নোটিশ": "📢 Notices", "📰 আপডেট": "📰 Updates", "💰 হিসাব": "💰 Accounts", "🎓 ফি আদায়": "🎓 Fee Collection", "✍️ ভর্তি আবেদন": "✍️ Applications", "⚙️ সেটিংস": "⚙️ Settings", "আজকের সারসংক্ষেপ": "Today's Summary", "📢 নতুন নোটিশ দিন": "📢 Add New Notice", "💰 হিসাব যোগ করুন": "💰 Add Account Entry", "✍️ ভর্তি আবেদন দেখুন": "✍️ View Applications", "ডেমো নোট:": "Demo note:", "এখানে বদলালে এই ব্রাউজারের হোমপেজে সঙ্গে সঙ্গে দেখা যাবে। আসল মাল্টি-ডিভাইস সিস্টেমের জন্য হোস্টিং + ডাটাবেসসহ ব্যাকএন্ড লাগবে।": "Changes here appear instantly on this browser's homepage. A real multi-device system needs a backend with hosting + database.", "📢 নোটিশ বোর্ড": "📢 Notice Board", "শিরোনাম": "Title", "তারিখ": "date", "বিস্তারিত": "Details", "নোটিশ সেভ করুন": "Save Notice", "নতুন করে লিখুন": "Clear / Write New", "📰 আপডেট / খবর": "📰 Updates / News", "আপডেট সেভ করুন": "Save Update", "💰 আয়–ব্যয়ের হিসাব": "💰 Income–Expense Accounts", "মাস বেছে নিন": "Select month", "নতুন হিসাব যোগ করুন": "Add New Entry", "ধরন": "Type", "আয় (টাকা এসেছে)": "Income (money received)", "ব্যয় (টাকা গেছে)": "Expense (money spent)", "খাত": "Category", "বিবরণ": "Description", "টাকার পরিমাণ (৳)": "Amount (৳)", "হিসাব সেভ করুন": "Save Entry", "🎓 শিক্ষার্থীর ফি আদায়": "🎓 Student Fee Collection", "ক্লাস": "Class", "কোন মাসের ফি": "Fee month", "টাকা (৳)": "Amount (৳)", "মাধ্যম": "Method", "নগদ": "Cash", "বিকাশ": "bKash", "নগদ (Nagad)": "Nagad", "ব্যাংক": "Bank", "আদায়ের তারিখ": "Collection date", "ফি আদায় সেভ করুন": "Save Fee Collection", "ফি সেভ করলে আয়ের হিসাবে নিজে নিজে যোগ হয়ে যাবে।": "Saving a fee automatically adds it to income accounts.", "✍️ ভর্তি আবেদনসমূহ": "✍️ Admission Applications", "হোমপেজের ভর্তি ফর্ম থেকে আবেদন করলে এখানে জমা হবে (একই ব্রাউজারে)।": "Applications from the homepage form appear here (same browser).", "প্রতিষ্ঠানের ফোন নম্বর": "Institution phone number", "ভর্তির শেষ তারিখ": "Admission deadline", "ফির তথ্য (হোমপেজে দেখাবে)": "Fee info (shown on homepage)", "সেটিংস সেভ করুন": "Save Settings", "🔐 পাসওয়ার্ড বদলান": "🔐 Change Password", "নতুন পাসওয়ার্ড": "New password", "পাসওয়ার্ড বদলান": "Change Password", "ডেমোতে পাসওয়ার্ড এই ব্রাউজারেই থাকে।": "In the demo, the password stays in this browser.", "💾 ব্যাকআপ": "💾 Backup", "সব তথ্য ডাউনলোড করুন": "Download All Data", "ডেমো তথ্য রিসেট করুন": "Reset Demo Data", "লগআউট": "Log out", "ওয়েবসাইট দেখুন": "View Website", "কার কাছ থেকে / কিসের জন্য": "From whom / for what", "নতুন পাসওয়ার্ড লিখুন": "Enter new password", "নোটিশের বিস্তারিত লিখুন": "Write notice details", "যেমন: আগামীকাল ক্লাস বন্ধ": "e.g. Classes closed tomorrow", "যেমন: বার্ষিক ক্রীড়া প্রতিযোগিতা": "e.g. Annual sports competition", "যেমন: ভর্তি ফি / শিক্ষক বেতন / বিদ্যুৎ বিল": "e.g. Admission fee / teacher salary / electricity bill", "এই মাসের আয়": "This month's income", "এই মাসের ব্যয়": "This month's expense", "এই মাসের ব্যালেন্স": "This month's balance", "মোট ব্যালেন্স": "Total balance", "সর্বমোট ব্যালেন্স": "Overall balance", "মাসের আয়": "Monthly income", "মাসের ব্যয়": "Monthly expense", "মাসের ব্যালেন্স": "Monthly balance", "মোট ফি আদায়": "Total fees collected", "ভর্তি আবেদন": "Applications", "এই মাসে হিসাব নেই।": "No entries this month.", "এখনো আবেদন আসেনি। হোমপেজের ফর্ম থেকে আবেদন করলে এখানে দেখা যাবে।": "No applications yet. Homepage form submissions will appear here.", "এখনো কিছু নেই। উপরে লিখে সেভ করুন।": "Nothing yet. Write above and save.", "এখনো ফি আদায় নেই।": "No fee collections yet.", "✏️ বদলান": "✏️ Edit", "🗑️ মুছুন": "🗑️ Delete", "অভিভাবক:": "Parent:", "মোবাইল:": "Mobile:", "অবস্থা:": "Status:", "যোগাযোগ হয়েছে": "Contacted", "আয় +": "Income +", "ব্যয় −": "Expense −", " মাসের ফি · ": " fee · ", "পাসওয়ার্ড মেলেনি। ডেমো পাসওয়ার্ড উপরে দেওয়া আছে।": "Password did not match. The demo password is shown above.", "জানুয়ারি": "January", "ফেব্রুয়ারি": "February", "মার্চ": "March", "এপ্রিল": "April", "মে": "May", "জুন": "June", "জুলাই": "July", "আগস্ট": "August", "সেপ্টেম্বর": "September", "অক্টোবর": "October", "নভেম্বর": "November", "ডিসেম্বর": "December", "ভর্তি চলছে": "Admissions Open", "আসন সীমিত": "seats limited", "আবেদনের শেষ তারিখ": "application deadline", "আজই আবেদন করুন": "Apply today", "স্পেশাল ব্যাচে": "special batch", "নমুনা": "sample", "ভর্তি ফি": "Admission fee", "স্টেশনারি": "Stationery", "নমুনা আয়": "Sample income", "নমুনা ব্যয়": "Sample expense", "⚠️ ডেমো সংস্করণ:": "⚠️ Demo version:", "SSC ও HSC": "SSC & HSC", "ব্যাচে": "batch —", "📢 ভর্তি চলছে ২০২৭ — SSC ও HSC স্পেশাল ব্যাচে আসন সীমিত, আবেদনের শেষ তারিখ ৩১ জানুয়ারি ২০২৭ (নমুনা) &nbsp;•&nbsp; 📞 01686935217 &nbsp;•&nbsp; 🎓 Admissions Open 2027 — আজই আবেদন করুন!": "📢 Admissions Open 2027 — SSC & HSC special batch, seats limited, application deadline 31 January 2027 (sample) • 📞 01686935217 • 🎓 Admissions Open 2027 — Apply today!", "📢 Admissions Open 2027 — Play Group to Class Five, আবেদনের শেষ তারিখ ৩১ জানুয়ারি ২০২৭ (নমুনা) &nbsp;•&nbsp; 📞 01715118783 &nbsp;•&nbsp; 🎓 Admissions Open 2027 — আজই আবেদন করুন!": "📢 Admissions Open 2027 — Play Group to Class Five, application deadline 31 January 2027 (sample) • 📞 01715118783 • 🎓 Admissions Open 2027 — Apply today!", "/মাস": "/month", "মাস": "month", "📊 রিপোর্ট": "📊 Reports","👩‍🎓 শিক্ষার্থী": "👩‍🎓 Students","🏆 রেজাল্ট": "🏆 Results","📱 অভিভাবক SMS": "📱 Guardian SMS","👩‍🏫 শিক্ষক": "👩‍🏫 Teachers","🗓️ রুটিন": "🗓️ Routine","সবকিছু ক্লাস অনুযায়ী অটো": "Everything auto class-wise","ক্লাস বেছে নিন — শিক্ষার্থী, ফি, নম্বর, রেজাল্ট, SMS, রুটিন ও হিসাব সেই ক্লাস অনুযায়ী অটো বদলে যাবে।": "Select a class — students, fees, marks, results, SMS, routine and accounts update automatically for that class.","সব ক্লাস": "All Classes","📊 সাপ্তাহিক ও মাসিক হিসাব রিপোর্ট": "📊 Weekly & Monthly Accounts Report","সপ্তাহ অনুযায়ী": "By Week","মাস অনুযায়ী": "By Month","আয়": "Income","ব্যয়": "Expense","ব্যালেন্স": "Balance","সময়কাল": "Period","🖨️ রিপোর্ট প্রিন্ট করুন": "🖨️ Print Report","শুধু এই ক্লাসের ফি-আয় ধরা হয়েছে; ক্লাস ছাড়া সাধারণ ব্যয় আলাদা দেখানো হয়েছে।": "Only this class's fee income is counted; general expenses without a class are shown separately.","সাধারণ ব্যয় (ক্লাস ছাড়া)": "General expenses (no class)","👩‍🎓 শিক্ষার্থী ব্যবস্থাপনা": "👩‍🎓 Student Management","শিক্ষার্থীর নাম": "Student name","রোল": "Roll","অভিভাবকের নাম": "Guardian name","অভিভাবকের মোবাইল": "Guardian mobile","শিক্ষার্থী সেভ করুন": "Save Student","এই ক্লাসের শিক্ষার্থী": "Students in this class","জন": "students","⬆️ এই ক্লাসের সবাইকে পরের ক্লাসে তুলুন (Promotion)": "⬆️ Promote all students of this class to next class","⬆️ সব ক্লাস একসঙ্গে Promotion করুন": "⬆️ Promote all classes together","Promotion-এ শিক্ষার্থীরা পরের ক্লাসে চলে যাবে, পুরনো রেজাল্ট আগের ক্লাসের নামেই থাকবে।": "On promotion students move to the next class; old results stay under the previous class name.","🏆 নম্বর ও মার্কশিট / রেজাল্ট": "🏆 Marks & Marksheet / Result","পরীক্ষা": "Exam","অর্ধবার্ষিক": "Half-Yearly","বার্ষিক": "Annual","মডেল টেস্ট": "Model Test","বিষয়": "Subject","পূর্ণমান": "Full marks","প্রাপ্ত নম্বর": "Marks obtained","নম্বর সেভ করুন": "Save Marks","শিক্ষার্থী বেছে নিন": "Select student","গ্রেড ও GPA নিজে নিজে হিসাব হবে।": "Grade and GPA are calculated automatically.","🖨️ মার্কশিট প্রিন্ট করুন": "🖨️ Print Marksheet","মোট নম্বর": "Total marks","গড়": "Average","কোনো বিষয়ে ফেল থাকলে GPA 0.00 হবে।": "If any subject is failed, GPA will be 0.00.","📱 অভিভাবককে SMS / WhatsApp": "📱 SMS / WhatsApp to Guardians","কাকে পাঠাবেন": "Send to","একজন অভিভাবক": "One guardian","এই ক্লাসের সব অভিভাবক": "All guardians of this class","সব ক্লাসের সব অভিভাবক": "All guardians of all classes","বার্তা লিখুন": "Write message","বার্তা তৈরি করুন": "Prepare Message","ডেমোতে ফোনের SMS/WhatsApp অ্যাপ খুলবে, প্রতিজনের জন্য আলাদা চাপ দিতে হবে। আসল অটো বাল্ক SMS-এর জন্য SMS gateway (প্রতি SMS-এ খরচ) লাগবে।": "In the demo your phone's SMS/WhatsApp app opens; tap separately for each person. Real auto bulk SMS needs an SMS gateway (cost per SMS).","SMS পাঠান": "Send SMS","WhatsApp পাঠান": "Send WhatsApp","👩‍🏫 শিক্ষক ব্যবস্থাপনা": "👩‍🏫 Teacher Management","শিক্ষকের নাম": "Teacher name","যোগ্যতা / অভিজ্ঞতা": "Qualification / Experience","বিস্তারিত": "Details","শিক্ষক সেভ করুন": "Save Teacher","ছবি: নামের প্রথম অক্ষরের রঙিন অ্যাভাটার অটো বসবে, আসল ছবি পরে বসানো যাবে।": "Photo: a coloured initials avatar is set automatically; a real photo can be added later.","🗓️ ক্লাস রুটিন": "🗓️ Class Routine","দিন": "Day","সময়": "Time","শিক্ষক": "Teacher","রুটিন সেভ করুন": "Save Routine","শনি": "Saturday","রবি": "Sunday","সোম": "Monday","মঙ্গল": "Tuesday","বুধ": "Wednesday","বৃহস্পতি": "Thursday","শুক্র": "Friday","🏆 রেজাল্ট দেখুন": "🏆 View Result","ক্লাস ও রোল দিয়ে মার্কশিট দেখুন": "View marksheet by class and roll","রেজাল্ট খুঁজুন": "Search Result","দুঃখিত, এই ক্লাস ও রোলে রেজাল্ট পাওয়া যায়নি।": "Sorry, no result found for this class and roll.","নমুনা:": "Sample:","রোল দিয়ে দেখুন": "try with roll","আমাদের শিক্ষকমণ্ডলী": "Our Teachers","বিষয়ভিত্তিক অভিজ্ঞ শিক্ষক, প্রতিটি শিক্ষার্থীর প্রতি ব্যক্তিগত যত্ন।": "Experienced subject teachers with personal care for every student.","ক্লাস অনুযায়ী রুটিন দেখুন": "View routine by class","এই ক্লাসের রুটিন এখনো দেওয়া হয়নি।": "Routine for this class has not been added yet.","মার্কশিট": "Marksheet","নাম": "Name","অভিভাবক": "Guardian","মোবাইল": "Mobile","গ্রেড": "Grade","পয়েন্ট": "Point","প্রিন্সিপালের স্বাক্ষর": "Principal's signature","শ্রেণি শিক্ষকের স্বাক্ষর": "Class teacher's signature","এই ক্লাসে এখনো শিক্ষার্থী নেই। উপরে যোগ করুন।": "No students in this class yet. Add above.","এখনো নম্বর দেওয়া হয়নি।": "No marks entered yet.","এখনো শিক্ষক যোগ হয়নি।": "No teachers added yet.","এই ক্লাসের রুটিন নেই।": "No routine for this class.","একই ক্লাসে একই রোল আগেই আছে।": "This roll already exists in this class.","সেভ হয়েছে ✅": "Saved ✅","মুছে ফেলবেন?": "Delete?","উত্তীর্ণ (Passed Out)": "Passed Out","ফি আদায় (এই ক্লাস)": "Fee collection (this class)","ক্লাসের ফি দেখাচ্ছে": "Showing fees for class","শিক্ষার্থী বেছে নিলে নাম অটো বসবে": "Selecting a student fills the name automatically"};
+var KEY="demoLang";
+var lang="bn"; try{lang=localStorage.getItem(KEY)||"bn"}catch(e){}
+if(lang!=="en")lang="bn";
+var orig=new WeakMap(), origAttr=new WeakMap();
+var pairs=Object.keys(DICT).sort(function(a,b){return b.length-a.length}).map(function(k){return[k,DICT[k]]});
+var digits={"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};
+function tr(s){
+  var t=s.trim(); if(!t)return s;
+  var lead=s.slice(0,s.length-s.trimStart().length), tail=s.slice(s.trimEnd().length);
+  if(DICT[t])return lead+DICT[t]+tail;
+  var out=t, changed=false;
+  for(var i=0;i<pairs.length;i++){ if(out.indexOf(pairs[i][0])>-1){out=out.split(pairs[i][0]).join(pairs[i][1]);changed=true;} }
+  if(/[০-৯]/.test(out)){out=out.replace(/[০-৯]/g,function(c){return digits[c]});changed=true;}
+  return changed?lead+out+tail:s;
+}
+function apply(){
+  document.documentElement.lang=lang;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement; if(!p)return NodeFilter.FILTER_REJECT;
+    var tag=p.tagName; if(tag==="SCRIPT"||tag==="STYLE"||p.closest("#langToggle"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(!orig.has(n))orig.set(n,n.nodeValue);
+    var o=orig.get(n);
+    // if page script updated text while in en, adopt new bn original when it differs and contains Bengali
+    if(lang==="en"&&n.nodeValue!==o&&n.nodeValue!==tr(o)&&/[\u0980-\u09FF]/.test(n.nodeValue)){orig.set(n,n.nodeValue);o=n.nodeValue;}
+    n.nodeValue=(lang==="en")?tr(o):o;
+  });
+  document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function(el){
+    ["placeholder","title","aria-label"].forEach(function(a){
+      if(!el.hasAttribute(a))return;
+      var store=origAttr.get(el); if(!store){store={};origAttr.set(el,store);}
+      if(!(a in store))store[a]=el.getAttribute(a);
+      el.setAttribute(a,lang==="en"?tr(store[a]):store[a]);
+    });
+  });
+  var b=document.getElementById("langToggle");
+  if(b){b.querySelectorAll("button").forEach(function(x){var on=x.dataset.lang===lang;x.style.background=on?"#f59e0b":"transparent";x.style.color=on?"#111":"inherit";x.setAttribute("aria-pressed",on?"true":"false");});}
+}
+function setLang(l){lang=l;try{localStorage.setItem(KEY,l)}catch(e){} apply();}
+function build(){
+  if(document.getElementById("langToggle"))return;
+  var bar=document.createElement("div");bar.id="langToggle";
+  bar.setAttribute("role","group");bar.setAttribute("aria-label","Language / ভাষা");
+  bar.style.cssText="position:fixed;top:8px;right:8px;z-index:9999;display:flex;gap:2px;background:rgba(15,23,42,.88);color:#fff;border-radius:999px;padding:3px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 14px system-ui,'Noto Sans Bengali',sans-serif";
+  [["bn","বাংলা"],["en","English"]].forEach(function(p){
+    var btn=document.createElement("button");btn.type="button";btn.textContent=p[1];btn.dataset.lang=p[0];
+    btn.style.cssText="border:0;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;background:transparent;color:inherit;margin:0";
+    btn.onclick=function(){setLang(p[0])};bar.appendChild(btn);
+  });
+  document.body.appendChild(bar);
+}
+function init(){build();apply();
+  var mo=new MutationObserver(function(){mo.disconnect();apply();mo.observe(document.body,{childList:true,subtree:true,characterData:true});});
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.__setDemoLang=setLang;
+})();
+</script>
+</body></html>
